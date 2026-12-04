@@ -1260,8 +1260,11 @@ function typeText(el,text,{delay=0,speed=26}={}){
 /* ===== session store (local/demo transport) =====
    Mirrors the planned Supabase model: validation and duplicate protection live here,
    so Phase 04 can swap this module for server calls without touching scenes. */
+const LIVE=(()=>{try{const q=new URLSearchParams(location.search);if(q.has('join'))return true;if(q.has('live'))return q.get('live')!=='0';
+  return location.protocol.startsWith('http')&&location.hostname===CFG.session.joinHost;}catch(e){return false;}})();
+const ME_KEY=LIVE?'crm-me-live1':'crm-me-v2';
 const Store=(()=>{
-  const KEY='crm-demo-v2';const subs=new Set();
+  const KEY=LIVE?'crm-live-v1':'crm-demo-v2';const subs=new Set();
   const fresh=()=>({participants:[],resp:{},support:[],ideas:[],init:{},commits:{},ix:{},hl:null,
     timer:{dur:CFG.workshopMinutes*60,left:CFG.workshopMinutes*60,running:false,at:0},seq:1,log:[]});
   let S=fresh();
@@ -2075,8 +2078,7 @@ const Net=(()=>{
   const unz=async(b)=>{if(b[0]!==1)return JSON.parse(new TextDecoder().decode(b));
     const st=new Blob([b.slice(1)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(st).text());};
   const N={role:null,clients:[],ver:0,lastKey:'',lastPub:0,seen:new Set(),acks:[],pending:new Map(),orig:{},status:'off',remote:null,
-    enabled(){if(SOLO)return true;const q=new URLSearchParams(location.search);if(q.has('live'))return q.get('live')!=='0';
-      return location.protocol.startsWith('http')&&location.hostname===CFG.session.joinHost;},
+    enabled(){return LIVE;},
     init(){if(!this.enabled()||typeof WebSocket==='undefined'||!(live.brokers||[]).length)return;
       this.role=SOLO?'phone':'host';this.role==='host'?this.host():this.phone();},
     setStatus(s){if(s===this.status)return;this.status=s;document.documentElement.dataset.live=s;
@@ -2178,7 +2180,7 @@ const App={scale:1,cur:-1,SC:[],cam:{x:0,y:0,s:1},cinematic:!reduceMotion,overvi
     this.SC.forEach(s=>{if(s!==sc)s.root.classList.add('off');});if(silent)return;if(sc.env==='neutral')Neutral.to(true,{dur:900});this.moveCam(this.camFor(sc,sc.step),{dur:reduceMotion?0:1300});this.hud();},
   queue(t){(this._q||(this._q=new Set())).add(t);if(this._qr)return;this._qr=requestAnimationFrame(()=>{const T=this._q;this._q=new Set();this._qr=0;
     try{this.scene().update([...T].join(','));}catch(e){console.error(e);}UI.dockSoon();Phone.onStore(T);});},
-  buildHud(){$('#hud').innerHTML=`<div class="brand">${logo('yamaha')}<span>${esc(CFG.brand.product)}</span></div>${CFG.session.demo?'<div class="demo"><i></i>Demo mode · data simulasi</div>':''}
+  buildHud(){$('#hud').innerHTML=`<div class="brand">${logo('yamaha')}<span>${esc(CFG.brand.product)}</span></div>${LIVE?'<div class="demo"><span class="lv"></span>Live session</div>':CFG.session.demo?'<div class="demo"><i></i>Demo mode · data simulasi</div>':''}
     <div class="chap"></div><div class="flow">${CFG.flow.map(f=>`<span>${f}</span>`).join('')}</div><div class="count tnum"></div><div class="progress"></div>`;},
   hud(){const sc=this.scene(),h=$('#hud'),c=CFG.chapters[sc.ch],p2=sc.part===2,f0=p2?CFG.chapters.findIndex(x=>x.part===2):0,fi=sc.ch-f0;h.className=sc.env==='neutral'?'on-neutral':'on-warm';
     if(this._hp!==p2){this._hp=p2;$('.flow',h).innerHTML=(p2?CFG.flow2:CFG.flow).map(f=>`<span>${f}</span>`).join('');$('.brand span',h).textContent=p2?'YOURS':CFG.brand.product;}
@@ -2220,11 +2222,12 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     const b=(act,label,cls='',dis=false)=>`<button class="btn ${cls}" data-act="${act}" ${dis?'disabled':''}>${label}</button>`;
     const sel=(act,opts,val)=>`<select class="ctl" data-act="${act}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
     const lv=Net.role==='host'?`<p class="lvline"><i class="lv"></i>${Net.status==='on'?`Live: HP peserta tersambung lewat ${Net.clients.filter(c=>c.up).length} jalur`:'Live: menyambungkan…'}</p>`:'';
-    let h=lv+`<h3>Demo mode · data simulasi</h3><div class="r">${b('sim',Sim.running?'Jeda simulasi':'Mulai simulasi',Sim.running?'on':'acc')}${b('reset','Reset data')}</div>
+    let h=(LIVE?lv+`<h3>Sesi live · data peserta asli</h3><div class="r">${b('reset','Reset sesi (hapus semua data)')}</div>`
+     :`<h3>Demo mode · data simulasi</h3><div class="r">${b('sim',Sim.running?'Jeda simulasi':'Mulai simulasi',Sim.running?'on':'acc')}${b('reset','Reset data')}</div>
      <div class="r"><label style="flex:1">Target peserta <b>${Sim.target}</b><br><input type="range" min="10" max="150" value="${Sim.target}" data-act="target" style="width:100%"></label></div>
-     <div class="r">Kecepatan ${sel('speed',[[.5,'0.5×'],[1,'1×'],[2,'2×'],[4,'4×']],Sim.speed)}</div>
+     <div class="r">Kecepatan ${sel('speed',[[.5,'0.5×'],[1,'1×'],[2,'2×'],[4,'4×']],Sim.speed)}</div>`)+`
      <div class="kv"><span>Peserta · Area</span><b>${S.participants.length} · ${Agg.areaCount()}/${CFG.areas.length}</b></div><div class="kv"><span>Respons · Ide · Inisiatif</span><b>${Agg.responses()} · ${S.ideas.length} · ${sub}</b></div>
-     <div class="r" style="margin-top:6px">${b('addp','+1 peserta')}${b('phone','Respons uji manual (ponsel)')}</div>
+     <div class="r" style="margin-top:6px">${LIVE?'':b('addp','+1 peserta')}${b('phone',LIVE?'Preview ponsel (ikut tercatat)':'Respons uji manual (ponsel)')}</div>
      <h3>Scene</h3><div class="r">${sel('jump',App.SC.map((s,i)=>[i,`${pad2(i+1)} · ${s.title}`]),App.cur)}</div><div class="r">${b('prev','←')}${b('next','→')}${b('replay','Ulangi')}${b('overview','Overview')}</div>`;
     if(ix){const c=CFG.interactions[ix];h+=`<h3>${esc(c.label)}</h3><div class="r">${b('ixopen',X.open?'Tutup interaksi':'Buka interaksi',X.open?'on':'pri')}${b('ixshow',X.show?'Sembunyikan hasil':'Tampilkan hasil')}${b('ixfreeze',X.frozen?'Cairkan':'Bekukan hasil',X.frozen?'on':'')}${b('ixreset','Reset')}</div>`;}
     if(['pr1','pr2'].includes(sc.id))h+=`<div class="r">${b('anon',UI.anon?'Tampilan: anonim':'Tampilan: dengan nama','on')}${b('skip','Lewati ke jawaban')}</div>`;
@@ -2242,8 +2245,8 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     el.innerHTML=h;},
   act(e){const a=e.target.dataset?.act;if(!a)return;const sc=App.scene(),S=Store.s,v=e.target.value;
     if(e.type==='click'&&e.target.tagName==='SELECT')return;
-    const A={sim:()=>Sim.running?Sim.pause():Sim.start(),reset:()=>{Sim.pause();Store.reset();Phone.me=null;try{localStorage.removeItem('crm-me-v2');}catch(x){}App.replay();this.toast('Data demo di-reset');},
-      target:()=>{Sim.target=+v;},speed:()=>{Sim.speed=+v;},addp:()=>Sim.addParticipant(),
+    const A={sim:()=>{if(LIVE)return;Sim.running?Sim.pause():Sim.start();},reset:()=>{Sim.pause();Store.reset();Phone.me=null;try{localStorage.removeItem(ME_KEY);}catch(x){}App.replay();this.toast('Data demo di-reset');},
+      target:()=>{Sim.target=+v;},speed:()=>{Sim.speed=+v;},addp:()=>{if(!LIVE)Sim.addParticipant();},
       jump:()=>App.go(+v,{}),prev:()=>App.prev(),next:()=>App.next(),replay:()=>App.replay(),overview:()=>App.toggleOverview(),
       ixopen:()=>{if(sc.ix){Store.setIx(sc.ix,{open:!Store.ix(sc.ix).open});this.toast(Store.ix(sc.ix).open?'Interaksi dibuka':'Interaksi ditutup');}},
       ixshow:()=>{if(sc.ix)Store.setIx(sc.ix,{show:!Store.ix(sc.ix).show});},ixfreeze:()=>{if(sc.ix)Store.setIx(sc.ix,{frozen:!Store.ix(sc.ix).frozen});},
@@ -2270,7 +2273,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
 
 /* ===== participant phone preview (a real, manual test participant) ===== */
 const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:false,
-  init(){try{this.me=localStorage.getItem('crm-me-v2');}catch(e){}const p=$('#phone');p.addEventListener('click',e=>this.click(e));p.addEventListener('input',e=>this.input(e));
+  init(){try{this.me=localStorage.getItem(ME_KEY);}catch(e){}const p=$('#phone');p.addEventListener('click',e=>this.click(e));p.addEventListener('input',e=>this.input(e));
     p.addEventListener('focusout',()=>setTimeout(()=>{if(this._dirty&&!p.contains(document.activeElement)){this._dirty=false;this.render();}},50));},
   active(){const sc=App.scene();if(sc.ix&&(Store.ix(sc.ix).open||Store.ix(sc.ix).reveal||CFG.interactions[sc.ix].type==='predict'))return sc.ix;return Object.keys(CFG.interactions).find(i=>Store.ix(i).open)||null;},
   onStore(T){if(!$('#phone').classList.contains('show'))return;if($('#phone').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){this._dirty=true;return;}
@@ -2327,8 +2330,8 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     return q;},
   res(r,okMsg){if(!r.ok){this.msg=r.err;}else if(okMsg)UI.toast(okMsg);this.render();},
   click(e){const t=e.target.closest('[data-p]');if(!t)return;const a=t.dataset.p,v=t.dataset.v,me=this.me,i=this.active();
-    if(a==='join'){const r=Store.join({name:$('#pj-n').value,area:$('#pj-a').value,dept:$('#pj-d').value,rep:$('#pj-r').checked});if(r.ok){this.me=r.p.id;try{localStorage.setItem('crm-me-v2',r.p.id);}catch(x){}}return this.res(r,'Terhubung ke sesi');}
-    if(a==='leave'){this.me=null;try{localStorage.removeItem('crm-me-v2');}catch(x){}return this.render();}
+    if(a==='join'){const r=Store.join({name:$('#pj-n').value,area:$('#pj-a').value,dept:$('#pj-d').value,rep:$('#pj-r').checked});if(r.ok){this.me=r.p.id;try{localStorage.setItem(ME_KEY,r.p.id);}catch(x){}}return this.res(r,'Terhubung ke sesi');}
+    if(a==='leave'){this.me=null;try{localStorage.removeItem(ME_KEY);}catch(x){}return this.render();}
     if(a==='rate'||a==='single')return this.res(Store.respond(i,me,+v),'Jawaban tersimpan');
     if(a==='mtog'){const M=this.multi,k=+v;if(M.has(k))M.delete(k);else if(M.size<CFG.interactions[i].max)M.add(k);else this.msg=`Maksimal ${CFG.interactions[i].max} pilihan.`;return this.render();}
     if(a==='msub')return this.res(Store.respond(i,me,[...this.multi]),'Jawaban tersimpan');

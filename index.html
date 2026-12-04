@@ -808,6 +808,9 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 .bubs .seen{align-self:flex-end;font-size:16px;color:var(--ink3);margin-top:-4px}
 .wcons{position:absolute;left:300px;right:300px;bottom:150px;display:flex;align-items:center;gap:14px;color:var(--ink2)}
 .wcons .ico{width:26px;height:26px;color:var(--burnt);flex:none}
+
+#phone .sending{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.35;color:#8A5A2B;background:#FFF4E6;border-radius:12px;padding:10px 12px;margin:0 0 12px}
+#phone .sending .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infinite;flex:none;margin:0}
 </style>
 </head>
 <body>
@@ -890,7 +893,8 @@ const CFG={
     {id:'dds3s',code:'DDS 3 Selatan',name:'DDS 3 Selatan (Jogja)'},
     {id:'mdkd',code:'DDS Madiun Kediri',name:'DDS Madiun Kediri'},
     {id:'bali',code:'DDS Bali',name:'DDS Bali'},
-    {id:'jambi',code:'DDS Jambi',name:'DDS Jambi'}],
+    {id:'jambi',code:'DDS Jambi',name:'DDS Jambi'},
+    {id:'ho',code:'Head Office',name:'Head Office'}],
   departments:['CRM','Marketing','Sales','Aftersales','Digital','Promotion','Dealer Development','Lainnya'],
   flow:['Connect','Explore','Listen','Understand','Align','Collaborate','Create','Commit'],
   chapters:[
@@ -1086,7 +1090,7 @@ const NOTES={
   pr3:'Jembatan ke materi utama, sekitar 1 menit. Tekan → untuk tiap kalimat: “Kita tidak hanya butuh lebih banyak traffic. Tidak hanya butuh lebih banyak leads. Kita perlu lebih memahami orang-orang di baliknya.” Beri jeda, lalu tekan → untuk “That’s where CRM begins.” Lanjut langsung ke materi berikutnya.',
   open:'Biarkan opening berjalan beberapa detik tanpa bicara. Setelah itu sapa peserta dan sampaikan bahwa sesi ini bukan briefing satu arah. Ini ruang kerja bersama National dan Area untuk membangun arah CRM.',
   welcome:'Sampaikan filosofi Think National, Act Local, Grow Together. National hadir sebagai enabler dan partner, sedangkan Area adalah pemilik eksekusi di lapangan. Kira-kira sesi ini terdiri dari 20% informasi, 20% arahan, 40% interaksi, dan 20% kolaborasi serta komitmen.',
-  join:'Ajak semua peserta memindai QR atau membuka link, lalu mengisi nama, Area/DDS, dan departemen. Setiap peserta muncul sebagai titik yang berkumpul sesuai Area. Lanjutkan setelah sebagian besar Area terhubung. Catatan: domain di QR masih placeholder sampai hosting produksi ditentukan.',
+  join:'Ajak semua peserta memindai QR atau membuka link, lalu mengisi nama dan Area/DDS. Setiap peserta muncul sebagai titik yang berkumpul sesuai Area. Lanjutkan setelah sebagian besar Area terhubung. Catatan: domain di QR masih placeholder sampai hosting produksi ditentukan.',
   t1f:'Sebelum masuk ke CRM, ajak peserta melihat gambaran besarnya dulu. Ada lima tim digital yang bersama-sama menjaga satu perjalanan konsumen, dari klik pertama sampai menjadi pelanggan setia.',
   funnel:'Tekan → untuk membahas tim satu per satu sesuai urutan funnel: Social Media Optimization (awareness), Website (consideration), E-Commerce/YOURS (conversion), CRM & Omnichannel (loyalty), lalu Digital Data Utilization yang bekerja di semua tahap. Di langkah terakhir, funnel berubah menjadi loop. Pesannya: funnel berhenti di penjualan, tetapi CRM membuatnya terus berputar. Deskripsi tim masih draf dari brief, silakan sesuaikan di config (teams).',
   warung:'Hampir semua orang pernah punya crush. Langkah 1: tanya peserta kenapa ada chat yang dibalas panjang, tapi ada juga yang cuma dibaca. Biarkan beberapa orang menjawab, suasananya biasanya langsung cair. Langkah 2: bandingkan yang asal kirim “Hai, lagi apa?” setiap hari dengan yang ingat cerita crush-nya soal kopi yang baru buka. Tekankan bahwa bedanya bukan di seberapa sering mengirim pesan, tapi di seberapa nyambung. Langkah 3: petakan ke istilah CRM. Ingat cerita berarti Customer 360, nyambung di kanal mana pun berarti omnichannel, pesan relevan berarti personalized communication, ingat momen penting berarti loyalty, menyapa duluan berarti retention, dan diceritakan baik ke teman berarti advocacy. Tutup dengan catatan consent: cari tahu boleh, tapi jangan sampai stalking.',
@@ -1308,7 +1312,7 @@ const ME_KEY=LIVE?'crm-me-live1':'crm-me-v2';
 const Store=(()=>{
   const KEY=LIVE?'crm-live-v1':'crm-demo-v2';const subs=new Set();
   const fresh=()=>({participants:[],resp:{},support:[],ideas:[],init:{},commits:{},ix:{},hl:null,
-    timer:{dur:CFG.workshopMinutes*60,left:CFG.workshopMinutes*60,running:false,at:0},seq:1,log:[]});
+    timer:{dur:CFG.workshopMinutes*60,left:CFG.workshopMinutes*60,running:false,at:0},seq:1,log:[],epoch:Math.random().toString(36).slice(2,10)});
   let S=fresh();
   try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(o&&o.participants)S=Object.assign(fresh(),o);}}catch(e){}
   if(S.timer.running){S.timer.running=false;}
@@ -1317,7 +1321,7 @@ const Store=(()=>{
   addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(!o||!o.participants)return;S=Object.assign(fresh(),o);S.timer.running=false;
     for(const t of ['ix','join','resp','support','idea','vote','init','commit','hl'])for(const f of subs)f(t,{sync:true});}catch(_){}});
   let REC=null,RP=[];
-  const id=p=>{if(RP.length)return RP.shift();const v=p+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,6);if(REC)REC.push(v);return v;};
+  const id=p=>{if(RP.length){const v=RP.shift();if(REC)REC.push(v);return v;}const v=p+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,6);if(REC)REC.push(v);return v;};
   const ok=v=>({ok:true,...v}), err=m=>({ok:false,err:m});
   const areaOK=a=>CFG.areas.some(x=>x.id===a);
   const P=pid=>S.participants.find(p=>p.id===pid);
@@ -1620,7 +1624,7 @@ const SCENE_DEFS=[
   const links=this.A.map(p=>{const mx=(p.x+H.x)/2,my=(p.y+H.y)/2,dx=p.y-H.y,dy=H.x-p.x,l=Math.hypot(dx,dy)||1;return `<path class="link" pathLength="1" d="M${H.x} ${H.y}Q${mx+dx/l*28} ${my+dy/l*28} ${p.x} ${p.y}"/>`;}).join('');
   const arcs=this.A.map((p,i)=>{const q=this.A[(i+1)%this.A.length],mx=(p.x+q.x)/2,my=(p.y+q.y)/2,ox=(mx-H.x)*.12,oy=(my-H.y)*.12;return `<path class="arc" d="M${p.x} ${p.y}Q${mx+ox} ${my+oy} ${q.x} ${q.y}"/>`;}).join('');
   return `<div class="abs" style="left:120px;top:150px"><div class="h-l" data-r="0" data-k="mask">${masks(["Let's connect."])}</div>
-   <div class="t-l muted" style="margin-top:22px;width:700px" data-r="2" data-k="fade">Pindai QR atau buka link di samping, lalu isi nama, Area/DDS, dan departemen.</div></div>
+   <div class="t-l muted" style="margin-top:22px;width:700px" data-r="2" data-k="fade">Pindai QR atau buka link di samping, lalu isi nama dan Area/DDS.</div></div>
    <div class="card qrcard" data-r="3" data-k="scale">${qr}</div>
    <div class="join-url" data-r="4"><div class="lbl">Buka di browser ponsel</div><div class="u">${esc(CFG.session.joinHost)}<span class="faint">${esc(CFG.session.joinPath.replace(/\/$/,""))}</span></div><div class="lbl" style="margin-bottom:10px">Kode sesi</div><span class="code">${esc(CFG.session.code)}</span></div>
    <div class="counters" style="left:490px;top:800px" data-r="5" data-k="kids"><div><div class="n tnum" data-np>0</div><div class="l">peserta terhubung</div></div><div><div class="n tnum"><span data-na>0</span><span class="faint" style="font-size:36px">/${CFG.areas.length}</span></div><div class="l">Area terwakili</div></div></div>
@@ -2140,6 +2144,7 @@ const Mqtt=(()=>{
 })();
 
 const Net=(()=>{
+  const PK='crm-pend-live1';
   const OPS=['join','respond','unrespond','vote','submitIdea','editIdea','delIdea','editSupport','delSupport','react','editField','setInitStatus','commit'];
   const live=CFG.live||{};
   const base=()=>`${live.topic||'yamaha-btf'}/${CFG.session.code}/${live.salt||'x'}`;
@@ -2171,21 +2176,30 @@ const Net=(()=>{
     phone(){const B=base();let i=0;
       const wrapOp=op=>{const orig=this.orig[op]=Store[op].bind(Store);Store[op]=(...args)=>{Store._rec(true);let r;try{r=orig(...args);}finally{var ids=Store._rec(false);}
         if(r&&r.ok===false)return r;const a={aid:Math.random().toString(36).slice(2)+Date.now().toString(36),op,args,ids,t:Date.now()};
-        this.pending.set(a.aid,a);this.sendAct(a);return r;};};
+        this.pending.set(a.aid,a);this.savePend();this.sendAct(a);return r;};};
       OPS.forEach(wrapOp);
+      try{(JSON.parse(localStorage.getItem(PK))||[]).forEach(a=>{a.t=0;this.pending.set(a.aid,a);});}catch(e){}
       setInterval(()=>{const now=Date.now();for(const a of this.pending.values())if(now-a.t>3000){a.t=now;this.sendAct(a);}},1500);
       const tryNext=()=>{const u=live.brokers[i%live.brokers.length];i++;let up=false;
         const c=Mqtt.Client(u,{onUp:()=>{up=true;this.client=c;this.setStatus(this.gotState?'on':'wait');},onDown:()=>this.setStatus('wait'),onMsg:(t,b)=>this.onState(b)});
         c.sub(B+'/state',0);this.client=c;
         setTimeout(()=>{if(!up&&!c.up){c.close();tryNext();}},9000);};
       this.setStatus('wait');tryNext();},
+    savePend(){try{localStorage.setItem(PK,JSON.stringify([...this.pending.values()].slice(-200)));}catch(e){}},
     sendAct(a){if(this.client&&this.client.up){const {t,...m}=a;this.client.pub(base()+'/act',JSON.stringify(m),{qos:0});}},
     async onState(b){let o;try{o=await unz(b);}catch(e){return;}if(!o||!o.S||(this.remote&&o.at<this.remote.at))return;
       this.remote=o;this.gotState=true;const k=App.SC.findIndex(s=>s.id===o.scene);if(k>=0){App.cur=k;App.SC[k].step=o.step;}
-      const ack=new Set(o.acks||[]);for(const k of [...this.pending.keys()])if(ack.has(k))this.pending.delete(k);
+      const ack=new Set(o.acks||[]);let ch=false;for(const k of [...this.pending.keys()])if(ack.has(k)){this.pending.delete(k);ch=true;}if(ch)this.savePend();
       Store._load(o.S);
       for(const a of this.pending.values()){try{Store._replay(a.ids||[]);this.orig[a.op](...a.args);}catch(e){}finally{Store._replay([]);}}
-      this.setStatus('on');}
+      this.heal(o.S);
+      this.setStatus('on');Phone.onStore(new Set(['ix']));},
+    /* HP sudah join tapi belum tercatat di layar utama: join ulang otomatis dengan id yang sama */
+    heal(S){const me=Phone.me;if(!me)return;const pr=Phone.prof();
+      if(Store.P(me)){if(pr.name&&pr.epoch!==S.epoch)Phone.setProf({...pr,epoch:S.epoch});return;}
+      if([...this.pending.values()].some(a=>a.op==='join'))return;
+      if(!pr.name||!pr.area||(pr.epoch&&pr.epoch!==S.epoch)){Phone.me=null;try{localStorage.removeItem(ME_KEY);}catch(e){}return;}
+      Store._replay([me]);try{Store.join({name:pr.name,area:pr.area,rep:pr.rep});}finally{Store._replay([]);}}
   };
   return N;
 })();
@@ -2349,19 +2363,21 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
   onStore(T){if(!$('#phone').classList.contains('show'))return;if($('#phone').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){this._dirty=true;return;}
     if([...T].some(t=>['ix','reset','join','resp','support','idea','vote','init','commit','hl'].includes(t)))this.render();},
   render(){const el=$('#phone');if(!el.classList.contains('show'))return;const me=Store.P(this.me);const i=me&&this.active();if(i!==this._li){this._li=i;this.multi=null;this.alloc=null;this.rd=null;this.editS=null;this.editI=null;this.pvv=null;}
-    let b;if(!me)b=this.join();else if(!i&&App.scene().id==='top')b=this.myScore(me);else if(!i)b=`<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Anda sudah terhubung.</h2><p style="color:var(--ink2);margin:0">Silakan ikuti presentasi di layar utama.</p></div><p style="text-align:center;margin-top:16px"><span class="chip">${esc(me.name)} · ${esc(CFG.areas.find(a=>a.id===me.area).code)}${me.rep?' · Perwakilan Area':''}</span></p><p style="text-align:center"><button class="btn" data-p="leave">Keluar dari sesi</button></p>`;
+    let b;const snd=Net.role==='phone'&&Net.pending.size?`<div class="sending"><i class="lv"></i>Mengirim ke layar utama… Jawaban Anda tersimpan dan akan terkirim otomatis.</div>`:'';
+    if(!me)b=this.join();else if(!i&&App.scene().id==='top')b=this.myScore(me);else if(!i)b=`<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Anda sudah terhubung.</h2><p style="color:var(--ink2);margin:0">Silakan ikuti presentasi di layar utama.</p></div><p style="text-align:center;margin-top:16px"><span class="chip">${esc(me.name)} · ${esc(CFG.areas.find(a=>a.id===me.area).code)}${me.rep?' · Perwakilan Area':''}</span></p><p style="text-align:center"><button class="btn" data-p="leave">Keluar dari sesi</button></p>`;
     else b=this.screen(i,me);
     if(me&&App.scene().part===2)b+=`<button class="heartbtn" data-p="heart"><img src="${ELU.heart}" alt="">Kirim hati</button>`;
-    el.innerHTML=`<div class="scr"><div class="pbar">${logo('yamaha')}<span>${Net.role==='phone'?`<i class="lv" title="${Net.status==='on'?'Tersambung ke layar utama':'Menyambungkan…'}"></i>`:''}${App.scene().part===2?'YOURS':esc(CFG.brand.product)} · ${esc(CFG.session.code)}</span></div><div class="pb">${b}${this.msg?`<div class="err">${esc(this.msg)}</div>`:''}</div></div>`;this.msg='';},
+    el.innerHTML=`<div class="scr"><div class="pbar">${logo('yamaha')}<span>${Net.role==='phone'?`<i class="lv" title="${Net.status==='on'?'Tersambung ke layar utama':'Menyambungkan…'}"></i>`:''}${App.scene().part===2?'YOURS':esc(CFG.brand.product)} · ${esc(CFG.session.code)}</span></div><div class="pb">${snd}${b}${this.msg?`<div class="err">${esc(this.msg)}</div>`:''}</div></div>`;this.msg='';},
   myScore(me){const L=Agg.leader(),k=L.findIndex(o=>o.p.id===me.id),o=L[k];
     if(!o)return `<div class="ok-box"><div class="lbl">Skor Anda</div><h2 class="tnum">0</h2><p style="color:var(--ink2);margin:0">Belum ada aktivitas yang tercatat. Terima kasih sudah ikut hadir!</p></div>`;
     const it=[['Jawaban polling, tebakan, kuis',o.resp],['Kuis benar',o.right],['Jawaban teks',o.text],['Ide dikirim',o.idea],['Vote ide',o.vote],['Vote diterima',o.got],['Field workshop',o.field],['Komitmen Area',o.commit]].filter(x=>x[1]);
     return `<div class="ok-box"><div class="lbl">Skor Anda</div><h2 class="tnum" style="font-size:44px;color:var(--burnt)">${o.score.toLocaleString('id-ID')}</h2><p style="margin:0 0 12px;color:var(--ink2)">Peringkat <b>${k+1}</b> dari ${L.length} peserta aktif</p>
       ${it.map(([l,n])=>`<div class="kv" style="display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-top:1px solid var(--line)"><span>${l}</span><b>${n}</b></div>`).join('')}<p style="font-size:12px;color:var(--ink3);margin:10px 0 0">Kirim hati tidak dihitung dalam skor.</p></div>`;},
+  prof(){try{return JSON.parse(localStorage.getItem(ME_KEY+'-prof'))||{};}catch(e){return {};}},
+  setProf(o){try{localStorage.setItem(ME_KEY+'-prof',JSON.stringify(o));}catch(e){}},
   join(){return `<h2>Let's connect.</h2><p style="color:var(--ink2);margin:0 0 6px;font-size:15px">${LIVE?'Isi nama dan Area Anda. Jawaban Anda akan langsung tampil di layar utama.':'Ini tampilan ponsel peserta. Respons uji akan masuk ke sesi demo.'}</p>
-    <label>Kode sesi</label><input value="${esc(CFG.session.code)}" readonly><label for="pj-n">Nama</label><input id="pj-n" maxlength="40" autocomplete="off">
-    <label for="pj-a">Area/DDS</label><select id="pj-a"><option value="">Pilih Area/DDS</option>${CFG.areas.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>
-    <label for="pj-d">Departemen atau fungsi</label><select id="pj-d">${CFG.departments.map(d=>`<option>${esc(d)}</option>`).join('')}</select>
+    <label>Kode sesi</label><input value="${esc(CFG.session.code)}" readonly><label for="pj-n">Nama</label><input id="pj-n" maxlength="40" autocomplete="off" value="${esc(Phone.prof().name||'')}">
+    <label for="pj-a">Area/DDS</label><select id="pj-a"><option value="">Pilih Area/DDS</option>${CFG.areas.map(a=>`<option value="${a.id}" ${Phone.prof().area===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select>
     <label class="rep"><input type="checkbox" id="pj-r"> Saya perwakilan Area</label><button class="big acc" data-p="join">Gabung</button>`;},
   screen(i,me){const c=CFG.interactions[i],my=Store.myResp(i,me.id),q=`<div class="lbl" style="margin-top:8px">${esc(c.label)}</div><div class="pq">${esc(c.q)}</div>`;
     const done=my!=null?`<p style="color:#2F7A4B;font-size:14px">${icon('check','ico" style="width:16px;height:16px;vertical-align:-3px')} Jawaban tersimpan. Anda masih bisa mengubahnya selama voting dibuka.</p><button class="btn" data-p="unresp" style="width:100%;height:44px">Batalkan jawaban</button>`:'';
@@ -2405,7 +2421,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     return q;},
   res(r,okMsg){if(!r.ok){this.msg=r.err;}else if(okMsg)UI.toast(okMsg);this.render();},
   click(e){const t=e.target.closest('[data-p]');if(!t)return;const a=t.dataset.p,v=t.dataset.v,me=this.me,i=this.active();
-    if(a==='join'){const r=Store.join({name:$('#pj-n').value,area:$('#pj-a').value,dept:$('#pj-d').value,rep:$('#pj-r').checked});if(r.ok){this.me=r.p.id;try{localStorage.setItem(ME_KEY,r.p.id);}catch(x){}}return this.res(r,'Terhubung ke sesi');}
+    if(a==='join'){const prof={name:$('#pj-n').value.trim(),area:$('#pj-a').value,rep:$('#pj-r').checked};const r=Store.join(prof);if(r.ok){this.me=r.p.id;try{localStorage.setItem(ME_KEY,r.p.id);localStorage.setItem(ME_KEY+'-prof',JSON.stringify({...prof,epoch:null}));}catch(x){}}return this.res(r,'Terhubung ke sesi');}
     if(a==='leave'){this.me=null;try{localStorage.removeItem(ME_KEY);}catch(x){}return this.render();}
     if(a==='rate'||a==='single')return this.res(Store.respond(i,me,+v),'Jawaban tersimpan');
     if(a==='mtog'){const M=this.multi,k=+v;if(M.has(k))M.delete(k);else if(M.size<CFG.interactions[i].max)M.add(k);else this.msg=`Maksimal ${CFG.interactions[i].max} pilihan.`;return this.render();}

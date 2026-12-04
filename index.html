@@ -924,7 +924,7 @@ const CFG={
     workshop:{type:'workshop',label:'CRM Activation Lab',q:'Susun satu inisiatif CRM untuk Area Anda.'},
     /* each option maps to the YOURS answer shown later (ymsg): 0-2 = the three benefits, 3 = master message */
     /* Predict & Reveal prologue */
-    pv:{type:'predict',label:'Tebak angka 1',q:'Menurut Anda, berapa pengunjung website Yamaha dalam satu tahun?',min:0,max:40000000,step:100000,unit:'pengunjung',sim:{mu:7000000,sd:.9,log:true}},
+    pv:{type:'predict',label:'Tebak angka 1',q:'Menurut Anda, berapa pengunjung website Yamaha dalam satu tahun?',min:0,max:12000000,axisMax:20000000,step:100000,unit:'pengunjung',sim:{mu:5000000,sd:.7,log:true}},
     pc:{type:'predict',label:'Tebak angka 2',q:'Dari setiap 100 online prospects Yamaha, menurut Anda berapa yang belum tercatat melakukan pembelian?',min:0,max:100,step:1,unit:'dari 100',sim:{mu:78,sd:13}},
     shop:{type:'single',label:'Pemanasan',q:'Menurut Anda, masalah apa yang paling sering terjadi di dealer saat konsumen mau beli motor?',
       options:['Stok motor yang dicari tidak ready','Konsumen yang ingin bayar cash kadang diarahkan ke kredit','Konsumen tidak tahu status pesanannya','Proses beli terasa lama dan ribet'],sim:[.34,.28,.16,.22]},
@@ -1556,8 +1556,8 @@ function dealerSVG(cls=''){return `<svg class="dealer ${cls}" viewBox="0 0 1920 
  <path d="M1240 700 L1330 540 M1290 700 L1370 560 M1506 700 L1596 540 M1556 700 L1636 560" stroke="#fff" stroke-width="10" opacity=".7"/>
  <rect x="1405" y="640" width="70" height="212" rx="6" fill="#F4C8AE"/><circle cx="1462" cy="750" r="4" fill="#C9442E"/></svg>`;}
 const PV={
-  x(c,v){return 160+(clamp(v,c.min,c.max)-c.min)/(c.max-c.min)*1600;},
-  html(iid){const c=CFG.interactions[iid],T=[0,.25,.5,.75,1].map(t=>c.min+(c.max-c.min)*t);
+  x(c,v){const M=c.axisMax??c.max;return 160+(clamp(v,c.min,M)-c.min)/(M-c.min)*1600;},
+  html(iid){const c=CFG.interactions[iid],M=c.axisMax??c.max,T=[0,.25,.5,.75,1].map(t=>c.min+(M-c.min)*t);
     return `<div class="pv blk"><div class="pv-wait blk"><div class="pv-bar"><i></i></div><div class="pv-wl"><b data-pn>0</b> dari <span data-pt>0</span> peserta sudah menebak. Angkanya dirahasiakan dulu.</div><div class="pv-dots"></div></div>
      <div class="pv-axis blk"><i class="ax"></i>${T.map(v=>`<span style="left:${PV.x(c,v)}px">${fmtC(v)}</span>`).join('')}</div>
      <svg class="pv-lines blk" viewBox="0 0 1920 1080"></svg><div class="pv-marks blk"></div><div class="pv-actual blk"><i></i><span class="pill grad"></span></div></div>`;},
@@ -2417,7 +2417,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     if(a==='wreview'||a==='wsubmit'){const p=Store.P(me);return this.res(Store.setInitStatus(p.area,a==='wsubmit'?'submitted':'review',me),a==='wsubmit'?'Inisiatif terkirim':'Ditandai siap direview');}
     if(a==='rd'){this.rd=+v;return this.render();}
     if(a==='csub'){const p=Store.P(me);const r=Store.commit(p.area,me,{readiness:this.rd??Store.s.commits[p.area]?.readiness,pic:$('#pc-p').value,date:$('#pc-d').value,support:$('#pc-s').value});return this.res(r,'Komitmen tersimpan');}},
-  input(e){const t=e.target;if(t.id==='pv-r'||t.id==='pv-n'){const v=Math.round(+t.value);if(!Number.isFinite(v))return;this.pvv=v;const sh=$('#pv-show');if(sh)sh.textContent=fmtN(v);const o=$(t.id==='pv-r'?'#pv-n':'#pv-r');if(o)o.value=v;return;}
+  input(e){const t=e.target;if(t.id==='pv-r'||t.id==='pv-n'){let v=Math.round(+t.value);if(!Number.isFinite(v))return;const lo=+t.min||0,hi=t.max!==''?+t.max:Infinity;if(v>hi||v<lo){v=clamp(v,lo,hi);t.value=v;}this.pvv=v;const sh=$('#pv-show');if(sh)sh.textContent=fmtN(v);const o=$(t.id==='pv-r'?'#pv-n':'#pv-r');if(o)o.value=v;return;}
     if(!t.dataset.k)return;clearTimeout(t._sv);t._sv=setTimeout(()=>{const p=Store.P(this.me);if(!p)return;
     const r=Store.editField(p.area,t.dataset.k,t.value,+t.dataset.ver,this.me);const cf=$(`[data-cf="${t.dataset.k}"]`);
     if(r.ok){t.dataset.ver=r.ver;if(cf)cf.textContent='';}else if(cf)cf.textContent=r.err;},600);}

@@ -811,6 +811,55 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 
 #phone .sending{display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.35;color:#8A5A2B;background:#FFF4E6;border-radius:12px;padding:10px 12px;margin:0 0 12px}
 #phone .sending .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infinite;flex:none;margin:0}
+
+/* funnel -> loop morph */
+.fun .morph{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.fun.mx .morph{opacity:1}
+.fun.mx .stg.s0,.fun.mx .stg.s1,.fun.mx .stg.s2,.fun.mx .stg.s3{opacity:0!important;transition:opacity .15s}
+.fun .morph .mb{transition:stroke-width .5s cubic-bezier(.2,.8,.2,1),filter .5s}
+.fun .morph .mb.lit{stroke-width:118;filter:drop-shadow(0 0 22px rgba(255,120,60,.55))}
+.fun .morph .mlab{opacity:0;transition:opacity .6s;font:500 21px Inter,sans-serif;letter-spacing:.01em}
+.fun.mdone .morph .mlab{opacity:1;transition-delay:.15s}
+.fun .morph .comet{opacity:0;transition:opacity .6s}
+
+.fun .morph .pulse{opacity:0;transform-box:view-box;transform-origin:760px 560px}
+.fun.mdone .morph .pulse{animation:mpulse 1.4s cubic-bezier(.2,.7,.2,1) 1}
+@keyframes mpulse{0%{opacity:.7;transform:scale(1);stroke-width:14}100%{opacity:0;transform:scale(1.45);stroke-width:2}}
+
+/* Satu konsumen, dua cerita */
+.ts{position:absolute;inset:0;--rt:.95s}
+.ts .h-z{opacity:0;transition:opacity .7s}.ts .h-a{transition:opacity .7s}
+.ts.done .h-z{opacity:1}.ts.done .h-a{opacity:0}
+.ts .colh{position:absolute;top:262px;display:flex;align-items:center;gap:16px}
+.ts .colh .fig{position:relative;margin:0;left:auto;top:auto}
+.ts .colh.a{right:1080px}.ts .colh.b{left:1080px}
+.ts .colh.a .pill{background:#ECE8E4;color:#8C8580;border-color:transparent}
+.ts .colh.a .fig{--fc:#C9C2BC}.ts .colh.b .fig{--fc:var(--burnt)}
+.ts .trk{position:absolute;width:3px;background:repeating-linear-gradient(#D9D3CD 0 6px,transparent 6px 12px)}
+.ts .trk.a{left:898px}.ts .trk.b{left:1019px}
+.ts .trk .fill{position:absolute;left:0;top:0;width:100%;height:0;transition:height .4s}
+.ts .trk.b .fill{background:linear-gradient(#F2814E,#E9572C);box-shadow:0 0 14px rgba(233,87,44,.45)}
+.ts .trk .dot{position:absolute;left:-8px;top:-8px;width:19px;height:19px;border-radius:50%;transition:top .4s,opacity .6s}
+.ts .trk.a .dot{background:#C9C2BC}.ts .trk.b .dot{background:#fff;border:4px solid var(--burnt);box-shadow:0 0 0 7px rgba(233,87,44,.15)}
+.ts.play .trk .fill{height:100%;transition:height calc(var(--rt)*5) linear .3s}
+.ts.play .trk .dot{top:calc(100% - 8px);transition:top calc(var(--rt)*5) linear .3s}
+.ts.play .trk.a .dot{opacity:.25;transition:top calc(var(--rt)*5) linear .3s,opacity 2s ease calc(var(--rt)*3)}
+.ts .tr{position:absolute;left:0;right:0;height:60px;margin-top:-30px;display:grid;grid-template-columns:1fr 160px 1fr;align-items:center;column-gap:0}
+.ts .tr .ta{justify-self:end;margin-right:44px;font-size:23px;color:#8C8580;text-align:right;max-width:520px}
+.ts .tr .ta.gap{color:#C9C2BC;letter-spacing:.2em}
+.ts .tr .tt{justify-self:center;font-size:16px;font-weight:500;color:var(--ink3);letter-spacing:.02em;text-transform:uppercase}
+.ts .tr .tb{justify-self:start;margin-left:44px}
+.ts .tr .tb span{display:inline-block;font-size:23px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 20px;box-shadow:0 12px 30px -18px rgba(120,40,10,.35)}
+.ts .tr.first .tb span{background:var(--blush,#FDE6DA)}
+.ts .tr:not(.first) .ta,.ts .tr:not(.first) .tb,.ts .tr:not(.first) .tt{opacity:0;translate:0 14px;transition:opacity .3s,translate .3s}
+.ts.play .tr:not(.first) .tt{opacity:1;translate:0 0;transition:opacity .5s calc(.3s + var(--rt)*var(--i) - .2s),translate .6s calc(.3s + var(--rt)*var(--i) - .2s)}
+.ts.play .tr:not(.first) .tb{opacity:1;translate:0 0;transition:opacity .5s calc(.3s + var(--rt)*var(--i)),translate .7s cubic-bezier(.2,.9,.25,1.2) calc(.3s + var(--rt)*var(--i))}
+.ts.play .tr:not(.first) .ta{opacity:calc(1 - var(--i)*.13);translate:0 0;transition:opacity .5s calc(.3s + var(--rt)*var(--i)),translate .6s calc(.3s + var(--rt)*var(--i))}
+.ts .tend{position:absolute;top:900px;display:flex;align-items:center;gap:16px;font-size:24px;opacity:0;transition:opacity .8s}
+.ts .tend .fig{position:relative;margin:0;left:auto;top:auto}
+.ts .tend.a{right:1080px;color:#A39C97}.ts .tend.a .fig{--fc:#DDD7D1}
+.ts .tend.b{left:1080px;color:var(--ink);font-weight:500}.ts .tend.b .fig{--fc:var(--burnt)}.ts .tend.b .friend{--fc:#F2AD66;margin-left:-14px}
+.ts.done .tend{opacity:1}.ts.done .tend.b{transition-delay:.35s}
 /* ===== Kolase UI (aksen oranye menyala) ===== */
 :root{--uo:#FF6A2B;--uo2:#FF9A5C;--uglow:rgba(255,106,43,.5);--uink:#141414}
 .uc{position:absolute;z-index:6;pointer-events:none;font-family:Inter,system-ui,sans-serif;color:var(--uink)}
@@ -959,6 +1008,10 @@ const CFG={
   session:{title:'Beyond the Funnel',code:'YMH-2612',joinHost:'tithodr.github.io',joinPath:'/presentation/',demo:true},
   leader:{respond:10,quizRight:10,text:10,textMax:3,idea:20,ideaMax:3,voteGiven:2,voteMax:5,voteGot:3,field:5,commit:20,show:10,
     rule:'Cara hitung: setiap jawaban polling, tebakan, atau kuis +10 · kuis benar +10 · jawaban teks +10 (maks. 3) · kirim ide +20 (maks. 3) · vote ide +2 (maks. 5) · ide Anda di-vote peserta lain +3 per vote · isi field workshop +5 · komitmen Area +20. Kirim hati tidak dihitung.'},
+  twostory:{who:'Dimas, 27 tahun',motor:'NMAX',
+    rows:[['Hari 1','Beli NMAX di dealer','Beli NMAX di dealer'],['Minggu 1','Tidak ada kabar','Pesan terima kasih dan tips awal'],['Bulan 2','Lupa jadwal servis pertama','Diingatkan servis pertama'],
+      ['Bulan 5','','Diundang riding komunitas di Areanya'],['Tahun 1','Servis di bengkel terdekat saja','Mengajak teman beli di dealer yang sama'],['Tahun 3','Ganti motor, tanpa ingat dealer lama','Kembali untuk upgrade ke tipe baru']],
+    endA:'Ceritanya berhenti di hari pertama.',endB:'Ceritanya terus berjalan, dan bertambah satu teman.',punch:['Motornya sama.','Ceritanya yang beda.']},
   live:{topic:'yamaha-btf',salt:'q7k2v9m4',brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt']},
   brand:{name:'YAMAHA',product:'Beyond the Funnel'},
   tagline:'Everything starts with a connection.',
@@ -1172,6 +1225,7 @@ const NOTES={
   join:'Ajak semua peserta memindai QR atau membuka link, lalu mengisi nama dan Area/DDS. Setiap peserta muncul sebagai titik yang berkumpul sesuai Area. Lanjutkan setelah sebagian besar Area terhubung. Catatan: domain di QR masih placeholder sampai hosting produksi ditentukan.',
   t1f:'Sebelum masuk ke CRM, ajak peserta melihat gambaran besarnya dulu. Ada lima peran di Digital Marketing Communication yang bersama-sama menjaga satu perjalanan konsumen, dari klik pertama sampai menjadi pelanggan setia.',
   funnel:'Tekan → untuk membahas tim satu per satu sesuai urutan funnel: Social Media Optimization (awareness), Website (consideration), E-Commerce/YOURS (conversion), CRM & Omnichannel (loyalty), lalu Digital Data Utilization yang bekerja di semua tahap. Di langkah terakhir, funnel berubah menjadi loop. Pesannya: funnel berhenti di penjualan, tetapi CRM membuatnya terus berputar. Deskripsi tim masih draf dari brief, silakan sesuaikan di config (teams).',
+  twostory:'Satu konsumen, dua cerita, sekitar 2 menit. Tahap 1: perkenalkan Dimas, 27 tahun, yang baru beli NMAX. Ceritanya kita putar dua kali, kiri tanpa CRM dan kanan dengan CRM. Tekan → sekali dan biarkan kedua cerita berjalan bersamaan sampai Tahun 3, tanpa perlu banyak bicara. Tekan → lagi untuk menutup: motornya sama, ceritanya yang beda. Catatan: ini ilustrasi, bukan data konsumen sungguhan.',
   warung:'Hampir semua orang pernah punya crush. Langkah 1: tanya peserta kenapa ada chat yang dibalas panjang, tapi ada juga yang cuma dibaca. Biarkan beberapa orang menjawab, suasananya biasanya langsung cair. Langkah 2: bandingkan yang asal kirim “Hai, lagi apa?” setiap hari dengan yang ingat cerita crush-nya soal kopi yang baru buka. Tekankan bahwa bedanya bukan di seberapa sering mengirim pesan, tapi di seberapa nyambung. Langkah 3: petakan ke istilah CRM. Ingat cerita berarti Customer 360, nyambung di kanal mana pun berarti omnichannel, pesan relevan berarti personalized communication, ingat momen penting berarti loyalty, menyapa duluan berarti retention, dan diceritakan baik ke teman berarti advocacy. Tutup dengan catatan consent: cari tahu boleh, tapi jangan sampai stalking.',
   kf:'Ini jembatan ke bagian CRM. Funnel selesai di penjualan, tetapi hubungan dengan konsumen tidak. Dari sini kita masuk ke kondisi CRM di masing-masing Area.',
   t1:'Lempar pertanyaan pembuka: seberapa jauh kita mengenal konsumen sepanjang perjalanan mereka, bukan hanya saat mereka membeli. Jangan dijawab sendiri. Biarkan Area yang menjawab lewat tiga interaksi berikutnya.',
@@ -1873,6 +1927,37 @@ chTitle('t1f',1,['From first click','to lifelong rider.'],{card:'Sebelum masuk k
    <div class="exitlbl lbl">Sudah beli. Lalu apa?</div>
    <div class="fpanel" data-r="7"><div class="fp"></div></div></div>`;},
  cam(st){if(st>=1&&st<=4)return{dy:(300+(st-1)*124+50-560)*.25,s:1.05};return{};},
+ /* ---- morph funnel -> loop ---- */
+ MC:{x:760,y:560,R:250,span:36,ang:[-90,0,90,180],col:['#F7DCC4','#F2AD66','#EC6A35','#B93526'],ink:['#1A1A1A','#2A1A10','#fff','#fff']},
+ geo(i){const M=this.MC,W=this.W||[900,740,580,420],N=56,L=(W[i]-100),y=350+i*124,a=[],b=[];
+  for(let k=0;k<=N;k++){const t=k/N;a.push([M.x-L/2+t*L,y]);const g=(M.ang[i]-M.span+t*2*M.span)*Math.PI/180;b.push([M.x+M.R*Math.cos(g),M.y+M.R*Math.sin(g)]);}
+  const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);if(d(a[0],b[0])>d(a[0],b[N]))b.reverse();return{a,b};},
+ arcD(i,rev){const M=this.MC,r=M.R,g0=(M.ang[i]-M.span)*Math.PI/180,g1=(M.ang[i]+M.span)*Math.PI/180,P=g=>`${(M.x+r*Math.cos(g)).toFixed(1)} ${(M.y+r*Math.sin(g)).toFixed(1)}`;
+  return rev?`M${P(g1)} A${r} ${r} 0 0 0 ${P(g0)}`:`M${P(g0)} A${r} ${r} 0 0 1 ${P(g1)}`;},
+ morphSvg(){const M=this.MC,T=CFG.teams;
+  return `<svg class="morph" viewBox="0 0 1920 1080"><defs>${[0,1,2,3].map(i=>`<path id="mArc${i}" d="${this.arcD(i,i===2)}"/>`).join('')}
+   <filter id="mGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+   <g class="mbands">${[0,1,2,3].map(i=>`<path class="mb" data-i="${i}" stroke="${M.col[i]}" stroke-width="100" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`).join('')}</g>
+   <g class="mlab">${[0,1,2,3].map(i=>`<text fill="${M.ink[i]}" dy="7"><textPath href="#mArc${i}" startOffset="50%" text-anchor="middle">${esc(T[i].stage.split(' & ')[0])}</textPath></text>`).join('')}</g>
+   <circle class="pulse" cx="760" cy="560" r="250" fill="none" stroke="#FF7A3D" stroke-width="10"/><g class="comet"><circle r="30" fill="#FFB27A" opacity=".55" filter="url(#mGlow)"/><circle r="11" fill="#fff"/></g></svg>`;},
+ setT(t){const E=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;$$('.mb',this.root).forEach((p,i)=>{const g=this.geo(i),u=E(clamp((t-i*.07)/.79,0,1));
+   const pts=g.a.map((q,k)=>{const r=g.b[k],lift=Math.sin(u*Math.PI)*28*(i-1.5);return [q[0]+(r[0]-q[0])*u,q[1]+(r[1]-q[1])*u-lift];});
+   p.setAttribute('d','M'+pts.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'));});},
+ morph(to,instant){const f=$('.fun',this.root);cancelAnimationFrame(this._mr);
+  if(to)f.classList.add('mx');const from=this._mt??(to?0:1);
+  if(instant||reduceMotion){this._mt=to;this.setT(to);if(!to)f.classList.remove('mx');f.classList.toggle('mdone',!!to);this.comet(!!to);return;}
+  f.classList.remove('mdone');this.comet(false);if(to&&window.SFX&&SFX.morph)SFX.morph();
+  const t0=performance.now(),dur=to?1900:1200;
+  const tick=now=>{const k=clamp((now-t0)/dur,0,1),v=from+(to-from)*k;this._mt=v;this.setT(v);
+   if(k<1)this._mr=requestAnimationFrame(tick);else{if(to){f.classList.add('mdone');this.comet(true);}else f.classList.remove('mx');}};
+  this._mr=requestAnimationFrame(tick);},
+ comet(on){cancelAnimationFrame(this._cr);const c=$('.comet',this.root);if(!c)return;c.style.opacity=on?1:0;if(!on){$$('.mb',this.root).forEach(p=>p.classList.remove('lit'));return;}
+  const M=this.MC;let a=this._ca??-150,last=performance.now();
+  const tick=now=>{a=(a+(now-last)*0.05)%360;last=now;this._ca=a;const g=a*Math.PI/180;c.setAttribute('transform',`translate(${(M.x+M.R*Math.cos(g)).toFixed(1)} ${(M.y+M.R*Math.sin(g)).toFixed(1)})`);
+   $$('.mb',this.root).forEach((p,i)=>{let d=((a-M.ang[i])%360+540)%360-180;p.classList.toggle('lit',Math.abs(d)<M.span+4);});
+   if(App.scene()===this)this._cr=requestAnimationFrame(tick);};
+  this._cr=requestAnimationFrame(tick);},
+ leave(){cancelAnimationFrame(this._cr);cancelAnimationFrame(this._mr);},
  panel(st){const T=CFG.teams;
   if(st===0)return `<div class="lbl">Lima tim, satu perjalanan konsumen</div>${T.map(t=>`<div class="fr"><span>${esc(t.stage)}</span><b>${esc(t.team)}</b></div>`).join('')}`;
   if(st===6)return `<div class="lbl">Dari funnel ke loop</div><p class="t-l" style="margin:14px 0 18px">Funnel berhenti di penjualan. CRM dan omnichannel membuatnya terus berputar, dari pelanggan setia kembali ke awareness lewat advocacy dan repurchase.</p><p class="t-m muted" style="margin:0">Di tengahnya ada data yang menghubungkan semua tahap.</p><div class="ana"><img src="${ELU.chat}" alt=""><div><div class="k" style="margin:0 0 3px">Ibarat PDKT ke crush</div>${esc(CFG.analogy.loop)}</div></div>`;
@@ -1901,6 +1986,24 @@ keyMsg('kf',1,['A funnel ends at the sale.','A relationship doesn’t.'],100,'Fu
 
 /* ---------- 02 THE REALITY ---------- */
 chTitle('t1',2,['How well do we know','our customers?'],{card:'Seberapa jauh kita mengenal konsumen Yamaha, bukan hanya ketika mereka membeli motor, tetapi sepanjang perjalanan mereka bersama Yamaha?'}),
+{id:'twostory',ch:1,env:'neutral',title:'Satu konsumen, dua cerita',steps:3,
+ html(){const D=CFG.twostory,R=D.rows,y0=360,dy=92;
+  return `<div class="ts">
+   <div class="hdr h-a"><div class="row" data-r="0"><span class="lbl">Ilustrasi · ${esc(D.who)}</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Satu konsumen, dua cerita.'])}</div></div>
+   <div class="hdr h-z"><div class="row"><span class="lbl">Ilustrasi · ${esc(D.who)}</span></div><div class="h-m">${esc(D.punch[0])} <em class="ac">${esc(D.punch[1])}</em></div></div>
+   <div class="colh a" data-r="2" data-k="fade">${fig(0,0,44,'me')}<span class="pill">Tanpa CRM</span></div>
+   <div class="colh b" data-r="2" data-k="fade"><span class="pill grad">Dengan CRM</span>${fig(0,0,44,'me')}</div>
+   <div class="trk a" style="top:${y0}px;height:${dy*(R.length-1)}px"><i class="fill"></i><i class="dot"></i></div>
+   <div class="trk b" style="top:${y0}px;height:${dy*(R.length-1)}px"><i class="fill"></i><i class="dot"></i></div>
+   ${R.map((r,i)=>`<div class="tr ${i?'':'first'}" style="top:${y0+i*dy}px;--i:${i}" ${i?'':'data-r="3" data-k="fade"'}>
+     <div class="ta ${r[1]?'':'gap'}">${r[1]?esc(r[1]):'…'}</div><div class="tt">${esc(r[0])}</div><div class="tb"><span>${esc(r[2])}</span></div></div>`).join('')}
+   <div class="tend a">${fig(0,0,40,'gone')}<span>${esc(D.endA)}</span></div>
+   <div class="tend b"><span>${esc(D.endB)}</span>${fig(0,0,40,'me')}${fig(0,0,40,'me friend')}</div>
+  </div>`;},
+ setStep(st,prev,entering){const r=$('.ts',this.root);if(!r)return;
+  if(entering||st<1){r.classList.remove('play');void r.offsetWidth;}
+  r.classList.toggle('play',st>=1);r.classList.toggle('done',st>=2);
+  if(st>=1&&prev<1&&!entering&&window.SFX&&SFX.pad)SFX.pad(true);}},
 {id:'maturity',ch:2,env:'neutral',title:'Interaction 01 · CRM maturity',ix:'maturity',steps:2,
  html(){const c=CFG.interactions.maturity;return `${ixHead('maturity')}
   <div class="vbars res" data-r="3" data-k="kids">${c.scale.map((s,i)=>`<div class="vbar"><div class="val tnum" data-pv>0%</div><div class="bar" data-b></div><div class="sc">${i+1}</div><div class="sl">${esc(s)}</div></div>`).join('')}</div>

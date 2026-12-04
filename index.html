@@ -896,7 +896,7 @@ const CFG={
     workshop:{type:'workshop',label:'CRM Activation Lab',q:'Susun satu inisiatif CRM untuk Area Anda.'},
     /* each option maps to the YOURS answer shown later (ymsg): 0-2 = the three benefits, 3 = master message */
     /* Predict & Reveal prologue */
-    pv:{type:'predict',label:'Tebak angka 1',q:'Menurut Anda, berapa kali website Yamaha dikunjungi dalam satu hari?',min:0,max:100000,step:500,unit:'kunjungan',sim:{mu:30000,sd:1.0,log:true}},
+    pv:{type:'predict',label:'Tebak angka 1',q:'Menurut Anda, rata-rata berapa pengguna aktif website Yamaha dalam satu hari?',min:0,max:100000,step:500,unit:'pengguna',sim:{mu:30000,sd:1.0,log:true}},
     pc:{type:'predict',label:'Tebak angka 2',q:'Dari setiap 100 online prospects Yamaha, menurut Anda berapa yang belum tercatat melakukan pembelian?',min:0,max:100,step:1,unit:'dari 100',sim:{mu:78,sd:13}},
     shop:{type:'single',label:'Pemanasan',q:'Menurut Anda, masalah apa yang paling sering terjadi di dealer saat konsumen mau beli motor?',
       options:['Stok motor yang dicari tidak ready','Konsumen yang ingin bayar cash kadang diarahkan ke kredit','Konsumen tidak tahu status pesanannya','Proses beli terasa lama dan ribet'],sim:[.34,.28,.16,.22]},
@@ -959,10 +959,10 @@ const CFG={
     loop:'Pelanggan setia mengajak teman, jadi warung makin ramai tanpa perlu memasang spanduk baru.'},
   /* ---- Predict & Reveal prologue: provisional references, validate or replace with approved data before production ---- */
   prologue:{
-    visits:{annual:21000000,period:'2025',roundTo:500,hours:8,
-      note:'Rata-rata harian dari ±21 juta kunjungan website sepanjang 2025. Angka sementara, perlu divalidasi.',
-      symbol:'Setiap figur adalah simbol kunjungan website, bukan jumlah orang unik.',
-      network:'Ilustrasi: gabungan seluruh jaringan dealer, dengan 8 jam operasional per hari. Bukan kunjungan nyata di satu dealer.'},
+    visits:{daily:45072,hours:8,
+      note:'Rata-rata pengguna aktif website Yamaha per hari (data internal).',
+      symbol:'Setiap figur mewakili pengguna aktif website.',
+      network:'Ilustrasi: gabungan seluruh jaringan dealer, dengan 8 jam operasional per hari. Bukan kedatangan nyata di satu dealer.'},
     conversion:{rate:3.3,note:'Conversion rate online prospects 2025: 3,3%. Angka sementara, perlu divalidasi.'},
     situations:['Masih mencari informasi.','Sedang membandingkan produk.','Menunggu waktu yang tepat.','Mempertimbangkan cicilan.','Membutuhkan rekomendasi.','Belum menemukan produk yang sesuai.','Sudah tidak berminat.']
   },
@@ -1041,7 +1041,7 @@ const CFG={
 
 /* Presenter notes (Bahasa Indonesia). Main screen stays minimal; detail lives here. */
 const NOTES={
-  pr1:'Tebak angka pertama, sekitar 2 sampai 3 menit. Tahap A: “Coba tebak, berapa kali website Yamaha dikunjungi dalam satu hari? Jawab di HP.” Layar hanya menampilkan berapa orang yang sudah menebak. Tekan → untuk menutup dan menampilkan semua tebakan (tahap B). Tekan → lagi untuk membuka angka acuan (tahap C). Tahap D: “Sekarang, bayangkan semua kunjungan itu datang ke dealer kita.” Tekan → untuk menampilkan per jam, per menit, lalu per detik. Jelaskan bahwa figur hanya simbol kunjungan, dan hitungannya ilustrasi gabungan seluruh dealer. Tahap E: bacakan dua pertanyaan refleksi, lalu tutup dengan “Digital traffic is not just traffic.” Tidak ada pemenang atau skor.',
+  pr1:'Tebak angka pertama, sekitar 2 sampai 3 menit. Tahap A: “Coba tebak, rata-rata berapa pengguna aktif website Yamaha dalam satu hari? Jawab di HP.” Layar hanya menampilkan berapa orang yang sudah menebak. Tekan → untuk menutup dan menampilkan semua tebakan (tahap B). Tekan → lagi untuk membuka angka acuan (tahap C). Tahap D: “Sekarang, bayangkan 45 ribu orang itu datang ke dealer kita.” Tekan → untuk menampilkan per jam, per menit, lalu per detik. Jelaskan bahwa figur mewakili pengguna aktif website, dan hitungan per jam sampai per detik adalah ilustrasi gabungan seluruh dealer. Tahap E: bacakan dua pertanyaan refleksi, lalu tutup dengan “Digital traffic is not just traffic.” Tidak ada pemenang atau skor.',
   pr2:'Tebak angka kedua, sekitar 2 sampai 3 menit. Tahap A dan B sama seperti tadi. Tahap C: buka angka 97%, lalu tunjukkan 100 figur dengan 3 yang membeli. Tekan → dan kamera beralih ke 97 lainnya: “Bagaimana dengan 97 lainnya?” Tahap D: analogi showroom, lalu dua pertanyaan, lalu kemungkinan situasi mereka. Tegaskan bahwa ini contoh, bukan segmen yang diukur. Tahap E: “Not just a conversion rate. A room for improvement.” Sampaikan sebagai peluang, bukan kegagalan, dan jangan menyiratkan semuanya pasti bisa jadi pembeli.',
   pr3:'Jembatan ke materi utama, sekitar 1 menit. Tekan → untuk tiap kalimat: “Kita tidak hanya butuh lebih banyak traffic. Tidak hanya butuh lebih banyak leads. Kita perlu lebih memahami orang-orang di baliknya.” Beri jeda, lalu tekan → untuk “That’s where CRM begins.” Lanjut langsung ke materi berikutnya.',
   open:'Biarkan opening berjalan beberapa detik tanpa bicara. Setelah itu sapa peserta dan sampaikan bahwa sesi ini bukan briefing satu arah. Ini ruang kerja bersama National dan Area untuk membangun arah CRM.',
@@ -1506,7 +1506,7 @@ function quiz(id,iid){return{id,ch:12,part:2,env:'neutral',title:CFG.interaction
 
 /* ===== Predict & Reveal prologue helpers ===== */
 const fmtN=v=>Number(v).toLocaleString('id-ID');
-function prologueNums(){const V=CFG.prologue.visits,daily=Math.round(V.annual/365/V.roundTo)*V.roundTo,sec=daily/(V.hours*3600),r=CFG.prologue.conversion.rate;
+function prologueNums(){const V=CFG.prologue.visits,daily=V.daily??Math.round(V.annual/365/(V.roundTo||1))*(V.roundTo||1),sec=daily/(V.hours*3600),r=CFG.prologue.conversion.rate;
   return{daily,hour:Math.round(daily/V.hours),minute:Math.round(daily/(V.hours*60)),second:sec>=1?Math.round(sec):Math.round(sec*10)/10,conv:r,buyers:Math.max(1,Math.round(r)),non:Math.round(100-r)};}
 const fig=(x,y,u,cls='',st='')=>`<i class="fig ${cls}" style="left:${x}px;top:${y}px;--u:${u}px;${st}"><b></b><s></s></i>`;
 function dealerSVG(cls=''){return `<svg class="dealer ${cls}" viewBox="0 0 1920 1080"><defs><linearGradient id="dg${cls}" x1="0" x2="1"><stop offset="0" stop-color="#E9572C"/><stop offset="1" stop-color="#F39B57"/></linearGradient></defs>
@@ -1594,14 +1594,14 @@ const SCENE_DEFS=[
   const stream=Array.from({length:22},(_,k)=>`<i class="fig walk" style="--u:24px;offset-path:path('${path}');animation-delay:calc(var(--sd,5s) * ${(-k/22).toFixed(3)})"><b></b><s></s></i>`).join('');
   const eq=[[N.daily,'kedatangan per hari'],[N.hour,'per jam operasional'],[N.minute,'per menit operasional'],[N.second,'per detik operasional','≈']];
   return `<div class="pr" style="position:absolute;inset:0">${prPredictHead('pv')}
-   <div class="pbig blk"><div class="pnum tnum" data-big>0</div><div class="h-s">Website visits. <em class="ac">Every single day.</em></div><div class="lbl" style="margin-top:12px">${esc(V.note)}</div></div>
+   <div class="pbig blk"><div class="pnum tnum" data-big>0</div><div class="h-s">Active website users. <em class="ac">Every single day.</em></div><div class="lbl" style="margin-top:12px">${esc(V.note)}</div></div>
    <div class="hum blk"><div class="crowd">${crowd}</div>${dealerSVG('a')}<div class="streamw">${stream}</div>
     <div class="hdr"><div class="h-m">Now, imagine they walked<br>into our dealerships.</div><div class="t-m muted" style="margin-top:12px">Sekarang, bayangkan mereka datang ke dealer kita.</div></div>
     <div class="eqs">${eq.map(([v,l,s],i)=>`<div class="eq"><b class="tnum">${s||''}${fmtN(v)}</b><span>${l}</span></div>`).join('')}</div>
     <div class="foot hfoot">${esc(V.symbol)} ${esc(V.network)}</div></div>
-   <div class="refl"><div class="rq rq1 h-ms">Jika sebanyak ini kunjungan terjadi di dealer kita, apakah kita akan membiarkan konsumen datang, melihat-lihat, lalu pergi begitu saja?</div>
-    <div class="rq rq2 h-ms">Lalu, mengapa kita harus memperlakukan kunjungan digital secara berbeda?</div>
-    <div class="rfin"><div class="h-l">Digital traffic is not just traffic.</div><div class="h-s" style="margin-top:22px">It’s human interest, attention, and opportunity.</div><div class="t-m muted" style="margin-top:18px">Kunjungan digital bukan sekadar angka. Di baliknya ada minat, perhatian, dan peluang.</div></div></div></div>`;},
+   <div class="refl"><div class="rq rq1 h-ms">Jika sebanyak ini orang datang ke dealer kita setiap hari, apakah kita akan membiarkan mereka melihat-lihat, lalu pergi begitu saja?</div>
+    <div class="rq rq2 h-ms">Lalu, mengapa kita harus memperlakukan pengunjung digital secara berbeda?</div>
+    <div class="rfin"><div class="h-l">Digital traffic is not just traffic.</div><div class="h-s" style="margin-top:22px">It’s human interest, attention, and opportunity.</div><div class="t-m muted" style="margin-top:18px">Pengguna digital bukan sekadar angka. Di balik setiap angka ada minat, perhatian, dan peluang.</div></div></div></div>`;},
  cam(st){return({5:{dx:-110,dy:25,s:.9},6:{dx:-230,dy:40,s:.8}})[st]||{};},
  enter(st,base){this.apply(st,-1,true);},
  setStep(st,prev,entering){this.apply(st,prev,entering);},

@@ -1582,7 +1582,7 @@ const UC=(()=>{
 })();
 
 /* Kolase per slide: on = langkah tampil ('all' atau daftar langkah) */
-const COLLAGE={
+const COLLAGE_OFF={
   open:{on:'all',html:()=>UC.cursor(830,96,'National',{icon:'user'})+UC.cursor(300,666,'Area',{icon:'pin'})+UC.cursor(1540,463,'Dealer',{icon:'cart'})+UC.chat(1090,900,'Hi! 👋','YM')+UC.spark(560,640,34)},
   join:{on:'all',html:()=>UC.cursor(950,332,'Pilih Area Anda',{icon:'pin'})+UC.toast(130,885,'Peserta baru bergabung','Head Office · baru saja','user')+UC.chat(1300,150,'Halo semua! 👋','DS')+UC.spark(1830,330,30)},
   funnel:{on:[0,6],html:()=>UC.brush(1270,700,520,300,'M40 220 C140 80 260 260 360 120 S470 60 490 90',5)+UC.toast(1390,760,'Lead baru masuk','Website · minat NMAX · baru saja','web')+UC.cursor(960,262,'Digital Ads',{icon:'ads'})+UC.chat(940,800,'Servis bulan ini, Kak? ✌','CR')+UC.spark(780,120,46)+UC.spark(830,96,24,true)+UC.spark(1830,700,30)},
@@ -1594,6 +1594,7 @@ const COLLAGE={
   yarea:{on:'all',html:()=>UC.cursor(40,250,'Area',{icon:'pin'})+UC.cursor(860,250,'Dealer',{icon:'cart'})+UC.toast(1060,760,'Peluang diteruskan ke dealer','Dari YOURS · DDS terdekat','pin')+UC.spark(1820,740,32)},
   top:{on:[2],html:()=>UC.chat(880,190,'Siapa juara hari ini? 🏆','YM')+UC.spark(560,330,44)+UC.spark(610,300,22,true)+UC.spark(1180,420,30)+UC.spark(220,640,26,true)}
 };
+const COLLAGE={}; /* kolase dinonaktifkan; definisi lama ada di COLLAGE_OFF */
 const Collage={
   init(sc){const d=COLLAGE[sc.id];if(!d)return;const el=document.createElement('div');el.className='ucl';el.innerHTML=d.html();
     [...el.children].forEach((c,i)=>c.style.setProperty('--d',(0.12+i*0.09).toFixed(2)+'s'));sc.root.appendChild(el);},

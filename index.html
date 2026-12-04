@@ -1061,7 +1061,7 @@ const CFG={
     welcome:[['loop',1600,790,250,.8,-10],['sparkle',300,270,130,.5,8],['heart',290,830,150,-.4,12]],
     join:[['sparkle',860,190,80,.4,0],['cursor',430,505,96,.7,-14]],
     t1f:[['cursor',1650,300,190,.9,-8],['heart',400,800,190,.7,10]],
-    funnel:[['cursor',290,290,90,.5,-10],['heart',490,775,88,.5,8]],
+    funnel:[['cursor',150,330,80,.5,-10],['heart',490,775,88,.5,8]],
     kf:[['loop',1620,290,230,.8,-8],['heart',320,810,170,.5,10]],
     t1:[['chat',1640,300,200,.8,8],['sparkle',380,820,120,.5,0]],
     t2:[['pin',1640,290,170,.8,-6],['bag',380,800,180,.6,8],['sparkle',1480,860,90,-.4,0]],
@@ -1091,7 +1091,7 @@ const NOTES={
   open:'Biarkan opening berjalan beberapa detik tanpa bicara. Setelah itu sapa peserta dan sampaikan bahwa sesi ini bukan briefing satu arah. Ini ruang kerja bersama National dan Area untuk membangun arah CRM.',
   welcome:'Sampaikan filosofi Think National, Act Local, Grow Together. National hadir sebagai enabler dan partner, sedangkan Area adalah pemilik eksekusi di lapangan. Kira-kira sesi ini terdiri dari 20% informasi, 20% arahan, 40% interaksi, dan 20% kolaborasi serta komitmen.',
   join:'Ajak semua peserta memindai QR atau membuka link, lalu mengisi nama dan Area/DDS. Setiap peserta muncul sebagai titik yang berkumpul sesuai Area. Lanjutkan setelah sebagian besar Area terhubung. Catatan: domain di QR masih placeholder sampai hosting produksi ditentukan.',
-  t1f:'Sebelum masuk ke CRM, ajak peserta melihat gambaran besarnya dulu. Ada lima tim digital yang bersama-sama menjaga satu perjalanan konsumen, dari klik pertama sampai menjadi pelanggan setia.',
+  t1f:'Sebelum masuk ke CRM, ajak peserta melihat gambaran besarnya dulu. Ada lima peran di Digital Marketing Communication yang bersama-sama menjaga satu perjalanan konsumen, dari klik pertama sampai menjadi pelanggan setia.',
   funnel:'Tekan → untuk membahas tim satu per satu sesuai urutan funnel: Social Media Optimization (awareness), Website (consideration), E-Commerce/YOURS (conversion), CRM & Omnichannel (loyalty), lalu Digital Data Utilization yang bekerja di semua tahap. Di langkah terakhir, funnel berubah menjadi loop. Pesannya: funnel berhenti di penjualan, tetapi CRM membuatnya terus berputar. Deskripsi tim masih draf dari brief, silakan sesuaikan di config (teams).',
   warung:'Hampir semua orang pernah punya crush. Langkah 1: tanya peserta kenapa ada chat yang dibalas panjang, tapi ada juga yang cuma dibaca. Biarkan beberapa orang menjawab, suasananya biasanya langsung cair. Langkah 2: bandingkan yang asal kirim “Hai, lagi apa?” setiap hari dengan yang ingat cerita crush-nya soal kopi yang baru buka. Tekankan bahwa bedanya bukan di seberapa sering mengirim pesan, tapi di seberapa nyambung. Langkah 3: petakan ke istilah CRM. Ingat cerita berarti Customer 360, nyambung di kanal mana pun berarti omnichannel, pesan relevan berarti personalized communication, ingat momen penting berarti loyalty, menyapa duluan berarti retention, dan diceritakan baik ke teman berarti advocacy. Tutup dengan catatan consent: cari tahu boleh, tapi jangan sampai stalking.',
   kf:'Ini jembatan ke bagian CRM. Funnel selesai di penjualan, tetapi hubungan dengan konsumen tidak. Dari sini kita masuk ke kondisi CRM di masing-masing Area.',
@@ -1724,8 +1724,8 @@ chTitle('t1f',1,['From first click','to lifelong rider.'],{card:'Sebelum masuk k
   const exit=Array.from({length:7},(_,k)=>{const ex=X+(k-3)*34;return `<i class="fd" style="offset-path:path('M${X+(k-3)*10} 760 C ${X+(k-3)*14} 840 ${ex} 880 ${ex} 990');animation:fflow ${3.2+k%3*.5}s ${-k*.55}s linear infinite"></i>`;}).join('');
   const ring=Array.from({length:12},(_,k)=>`<i class="fd" style="offset-path:path('M760 310 A250 250 0 1 1 759.9 310');animation:fring 14s ${-k*14/12}s linear infinite"></i>`).join('');
   return `<div class="fun" style="position:absolute;inset:0">
-   <div class="hdr h-f"><div class="row" data-r="0"><span class="lbl">Gambaran tim digital</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Satu funnel, lima tim.'])}</div></div>
-   <div class="hdr h-b"><div class="row"><span class="lbl">Gambaran tim digital</span></div><div class="h-m">Beyond the funnel.</div></div>
+   <div class="hdr h-f"><div class="row" data-r="0"><span class="lbl">Digital Marketing Communication</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Satu funnel, lima peran.'])}</div></div>
+   <div class="hdr h-b"><div class="row"><span class="lbl">Digital Marketing Communication</span></div><div class="h-m">Beyond the funnel.</div></div>
    <svg class="netsvg" viewBox="0 0 1920 1080"><g class="fl" data-r="6" data-k="lines">${W.map((w,i)=>`<path class="ln" pathLength="1" stroke-dasharray="1" d="M${X+w/2+14} ${350+i*124}H1236" stroke="#C9C1D6" stroke-width="1.2" fill="none"/>`).join('')}</g>
     <g class="ring"><circle cx="760" cy="560" r="250" fill="none" stroke="#CFCDC9" stroke-width="1.3" stroke-dasharray="4 7"/></g></svg>
    <div class="fdots exit">${exit}</div><div class="fdots ringd">${ring}</div>

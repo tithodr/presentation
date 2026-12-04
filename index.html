@@ -1370,8 +1370,8 @@ const Agg={
 
 /* ===== demo simulator: clearly labelled, never active outside demo mode ===== */
 const Sim={running:false,target:CFG.simTarget,speed:1,_t:0,
-  start(){if(this.running)return;this.running=true;this.loop();UI.sync();},
-  pause(){this.running=false;clearTimeout(this._t);UI.sync();},
+  start(){if(this.running)return;this.running=true;this.loop();UI.renderDock&&UI.renderDock();},
+  pause(){this.running=false;clearTimeout(this._t);UI.renderDock&&UI.renderDock();},
   loop(){if(!this.running)return;try{this.tick();}catch(e){console.error(e);}this._t=setTimeout(()=>this.loop(),rnd(160,420)/this.speed);},
   addParticipant(){const a=CFG.areas[wpick(CFG.areas.map((_,i)=>1+((i*7)%5)))];
     return Store.join({name:pick(SAMPLE.names)+' '+String.fromCharCode(65+Math.floor(Math.random()*26))+'.',area:a.id,dept:pick(CFG.departments.slice(0,7))});},
@@ -2246,7 +2246,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     el.innerHTML=h;},
   act(e){const a=e.target.dataset?.act;if(!a)return;const sc=App.scene(),S=Store.s,v=e.target.value;
     if(e.type==='click'&&e.target.tagName==='SELECT')return;
-    const A={sim:()=>{if(LIVE)return;Sim.running?Sim.pause():Sim.start();},reset:()=>{Sim.pause();Store.reset();Phone.me=null;try{localStorage.removeItem(ME_KEY);}catch(x){}App.replay();this.toast('Data demo di-reset');},
+    const A={sim:()=>{if(LIVE)return;Sim.running?Sim.pause():Sim.start();},reset:()=>{Sim.pause();Store.reset();Phone.me=null;try{localStorage.removeItem(ME_KEY);}catch(x){}App.replay();this.toast((LIVE?'Sesi di-reset. Peserta perlu join ulang.':'Data demo di-reset'));},
       target:()=>{Sim.target=+v;},speed:()=>{Sim.speed=+v;},addp:()=>{if(!LIVE)Sim.addParticipant();},
       jump:()=>App.go(+v,{}),prev:()=>App.prev(),next:()=>App.next(),replay:()=>App.replay(),overview:()=>App.toggleOverview(),
       ixopen:()=>{if(sc.ix){Store.setIx(sc.ix,{open:!Store.ix(sc.ix).open});this.toast(Store.ix(sc.ix).open?'Interaksi dibuka':'Interaksi ditutup');}},
@@ -2284,7 +2284,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     else b=this.screen(i,me);
     if(me&&App.scene().part===2)b+=`<button class="heartbtn" data-p="heart"><img src="${ELU.heart}" alt="">Kirim hati</button>`;
     el.innerHTML=`<div class="scr"><div class="pbar">${logo('yamaha')}<span>${Net.role==='phone'?`<i class="lv" title="${Net.status==='on'?'Tersambung ke layar utama':'Menyambungkan…'}"></i>`:''}${App.scene().part===2?'YOURS':esc(CFG.brand.product)} · ${esc(CFG.session.code)}</span></div><div class="pb">${b}${this.msg?`<div class="err">${esc(this.msg)}</div>`:''}</div></div>`;this.msg='';},
-  join(){return `<h2>Let's connect.</h2><p style="color:var(--ink2);margin:0 0 6px;font-size:15px">Ini tampilan ponsel peserta. Respons uji akan masuk ke sesi demo.</p>
+  join(){return `<h2>Let's connect.</h2><p style="color:var(--ink2);margin:0 0 6px;font-size:15px">${LIVE?'Isi nama dan Area Anda. Jawaban Anda akan langsung tampil di layar utama.':'Ini tampilan ponsel peserta. Respons uji akan masuk ke sesi demo.'}</p>
     <label>Kode sesi</label><input value="${esc(CFG.session.code)}" readonly><label for="pj-n">Nama</label><input id="pj-n" maxlength="40" autocomplete="off">
     <label for="pj-a">Area/DDS</label><select id="pj-a"><option value="">Pilih Area/DDS</option>${CFG.areas.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>
     <label for="pj-d">Departemen atau fungsi</label><select id="pj-d">${CFG.departments.map(d=>`<option>${esc(d)}</option>`).join('')}</select>

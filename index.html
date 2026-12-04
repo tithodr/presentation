@@ -503,7 +503,7 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--l
 .pana{flex-basis:100%;display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px;font-size:15px;color:var(--ink2);font-style:italic;line-height:1.35}
 .pana img{width:34px;height:auto;flex:none}
 .war .bowlw{position:absolute;left:220px;top:300px;width:560px;transition:left 1.2s cubic-bezier(.7,0,.2,1),top 1.2s cubic-bezier(.7,0,.2,1),width 1.2s cubic-bezier(.7,0,.2,1)}
-.war .bowlw img{display:block;width:100%;height:auto;animation:e3float 9s ease-in-out infinite;--r:-4deg}
+.war .bowlw img{position:relative;z-index:1;display:block;width:100%;height:auto;animation:e3float 9s ease-in-out infinite;--r:-4deg}
 .war[data-step="1"] .bowlw,.war[data-step="2"] .bowlw{left:104px;top:96px;width:168px}
 .steam{position:absolute;left:30%;top:-20%;width:34%;overflow:visible;transition:opacity .6s}
 .steam path{fill:none;stroke:#CFC6DA;stroke-width:7;stroke-linecap:round;stroke-dasharray:60 140;animation:steam 3.2s linear infinite;opacity:.9}
@@ -797,6 +797,17 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 .lb-empty{position:absolute;left:0;right:0;top:520px;text-align:center;display:none}
 .lb.none .lb-empty{display:block}.lb.none .lb-pod,.lb.none .lb-list{display:none}
 .lb-rule{position:absolute;left:200px;right:200px;bottom:120px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink3)}
+
+/* crush: hati melayang dari gelembung chat */
+.war .hrts{position:absolute;left:60%;top:-34%;width:32%;height:50%;z-index:2;pointer-events:none;transition:opacity .6s}
+.war .hrts i{position:absolute;bottom:0;font-style:normal;font-size:46px;color:#F59A8F;opacity:0;animation:hrt 3.6s ease-in infinite}
+.war .hrts i:nth-child(1){left:0}.war .hrts i:nth-child(2){left:38%;font-size:34px;animation-delay:-1.2s;color:#F2814E}.war .hrts i:nth-child(3){left:72%;font-size:28px;animation-delay:-2.4s}
+@keyframes hrt{0%{transform:translateY(0) scale(.6);opacity:0}20%{opacity:.95}100%{transform:translateY(-170px) scale(1.05) rotate(8deg);opacity:0}}
+.war[data-step="1"] .hrts,.war[data-step="2"] .hrts{opacity:0}
+.bub.rep{align-self:flex-start;border-radius:22px 22px 22px 6px;background:#fff;border:1px solid var(--line)}
+.bubs .seen{align-self:flex-end;font-size:16px;color:var(--ink3);margin-top:-4px}
+.wcons{position:absolute;left:300px;right:300px;bottom:150px;display:flex;align-items:center;gap:14px;color:var(--ink2)}
+.wcons .ico{width:26px;height:26px;color:var(--burnt);flex:none}
 </style>
 </head>
 <body>
@@ -901,11 +912,11 @@ const CFG={
   /* Digital team overview, in funnel order. Descriptions are drafts built from the brief: replace with the team's approved wording.
      kpis: optional official figures, e.g. [{v:'12',l:'label'}]; left empty, nothing is shown. */
   teams:[
-    {stage:'Awareness',team:'Social Media Optimization',ic:'social',role:'Membuat Yamaha dikenal dan dibicarakan di media sosial.',scope:['Konten dan kanal sosial','Community engagement','Insight minat dan produk favorit'],crm:'Memberi sinyal minat dan audiens, supaya komunikasi CRM lebih tepat sasaran.',ana:'Video mie ayam muncul di FYP, lalu orang jadi tahu ada warung enak di dekat rumah.',kpis:[]},
-    {stage:'Consideration',team:'Website',ic:'web',role:'Mengubah rasa penasaran menjadi niat beli dan online leads.',scope:['Informasi produk di website','Online leads dan konsultasi','Digital Sales Assistance'],crm:'Leads dan niat beli yang siap ditindaklanjuti.',ana:'Sebelum mampir, orang mengecek menu, harga, jam buka, dan ulasan dulu.',kpis:[]},
-    {stage:'Conversion',team:'E-Commerce',sub:'YOURS',ic:'yoursMarkColor',role:'Mengelola pengalaman belanja online di YOURS, dari melihat produk sampai membayar.',scope:['Melihat produk dan transaksi','Proses checkout','Kesiapan operasional'],crm:'Data perilaku belanja untuk komunikasi produk dan pengingat checkout.',ana:'Pesan lewat aplikasi pesan-antar. Tinggal klik, mie ayam datang.',kpis:[]},
-    {stage:'Loyalty & Retention',team:'CRM & Omnichannel Marketing',ic:'user',role:'Menjaga hubungan dengan konsumen setelah pembelian, lewat kanal apa pun.',scope:['Customer 360','Yamaha Motor On dan Members','Retention dan pengingat servis','Komunikasi omnichannel'],crm:'Inilah fokus utama sesi kita. Kita bahas lebih dalam setelah ini.',ana:'Abang hafal pesanan langganan. Mau pesan lewat WA, aplikasi, atau datang langsung, pelanggan tetap dikenali.',kpis:[]},
-    {stage:'Di semua tahap',team:'Digital Data Utilization',ic:'data',role:'Mengolah data menjadi insight yang membantu keputusan di setiap tahap.',scope:['Kualitas dan integrasi data','Segmentasi','Cara pengukuran dan dashboard'],crm:'Fondasi untuk segmentasi dan pengukuran CRM.',ana:'Buku catatan abang: menu paling laku, jam ramai, dan siapa saja langganannya.',kpis:[]}],
+    {stage:'Awareness',team:'Social Media Optimization',ic:'social',role:'Membuat Yamaha dikenal dan dibicarakan di media sosial.',scope:['Konten dan kanal sosial','Community engagement','Insight minat dan produk favorit'],crm:'Memberi sinyal minat dan audiens, supaya komunikasi CRM lebih tepat sasaran.',ana:'Pertama kali notice dia, dari story atau dari teman.',kpis:[]},
+    {stage:'Consideration',team:'Website',ic:'web',role:'Mengubah rasa penasaran menjadi niat beli dan online leads.',scope:['Informasi produk di website','Online leads dan konsultasi','Digital Sales Assistance'],crm:'Leads dan niat beli yang siap ditindaklanjuti.',ana:'Sebelum menyapa, cari tahu dulu hobi dan kesukaannya.',kpis:[]},
+    {stage:'Conversion',team:'E-Commerce',sub:'YOURS',ic:'yoursMarkColor',role:'Mengelola pengalaman belanja online di YOURS, dari melihat produk sampai membayar.',scope:['Melihat produk dan transaksi','Proses checkout','Kesiapan operasional'],crm:'Data perilaku belanja untuk komunikasi produk dan pengingat checkout.',ana:'Ajakan ngopi pertama akhirnya diterima.',kpis:[]},
+    {stage:'Loyalty & Retention',team:'CRM & Omnichannel Marketing',ic:'user',role:'Menjaga hubungan dengan konsumen setelah pembelian, lewat kanal apa pun.',scope:['Customer 360','Yamaha Motor On dan Members','Retention dan pengingat servis','Komunikasi omnichannel'],crm:'Inilah fokus utama sesi kita. Kita bahas lebih dalam setelah ini.',ana:'Setelah ngopi pertama, obrolan tetap jalan, tidak menghilang begitu saja.',kpis:[]},
+    {stage:'Di semua tahap',team:'Digital Data Utilization',ic:'data',role:'Mengolah data menjadi insight yang membantu keputusan di setiap tahap.',scope:['Kualitas dan integrasi data','Segmentasi','Cara pengukuran dan dashboard'],crm:'Fondasi untuk segmentasi dan pengukuran CRM.',ana:'Ingat detail-detail yang pernah ia ceritakan.',kpis:[]}],
   autoOpenInteractions:true,   // assumption: entering an interaction scene opens it; leaving closes it
   workshopMinutes:20,
   simTarget:48,
@@ -941,11 +952,11 @@ const CFG={
     {name:'Event & Community',ic:'star',insight:['Keikutsertaan di event','Minat konsumen','Kedekatan dengan komunitas'],opp:['Engagement setelah event','Undangan yang lebih personal','Aktivasi lewat komunitas'],role:['Menjalankan event lokal','Mengumpulkan insight konsumen','Follow-up setelah event']},
     {name:'Dealer Network',ic:'home',insight:['Riwayat pembelian','Hubungan dengan konsumen','Pengalaman memiliki motor','Interaksi aftersales'],opp:['Menjaga konsumen tetap setia','Pengingat servis','Peluang beli lagi','Komunikasi seputar kepemilikan motor'],role:['Koordinasi dengan dealer','Eksekusi operasional di daerah','Memantau performa']}],
   pillars:[
-    {name:'Customer Identification',ana:'Kenal pelanggan: namanya siapa, pesanan favoritnya apa.',tag:'Mengenal konsumen lebih baik.',focus:['Customer 360','Mengenali konsumen','Kualitas data','Memahami kebutuhan konsumen','Segmentasi'],color:'#B93526'},
-    {name:'Customer Acquisition',ana:'Menarik pembeli baru lewat aroma kaldu, spanduk, atau video viral.',tag:'Menghadirkan calon konsumen baru.',focus:['Minat konsumen','Memunculkan niat beli','Digital touchpoint','Mendapatkan leads'],color:'#E35E2C'},
-    {name:'Customer Conversion',ana:'Yang tadinya hanya lewat dan melihat menu, akhirnya duduk dan memesan.',tag:'Mengubah minat menjadi pembelian.',focus:['Digital Sales Assistance','Komunikasi yang relevan','Lead nurturing','Mempermudah proses beli'],color:'#F0A44D'},
-    {name:'Customer Engagement',ana:'Mengobrol santai dan memberi kabar kalau ada menu baru yang sesuai selera.',tag:'Menjaga hubungan yang dekat dan berkelanjutan.',focus:['Komunikasi personal','Kegiatan konsumen','Engagement komunitas','Aktivasi Members'],color:'#D9B36E'},
-    {name:'Customer Retention',ana:'Minggu depan balik lagi, bulan depan juga, dan seterusnya.',tag:'Membuat konsumen setia dalam jangka panjang.',focus:['Pengalaman memiliki motor','Loyalitas','Engagement aftersales','Peluang beli lagi'],color:'#947D9D'}],
+    {name:'Customer Identification',ana:'Tahu dulu siapa dia dan apa yang ia suka.',tag:'Mengenal konsumen lebih baik.',focus:['Customer 360','Mengenali konsumen','Kualitas data','Memahami kebutuhan konsumen','Segmentasi'],color:'#B93526'},
+    {name:'Customer Acquisition',ana:'Membuat ia notice dan tertarik ngobrol.',tag:'Menghadirkan calon konsumen baru.',focus:['Minat konsumen','Memunculkan niat beli','Digital touchpoint','Mendapatkan leads'],color:'#E35E2C'},
+    {name:'Customer Conversion',ana:'Ajakan pertama diterima.',tag:'Mengubah minat menjadi pembelian.',focus:['Digital Sales Assistance','Komunikasi yang relevan','Lead nurturing','Mempermudah proses beli'],color:'#F0A44D'},
+    {name:'Customer Engagement',ana:'Obrolannya nyambung, bukan sekadar basa-basi.',tag:'Menjaga hubungan yang dekat dan berkelanjutan.',focus:['Komunikasi personal','Kegiatan konsumen','Engagement komunitas','Aktivasi Members'],color:'#D9B36E'},
+    {name:'Customer Retention',ana:'Tetap dekat setelah pertemuan pertama.',tag:'Membuat konsumen setia dalam jangka panjang.',focus:['Pengalaman memiliki motor','Loyalitas','Engagement aftersales','Peluang beli lagi'],color:'#947D9D'}],
   roles:{
     national:{t:'National',s:'Menyiapkan dan memampukan',items:['Strategi','Platform dan tools','Data dan segmentasi','Panduan komunikasi','Cara pengukuran','Pendampingan']},
     area:{t:'Area',s:'Menjalankan di lapangan',items:['Insight konsumen lokal','Rencana aktivasi lokal','Koordinasi dengan dealer','Mengelola eksekusi','Memantau performa','Masukan dan perbaikan']},
@@ -977,14 +988,15 @@ const CFG={
   exampleInitiative:{name:'MAXI Members Ride Activation',segment:'Pemilik MAXI yang suka touring.',insight:'Mereka tertarik dengan pengalaman riding dan kegiatan komunitas.',objective:'Meningkatkan engagement dan loyalitas konsumen.',activation:'Undangan yang relevan ke kegiatan riding MAXI di daerah.',
     plan:['Tentukan segmen konsumen yang sesuai.','Siapkan materi komunikasi.','Undang konsumen lewat kanal yang diizinkan.','Jalankan kegiatan riding lokal.','Kumpulkan data kehadiran dan masukan.'],
     support:['Segmentasi konsumen','Panduan komunikasi','Tools komunikasi yang sesuai'],kpi:['Jumlah yang mendaftar','Jumlah yang hadir','Kepuasan peserta']},
-  /* everyday analogy: the running story (swap freely: bengkel langganan, barbershop, warung kopi…) */
-  analogy:{lbl:'Ibaratnya…',title:['Warung mie ayam','langganan.'],q:'Kenapa kita selalu balik ke warung yang sama?',
-    a:{t:'Warung yang lupa',tag:'Funnel',lines:['“Pesan apa, Mas?”','“Pakai sambal? Pangsitnya?”'],note:'Setiap kali datang, semuanya mulai dari nol. Hubungannya berhenti di kasir.'},
-    b:{t:'Warung yang ingat',tag:'Loop',lines:['“Seperti biasa, Mas?”','“Tanpa sawi, pangsit dua, es teh manis.”'],note:'Pelanggan merasa dikenal, jadi ia kembali lagi dan mengajak teman.'},
-    punch:'Bedanya bukan di rasa mie. Bedanya di hubungan.',
-    map:[['Abang hafal pesanan langganan','Customer 360 & data'],['Pesan lewat WA, aplikasi, atau datang langsung, tetap dikenali','Omnichannel'],['Dikabari kalau ada menu baru yang cocok','Personalized communication'],
-      ['Kartu stempel: 10 mangkok, gratis 1','Loyalty & Members activation'],['Lama tak mampir, ditanya kabarnya','Retention & reminder'],['Pelanggan setia mengajak teman sekantor','Advocacy & repurchase']],
-    loop:'Pelanggan setia mengajak teman, jadi warung makin ramai tanpa perlu memasang spanduk baru.'},
+  /* everyday analogy: PDKT ke crush (bisa diganti cerita lain) */
+  analogy:{lbl:'Ibarat PDKT ke crush',title:['Punya','crush?'],q:'Kenapa ada chat yang dibalas panjang, tapi ada juga yang cuma dibaca?',
+    a:{t:'Yang asal kirim pesan',tag:'Funnel',lines:['Hai, lagi apa?','Hai, lagi apa?'],seen:'Dibaca',note:'Pesannya sama setiap hari, dan bisa dikirim ke siapa saja. Wajar kalau cuma dibaca.'},
+    b:{t:'Yang memperhatikan',tag:'Loop',lines:['Kemarin katanya mau coba kopi yang baru buka. Jadi?'],reply:'Jadi dong! Kamu harus coba juga.',note:'Pesannya nyambung dengan yang pernah ia ceritakan, jadi obrolannya berlanjut.'},
+    punch:'Bedanya bukan di seberapa sering mengirim pesan, tapi di seberapa nyambung.',
+    map:[['Ingat yang pernah ia ceritakan: kesukaan, jadwal, rencananya','Customer 360 & data'],['Lewat chat, komentar, atau ketemu langsung, obrolannya tetap nyambung','Omnichannel'],['Mengirim pesan yang relevan, bukan “Hai, lagi apa?” setiap hari','Personalized communication'],
+      ['Ingat momen pentingnya, seperti ulang tahun atau wisuda','Loyalty & Members activation'],['Lama tidak ngobrol, menyapa duluan dengan topik yang ia suka','Retention & reminder'],['Ia cerita ke temannya: “Orangnya asyik.”','Advocacy & repurchase']],
+    consent:'Cari tahu boleh, tapi jangan sampai stalking. Data konsumen juga begitu: dipakai sesuai izin.',
+    loop:'Kalau kesannya baik, teman-temannya ikut tahu, tanpa perlu promosi.'},
   /* ---- Predict & Reveal prologue: provisional references, validate or replace with approved data before production ---- */
   prologue:{
     visits:{annual:16800000,hours:8,
@@ -1006,7 +1018,7 @@ const CFG={
     opportunity:'YOURS menyatukan ketiga kebutuhan itu dalam satu platform online resmi Yamaha, dengan cicilan 0% kartu kredit sebagai keunggulan utamanya.',
     eligible:'Untuk pelanggan yang memenuhi syarat.',
     idea:'Membuat kepemilikan Yamaha terasa lebih personal, praktis, dan mudah dijangkau.',
-    analogy:'Ingat warung mie ayam langganan tadi? Sekarang warungnya bisa dipesan online, tapi tetap warung yang sama: resmi dan bisa dipercaya.',
+    analogy:'Banyak perkenalan sekarang dimulai dari online, asal akunnya asli. YOURS juga begitu: kenalannya bisa lewat online, tapi tetap resmi dari Yamaha.',
     brand:[['Brand philosophy','Membuat kepemilikan Yamaha jadi simpel, terhubung, dan personal.'],['Brand positioning','Ownership Commerce'],['Key strength','Hubungan yang kuat dengan pemilik Yamaha.'],
       ['Brand promise','Membuat kepemilikan Yamaha lebih mudah, lebih personal, dan lebih mudah dijangkau.'],['Strategic fit','Satu ekosistem yang terhubung.']],
     goals:['Menjadikan YOURS tujuan belanja online resmi Yamaha.','Menonjolkan cicilan kartu kredit dan VA sebagai keunggulan utama.','Membangun identitas belanja digital yang khas dan terpercaya.'],
@@ -1077,7 +1089,7 @@ const NOTES={
   join:'Ajak semua peserta memindai QR atau membuka link, lalu mengisi nama, Area/DDS, dan departemen. Setiap peserta muncul sebagai titik yang berkumpul sesuai Area. Lanjutkan setelah sebagian besar Area terhubung. Catatan: domain di QR masih placeholder sampai hosting produksi ditentukan.',
   t1f:'Sebelum masuk ke CRM, ajak peserta melihat gambaran besarnya dulu. Ada lima tim digital yang bersama-sama menjaga satu perjalanan konsumen, dari klik pertama sampai menjadi pelanggan setia.',
   funnel:'Tekan → untuk membahas tim satu per satu sesuai urutan funnel: Social Media Optimization (awareness), Website (consideration), E-Commerce/YOURS (conversion), CRM & Omnichannel (loyalty), lalu Digital Data Utilization yang bekerja di semua tahap. Di langkah terakhir, funnel berubah menjadi loop. Pesannya: funnel berhenti di penjualan, tetapi CRM membuatnya terus berputar. Deskripsi tim masih draf dari brief, silakan sesuaikan di config (teams).',
-  warung:'Semua orang pasti punya warung mie ayam langganan. Langkah 1: tanyakan ke peserta kenapa mereka selalu balik ke warung yang sama, lalu biarkan beberapa orang menjawab. Langkah 2: bandingkan warung yang lupa, yang setiap kali menanyakan ulang pesanan, dengan warung yang ingat dan langsung bertanya “Seperti biasa, Mas?”. Tekankan bahwa bedanya bukan di rasa, melainkan di hubungan. Langkah 3: petakan kebiasaan abang mie ayam ke istilah CRM. Hafal pesanan berarti Customer 360, tetap dikenali di kanal mana pun berarti omnichannel, kartu stempel berarti loyalty, ditanya kabar berarti retention, dan mengajak teman berarti advocacy.',
+  warung:'Hampir semua orang pernah punya crush. Langkah 1: tanya peserta kenapa ada chat yang dibalas panjang, tapi ada juga yang cuma dibaca. Biarkan beberapa orang menjawab, suasananya biasanya langsung cair. Langkah 2: bandingkan yang asal kirim “Hai, lagi apa?” setiap hari dengan yang ingat cerita crush-nya soal kopi yang baru buka. Tekankan bahwa bedanya bukan di seberapa sering mengirim pesan, tapi di seberapa nyambung. Langkah 3: petakan ke istilah CRM. Ingat cerita berarti Customer 360, nyambung di kanal mana pun berarti omnichannel, pesan relevan berarti personalized communication, ingat momen penting berarti loyalty, menyapa duluan berarti retention, dan diceritakan baik ke teman berarti advocacy. Tutup dengan catatan consent: cari tahu boleh, tapi jangan sampai stalking.',
   kf:'Ini jembatan ke bagian CRM. Funnel selesai di penjualan, tetapi hubungan dengan konsumen tidak. Dari sini kita masuk ke kondisi CRM di masing-masing Area.',
   t1:'Lempar pertanyaan pembuka: seberapa jauh kita mengenal konsumen sepanjang perjalanan mereka, bukan hanya saat mereka membeli. Jangan dijawab sendiri. Biarkan Area yang menjawab lewat tiga interaksi berikutnya.',
   maturity:'Minta peserta menilai kematangan CRM di Area masing-masing dengan skala 1 sampai 5. Ingatkan bahwa ini penilaian dari peserta sendiri. Tekan → untuk melihat sebaran per Area. Gunakan hasilnya untuk membuka diskusi, bukan untuk menilai Area.',
@@ -1108,7 +1120,7 @@ const NOTES={
   yours:'Ini pemisah ke Bagian 2. Biarkan transisinya selesai dulu. Naskah: “Terima kasih untuk sesi CRM tadi. Sekarang kita masuk ke topik yang berbeda, yaitu YOURS. Kita akan bahas apa itu YOURS, kenapa penting, bagaimana komunikasinya, dan apa yang bisa kita lakukan bersama.”',
   yice:'Pemanasan. Naskah: “Sebelum masuk ke YOURS, saya mau tanya dulu. Menurut Bapak dan Ibu, masalah apa yang paling sering terjadi di dealer saat konsumen mau beli motor? Silakan jawab di HP.” Tunggu jawaban masuk, lalu bacakan masalah yang paling banyak dipilih. Tutup dengan: “Simpan jawaban ini, nanti kita lihat bagaimana YOURS membantu.” Peserta juga bisa menekan tombol hati di HP kapan saja selama Bagian 2.',
   ywhat:'Langkah 1, kepanjangan nama. Naskah: “YOURS itu singkatan dari Yamaha Online Ultimate Retail Shop.” Tekan →. Langkah 2: “YOURS adalah platform e-commerce khusus yang sedang dikembangkan Yamaha. Konsumen bisa menjelajah, memilih, dan membeli motor secara online. Dan yang menarik, kunjungan yang belum berakhir dengan pembelian pun tetap membantu kita membaca minat konsumen.”',
-  yneeds:'Naskah: “Dari insight konsumen, ada tiga hal yang dipertimbangkan orang sebelum membeli motor: harga dan cara bayar, motor yang pas dengan kebutuhannya, dan rasa percaya pada merek serta tempat belinya.” Tekan →. “YOURS menyatukan ketiganya dalam satu platform resmi, dengan cicilan 0% kartu kredit sebagai keunggulan utama, untuk pelanggan yang memenuhi syarat.” Bisa ditutup dengan analogi warung mie ayam yang sekarang bisa dipesan online.',
+  yneeds:'Naskah: “Dari insight konsumen, ada tiga hal yang dipertimbangkan orang sebelum membeli motor: harga dan cara bayar, motor yang pas dengan kebutuhannya, dan rasa percaya pada merek serta tempat belinya.” Tekan →. “YOURS menyatukan ketiganya dalam satu platform resmi, dengan cicilan 0% kartu kredit sebagai keunggulan utama, untuk pelanggan yang memenuhi syarat.” Bisa ditutup dengan analogi crush: banyak perkenalan sekarang dimulai dari online, asal akunnya asli.',
   ybrand:'Naskah: “Ini identitas YOURS. Filosofinya membuat kepemilikan Yamaha jadi simpel, terhubung, dan personal. Posisinya Ownership Commerce.” Bacakan janji brand dan strategic fit dengan pelan.',
   ymsg:'Langkah 1: “Pesan utama YOURS hanya satu: Cara Baru Beli Motor Yamaha.” Di bawahnya tampil masalah “proses beli terasa lama dan ribet” dari pemanasan tadi. Tekan → untuk tiap manfaat. Setiap manfaat menampilkan masalah dari pemanasan yang dijawabnya, berikut persentase peserta yang memilih. Contoh naskah: “Tadi sekian persen dari kita bilang stok sering tidak ready. Nah, di YOURS ada Kepastian Stok Terjamin.” Untuk manfaat pembayaran: “Kadang konsumen yang ingin bayar cash justru diarahkan ke kredit. Di YOURS, konsumen bisa memilih sendiri metode pembayaran yang praktis dan aman, termasuk VA dan kartu kredit.” Sampaikan dengan netral, tanpa menyalahkan dealer.',
   ylogo:'Naskah: “Logo YOURS punya arti. Simbol Y yang abstrak melambangkan kebebasan memilih, dan bentuknya yang mengalir mencerminkan belanja yang fleksibel dan personal.” Lalu tunjukkan tiga versi logo: “Kalau Area membuat materi, pakai logo apa adanya, dan pilih versi yang sesuai dengan warna latarnya.”',
@@ -1216,6 +1228,7 @@ const wpick=w=>{let s=w.reduce((a,b)=>a+b,0),r=Math.random()*s;for(let i=0;i<w.l
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmtDate=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 const ICONS={
+  shield:'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
   social:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
   web:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18"/>',
   bag:'<path d="M5.5 8.5h13l-1 11.5h-11z"/><path d="M9 8.5a3 3 0 0 1 6 0"/>',
@@ -1720,26 +1733,26 @@ chTitle('t1f',1,['From first click','to lifelong rider.'],{card:'Sebelum masuk k
  cam(st){if(st>=1&&st<=4)return{dy:(300+(st-1)*124+50-560)*.25,s:1.05};return{};},
  panel(st){const T=CFG.teams;
   if(st===0)return `<div class="lbl">Lima tim, satu perjalanan konsumen</div>${T.map(t=>`<div class="fr"><span>${esc(t.stage)}</span><b>${esc(t.team)}</b></div>`).join('')}`;
-  if(st===6)return `<div class="lbl">Dari funnel ke loop</div><p class="t-l" style="margin:14px 0 18px">Funnel berhenti di penjualan. CRM dan omnichannel membuatnya terus berputar, dari pelanggan setia kembali ke awareness lewat advocacy dan repurchase.</p><p class="t-m muted" style="margin:0">Di tengahnya ada data yang menghubungkan semua tahap.</p><div class="ana"><img src="${ELU.bowl}" alt=""><div><div class="k" style="margin:0 0 3px">Ibarat warung mie ayam</div>${esc(CFG.analogy.loop)}</div></div>`;
+  if(st===6)return `<div class="lbl">Dari funnel ke loop</div><p class="t-l" style="margin:14px 0 18px">Funnel berhenti di penjualan. CRM dan omnichannel membuatnya terus berputar, dari pelanggan setia kembali ke awareness lewat advocacy dan repurchase.</p><p class="t-m muted" style="margin:0">Di tengahnya ada data yang menghubungkan semua tahap.</p><div class="ana"><img src="${ELU.chat}" alt=""><div><div class="k" style="margin:0 0 3px">Ibarat PDKT ke crush</div>${esc(CFG.analogy.loop)}</div></div>`;
   const t=T[st-1];return `<div class="fh"><span class="icirc" style="width:56px;height:56px">${icon(t.ic)}</span><div><div class="lbl">${esc(t.stage)}</div><h3>${esc(t.team)}${t.sub?` <span class="faint" style="font-weight:400">· ${esc(t.sub)}</span>`:''}</h3></div></div>
    <p class="t-m" style="margin:0 0 20px">${esc(t.role)}</p><div class="k">Cakupan kerja</div><div class="sc">${t.scope.map(x=>`<span class="pill">${esc(x)}</span>`).join('')}</div>
-   <div class="k">Kontribusi ke CRM</div><p class="t-s" style="margin:0">${esc(t.crm)}</p>${t.ana?`<div class="ana"><img src="${ELU.bowl}" alt=""><div><div class="k" style="margin:0 0 3px">Ibarat warung mie ayam</div>${esc(t.ana)}</div></div>`:''}
+   <div class="k">Kontribusi ke CRM</div><p class="t-s" style="margin:0">${esc(t.crm)}</p>${t.ana?`<div class="ana"><img src="${ELU.chat}" alt=""><div><div class="k" style="margin:0 0 3px">Ibarat PDKT ke crush</div>${esc(t.ana)}</div></div>`:''}
    ${t.kpis&&t.kpis.length?`<div class="kp">${t.kpis.map(k=>`<div><b class="tnum">${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join('')}</div>`:''}`;},
  setStep(st,prev,entering){const f=$('.fun',this.root),fp=$('.fp',this.root);
   if(st>=1&&st<=5)f.dataset.focus=st-1;else delete f.dataset.focus;
   $$('.stg',f).forEach(e=>e.classList.toggle('f',+e.dataset.i===st-1||st===5));f.classList.toggle('loop',st===6);
   const html=this.panel(st);if(entering||reduceMotion){fp.innerHTML=html;return;}
   const a=fp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-12px)'}],{duration:220,easing:'ease-in',fill:'forwards'});a.onfinish=()=>{fp.innerHTML=html;a.cancel();reveal(fp,'up',0,600);};}},
-{id:'warung',ch:1,env:'neutral',title:'Ibaratnya: warung mie ayam langganan',steps:3,
- html(){const A=CFG.analogy,bub=(L,me)=>L.map((l,i)=>`<div class="bub ${i%2?'r':''} ${me?'me':''}">${esc(l)}</div>`).join('');
+{id:'warung',ch:1,env:'neutral',title:'Ibaratnya: PDKT ke crush',steps:3,
+ html(){const A=CFG.analogy,bub=(c,me)=>c.lines.map(l=>`<div class="bub r ${me?'me':''}">${esc(l)}</div>`).join('')+(c.seen?`<div class="seen">${esc(c.seen)}</div>`:'')+(c.reply?`<div class="bub rep">${esc(c.reply)}</div>`:'');
   return `<div class="war" style="position:absolute;inset:0">
-   <div class="bowlw"><svg class="steam" viewBox="0 0 200 160"><path d="M50 150c-20-30 20-50 0-80s20-50 0-70"/><path d="M100 150c-20-30 20-50 0-80s20-50 0-70"/><path d="M150 150c-20-30 20-50 0-80s20-50 0-70"/></svg><img src="${ELU.bowl}" alt="Mangkok mie ayam"></div>
+   <div class="bowlw"><div class="hrts"><i>♥</i><i>♥</i><i>♥</i></div><img src="${ELU.chat}" alt="Gelembung chat"></div>
    <div class="wb wb0" data-b="0"><div class="lbl" data-r="1" data-k="fade">${esc(A.lbl)}</div><div class="h-l" style="margin:14px 0 26px" data-r="2" data-k="mask">${masks(A.title.map(esc))}</div><div class="t-l muted" data-r="4" data-k="fade">${esc(A.q)}</div></div>
-   <div class="wb wb1" data-b="1"><div class="hdr" style="left:300px"><div class="row" data-r="0"><span class="lbl">${esc(A.lbl)}</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Dua warung, dua pengalaman.'])}</div></div>
-    ${[A.a,A.b].map((c,i)=>`<div class="card wc ${i?'yes':''}" style="left:${i?990:120}px" data-r="${2+i}"><div class="row"><span class="pill ${i?'grad':''}">${esc(c.tag)}</span><span class="h-s">${esc(c.t)}</span></div><div class="bubs">${bub(c.lines,!!i)}</div><p class="t-m" style="margin:0">${esc(c.note)}</p></div>`).join('')}
+   <div class="wb wb1" data-b="1"><div class="hdr" style="left:300px"><div class="row" data-r="0"><span class="lbl">${esc(A.lbl)}</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Dua cara, dua hasil.'])}</div></div>
+    ${[A.a,A.b].map((c,i)=>`<div class="card wc ${i?'yes':''}" style="left:${i?990:120}px" data-r="${2+i}"><div class="row"><span class="pill ${i?'grad':''}">${esc(c.tag)}</span><span class="h-s">${esc(c.t)}</span></div><div class="bubs">${bub(c,!!i)}</div><p class="t-m" style="margin:0">${esc(c.note)}</p></div>`).join('')}
     <div class="punch h-s" data-r="5" data-k="fade">${esc(A.punch)}</div></div>
-   <div class="wb wb2" data-b="2"><div class="hdr" style="left:300px"><div class="row" data-r="0"><span class="lbl">Dari warung ke CRM</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Itulah CRM.'])}</div></div>
-    <div class="wmap" data-r="2" data-k="kids">${A.map.map(([a,b])=>`<div class="wm"><span class="t-m">${esc(a)}</span><i></i><span class="pill grad">${esc(b)}</span></div>`).join('')}</div></div></div>`;},
+   <div class="wb wb2" data-b="2"><div class="hdr" style="left:300px"><div class="row" data-r="0"><span class="lbl">Dari crush ke CRM</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Itulah CRM.'])}</div></div>
+    <div class="wmap" data-r="2" data-k="kids">${A.map.map(([a,b])=>`<div class="wm"><span class="t-m">${esc(a)}</span><i></i><span class="pill grad">${esc(b)}</span></div>`).join('')}</div>${A.consent?`<div class="wcons t-m" data-r="4" data-k="fade">${icon('shield','ico')}<span>${esc(A.consent)}</span></div>`:''}</div></div>`;},
  enter(st,base){revealAll($(`[data-b="${st}"]`,this.root),base+200);reveal($('.bowlw',this.root),'pop',base,1300);},
  setStep(st,prev,entering){const w=$('.war',this.root);w.dataset.step=st;if(!entering)revealAll($(`[data-b="${st}"]`,this.root),350);}},
 keyMsg('kf',1,['A funnel ends at the sale.','A relationship doesn’t.'],100,'Funnel selesai di penjualan. Hubungan dengan konsumen tidak.'),
@@ -1817,7 +1830,7 @@ chTitle('t3',4,['One direction.','Different local opportunities.'],{size:'h-l',t
   return `<div class="pillars" style="position:absolute;inset:0"><div class="hdr"><div class="row" data-r="0"><span class="lbl">Kerangka strategi CRM</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Satu arah, lima pilar yang saling terhubung.'])}</div></div>
    <svg class="netsvg wave" viewBox="0 0 1920 1080" data-r="5" data-k="lines"><path class="ln" pathLength="1" stroke-dasharray="1" fill="none" stroke="#CFCDC9" stroke-width="1.3" d="M120 ${Y+40}C 400 ${Y-90} 520 ${Y+120} 780 ${Y}S 1150 ${Y-110} 1400 ${Y+10}S 1700 ${Y+90} 1800 ${Y-30}"/></svg>
    ${CFG.pillars.map((p,i)=>{const s=SH[i];return `<div class="pil" data-i="${i}" style="left:${this.X[i]}px;top:${Y}px"><div class="shape" style="width:${s.w}px;height:${s.h}px;left:${-s.w/2}px;top:${-s.h/2}px;border-radius:${s.r};background:${s.bg};${s.b?'border:'+s.b+';':''}${s.o?'outline:1.5px solid #947D9D;outline-offset:22px;':''}"></div>
-     <div class="ptxt"><div class="pn">0${i+1}</div><h4>${esc(p.name.replace('Customer ',''))}</h4><p>${esc(p.tag)}</p></div><div class="focus">${p.focus.map(f=>`<span class="pill">${esc(f)}</span>`).join('')}${p.ana?`<div class="pana"><img src="${ELU.bowl}" alt="">${esc(p.ana)}</div>`:''}</div></div>`;}).join('')}</div>`;},
+     <div class="ptxt"><div class="pn">0${i+1}</div><h4>${esc(p.name.replace('Customer ',''))}</h4><p>${esc(p.tag)}</p></div><div class="focus">${p.focus.map(f=>`<span class="pill">${esc(f)}</span>`).join('')}${p.ana?`<div class="pana"><img src="${ELU.chat}" alt="">${esc(p.ana)}</div>`:''}</div></div>`;}).join('')}</div>`;},
  enter(st,base){revealAll(this.root,base);if(reduceMotion)return;
   $$('.pil',this.root).forEach((el,i)=>{const s=this.SH[i];el.animate([{offset:0,transform:`translateX(${960-this.X[i]}px)`,opacity:0},{offset:.25,transform:`translateX(${960-this.X[i]}px)`,opacity:1},{transform:'none',opacity:1}],{duration:1500,delay:base+200,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'}).onfinish=function(){this.cancel();};
    $('.shape',el).animate([{offset:0,width:'120px',height:'120px',left:'-60px',top:'-60px',borderRadius:'60px',background:'#E35E2C',borderWidth:'0px',outlineOffset:'0px'},{offset:.4,width:'120px',height:'120px',left:'-60px',top:'-60px',borderRadius:'60px',background:'#E35E2C',borderWidth:'0px',outlineOffset:'0px'},{width:s.w+'px',height:s.h+'px',left:-s.w/2+'px',top:-s.h/2+'px',borderRadius:s.r==='50%'?s.w/2+'px':s.r,background:s.bg,borderWidth:s.b?'14px':'0px',outlineOffset:s.o?'22px':'0px'}],{duration:1600,delay:base+200,easing:'cubic-bezier(.7,0,.2,1)',fill:'both'}).onfinish=function(){this.cancel();};
@@ -1996,7 +2009,7 @@ chTitle('t6',7,['Together, into action.'],{sub:'Satu Area, satu inisiatif CRM.',
 {id:'yneeds',ch:9,part:2,env:'neutral',title:'Kebutuhan konsumen & peluang YOURS',steps:2,
  html:()=>{const Y=CFG.yours;return `<div class="hdr"><div class="row" data-r="0"><span class="lbl">Brand opportunity</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Apa yang dipikirkan orang sebelum beli motor?'])}</div></div>
   <div class="needs" data-r="2" data-k="kids">${Y.needs.map(n=>`<div class="card nd"><img src="${ELU[n.el]}" alt=""><div class="lbl">${esc(n.t)}</div><h4>${esc(n.s)}</h4><p>${esc(n.d)}</p></div>`).join('')}</div>
-  <div class="card opp"><div class="lbl">Peluang YOURS</div><p class="t-l" style="margin:8px 0 4px">${esc(Y.opportunity)}</p><small>${esc(Y.eligible)}</small><div class="ana" style="margin-top:16px"><img src="${ELU.bowl}" alt=""><div>${esc(Y.analogy)}</div></div></div>`;},
+  <div class="card opp"><div class="lbl">Peluang YOURS</div><p class="t-l" style="margin:8px 0 4px">${esc(Y.opportunity)}</p><small>${esc(Y.eligible)}</small><div class="ana" style="margin-top:16px"><img src="${ELU.chat}" alt=""><div>${esc(Y.analogy)}</div></div></div>`;},
  setStep(st){this.root.classList.toggle('s1',st===1);}},
 {id:'ybrand',ch:9,part:2,env:'neutral',title:'Identitas brand YOURS',
  html:()=>{const B=CFG.yours.brand;return `<div class="hdr"><div class="row" data-r="0"><span class="lbl">Identitas brand</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Kenalan lebih dekat dengan YOURS.'])}</div></div>

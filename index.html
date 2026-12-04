@@ -764,6 +764,13 @@ html.solo,html.solo body{background:var(--canvas,#EDEDED);overflow:auto}
 html.solo #stage,html.solo #dock,html.solo #notes,html.solo #help,html.solo #tray,html.solo #toast{display:none!important}
 html.solo #phone{position:fixed;inset:0;left:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;padding:0;background:var(--canvas,#EDEDED);display:block}
 html.solo #phone .scr{border-radius:0;max-width:520px;margin:0 auto}
+
+/* indikator live */
+.lv{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C9C3BD;margin-right:7px;vertical-align:1px}
+html[data-live=on] .lv{background:#3BB273;box-shadow:0 0 0 3px rgba(59,178,115,.18)}
+html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infinite}
+@keyframes lvp{50%{opacity:.35}}
+.lvline{margin:0 0 12px;font-size:13px}
 </style>
 </head>
 <body>
@@ -832,6 +839,7 @@ function qrMatrix(text){
 const pad2=n=>String(n).padStart(2,'0');
 const CFG={
   session:{title:'Beyond the Funnel',code:'YMH-2612',joinHost:'tithodr.github.io',joinPath:'/presentation/',demo:true},
+  live:{topic:'yamaha-btf',salt:'q7k2v9m4',brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt']},
   brand:{name:'YAMAHA',product:'Beyond the Funnel'},
   tagline:'Everything starts with a connection.',
   motto:'Think National. Act Local. Grow Together.',
@@ -1263,13 +1271,16 @@ const Store=(()=>{
   const emit=(type,data)=>{S.log.push({type,at:Date.now()});if(S.log.length>200)S.log.splice(0,100);for(const f of subs)f(type,data);save();};
   addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(!o||!o.participants)return;S=Object.assign(fresh(),o);S.timer.running=false;
     for(const t of ['ix','join','resp','support','idea','vote','init','commit','hl'])for(const f of subs)f(t,{sync:true});}catch(_){}});
-  const id=p=>p+(S.seq++).toString(36);
+  let REC=null,RP=[];
+  const id=p=>{if(RP.length)return RP.shift();const v=p+Date.now().toString(36).slice(-5)+Math.random().toString(36).slice(2,6);if(REC)REC.push(v);return v;};
   const ok=v=>({ok:true,...v}), err=m=>({ok:false,err:m});
   const areaOK=a=>CFG.areas.some(x=>x.id===a);
   const P=pid=>S.participants.find(p=>p.id===pid);
   const ix=i=>S.ix[i]||(S.ix[i]={open:false,show:true,frozen:false});
   const api={
     get s(){return S;},sub(f){subs.add(f);return()=>subs.delete(f);},P,ix,
+    _rec(on){if(on){REC=[];return;}const r=REC||[];REC=null;return r;},_replay(ids){RP=[...ids];},
+    _load(o){S=Object.assign(fresh(),o,{log:S.log});for(const t of ['ix','join','resp','support','idea','vote','init','commit','hl','time'])for(const f of subs)f(t,{sync:true});save();},
     reset(){S=fresh();emit('reset');},
     join({name,area,dept,rep}){name=String(name||'').trim().slice(0,40);
       if(!name)return err('Nama wajib diisi.');if(!areaOK(area))return err('Pilih Area/DDS.');
@@ -2013,6 +2024,100 @@ function layoutCloud(words,W,H){const ctx=layoutCloud.c||(layoutCloud.c=document
       const bx={x:x-12,y:y-6,w:tw+24,h:th+12};if(placed.some(b=>!(bx.x+bx.w<b.x||b.x+b.w<bx.x||bx.y+bx.h<b.y||b.y+b.h<bx.y)))continue;placed.push(bx);out.push({w,f,size,x,y,i});break;}});
   return out;}
 
+/* ===== Live sync: layar presenter <-> HP peserta lewat MQTT broker publik (WebSocket) =====
+   Presenter = sumber data. HP mengirim aksi (join, vote, tebakan, ide), presenter menjalankannya
+   lalu menyiarkan snapshot data + slide aktif. Tanpa backend sendiri, tanpa kredensial. */
+const Mqtt=(()=>{
+  const te=new TextEncoder(),td=new TextDecoder();
+  const str=s=>{const b=te.encode(s);return [b.length>>8,b.length&255,...b];};
+  const vlen=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d);}while(n>0);return o;};
+  const pkt=(h,body)=>{const b=body instanceof Uint8Array?body:Uint8Array.from(body);const L=vlen(b.length);const o=new Uint8Array(1+L.length+b.length);o[0]=h;o.set(L,1);o.set(b,1+L.length);return o;};
+  function Client(url,{onMsg,onUp,onDown}){
+    let ws=null,buf=new Uint8Array(0),pid=1,ping=0,alive=false,closed=false,tries=0,subs=[],inflight=new Map();
+    const send=b=>{try{if(ws&&ws.readyState===1){ws.send(b);return true;}}catch(e){}return false;};
+    const connect=()=>{if(closed)return;try{ws=new WebSocket(url,['mqtt']);}catch(e){return retry();}
+      ws.binaryType='arraybuffer';const to=setTimeout(()=>{try{ws.close();}catch(e){}},8000);
+      ws.onopen=()=>{const id='btf'+Math.random().toString(36).slice(2,12);send(pkt(0x10,[...str('MQTT'),4,0x02,0,30,...str(id)]));};
+      ws.onmessage=e=>{const d=new Uint8Array(e.data);const n=new Uint8Array(buf.length+d.length);n.set(buf);n.set(d,buf.length);buf=n;parse();};
+      ws.onclose=()=>{clearTimeout(to);clearInterval(ping);const was=alive;alive=false;if(was)onDown&&onDown();retry();};
+      ws.onerror=()=>{};
+      api._to=to;};
+    const retry=()=>{if(closed)return;tries++;setTimeout(connect,Math.min(15000,800*tries));};
+    const parse=()=>{for(;;){if(buf.length<2)return;let m=1,v=0,i=1,d;do{if(i>=buf.length)return;d=buf[i++];v+=(d&127)*m;m*=128;}while(d&128);
+      if(buf.length<i+v)return;const h=buf[0],b=buf.slice(i,i+v);buf=buf.slice(i+v);handle(h,b);}};
+    const handle=(h,b)=>{const t=h>>4;
+      if(t===2){clearTimeout(api._to);if(b[1]!==0){try{ws.close();}catch(e){}return;}alive=true;tries=0;
+        ping=setInterval(()=>send(Uint8Array.of(0xC0,0)),20000);
+        subs.forEach(([tp,q])=>doSub(tp,q));for(const [k,p] of inflight)send(p.map((x,j)=>j===0?x|8:x));onUp&&onUp();}
+      else if(t===3){const q=(h>>1)&3,tl=(b[0]<<8)|b[1];const topic=td.decode(b.slice(2,2+tl));let o=2+tl;
+        if(q>0){const id=(b[o]<<8)|b[o+1];o+=2;send(Uint8Array.of(0x40,2,id>>8,id&255));}
+        onMsg&&onMsg(topic,b.slice(o));}
+      else if(t===4){inflight.delete((b[0]<<8)|b[1]);}};
+    const doSub=(tp,q)=>{const id=nid();send(pkt(0x82,[id>>8,id&255,...str(tp),q]));};
+    const nid=()=>{pid=pid%65535+1;return pid;};
+    const api={get up(){return alive;},url,
+      sub(tp,q=0){subs.push([tp,q]);if(alive)doSub(tp,q);},
+      pub(tp,payload,{qos=0,retain=false}={}){const p=payload instanceof Uint8Array?payload:te.encode(payload);
+        const hd=[...str(tp)];let id=0;if(qos){id=nid();hd.push(id>>8,id&255);}
+        const body=new Uint8Array(hd.length+p.length);body.set(hd);body.set(p,hd.length);
+        const P=pkt(0x30|(qos<<1)|(retain?1:0),body);if(qos)inflight.set(id,P);return send(P)||qos>0;},
+      close(){closed=true;try{ws&&ws.close();}catch(e){}}};
+    connect();return api;}
+  return {Client};
+})();
+
+const Net=(()=>{
+  const OPS=['join','respond','unrespond','vote','submitIdea','editIdea','delIdea','editSupport','delSupport','react','editField','setInitStatus','commit'];
+  const live=CFG.live||{};
+  const base=()=>`${live.topic||'yamaha-btf'}/${CFG.session.code}/${live.salt||'x'}`;
+  const z=async(o)=>{const s=JSON.stringify(o);if(typeof CompressionStream==='undefined')return new TextEncoder().encode(s);
+    const st=new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'));const b=new Uint8Array(await new Response(st).arrayBuffer());const o2=new Uint8Array(b.length+1);o2[0]=1;o2.set(b,1);return o2;};
+  const unz=async(b)=>{if(b[0]!==1)return JSON.parse(new TextDecoder().decode(b));
+    const st=new Blob([b.slice(1)]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(st).text());};
+  const N={role:null,clients:[],ver:0,lastKey:'',lastPub:0,seen:new Set(),acks:[],pending:new Map(),orig:{},status:'off',remote:null,
+    enabled(){if(SOLO)return true;const q=new URLSearchParams(location.search);if(q.has('live'))return q.get('live')!=='0';
+      return location.protocol.startsWith('http')&&location.hostname===CFG.session.joinHost;},
+    init(){if(!this.enabled()||typeof WebSocket==='undefined'||!(live.brokers||[]).length)return;
+      this.role=SOLO?'phone':'host';this.role==='host'?this.host():this.phone();},
+    setStatus(s){if(s===this.status)return;this.status=s;document.documentElement.dataset.live=s;
+      if(this.role==='phone')Phone.onStore(new Set(['ix']));else{UI.dockSoon&&UI.dockSoon();if(s==='on'&&!this._told){this._told=1;UI.toast('Live: HP peserta sekarang tersambung ke layar ini',3500);}}},
+    /* ---------- presenter ---------- */
+    host(){const B=base();
+      live.brokers.forEach(u=>{const c=Mqtt.Client(u,{onMsg:(t,b)=>this.onAct(b),onUp:()=>{this.setStatus('on');this.lastKey='';},onDown:()=>this.setStatus(this.clients.some(x=>x.up)?'on':'wait')});c.sub(B+'/act',1);this.clients.push(c);});
+      this.setStatus('wait');Store.sub(()=>this.ver++);
+      setInterval(()=>this.tick(),450);},
+    onAct(b){let a;try{a=JSON.parse(new TextDecoder().decode(b));}catch(e){return;}
+      if(!a||!a.aid||!OPS.includes(a.op)||!Array.isArray(a.args))return;if(this.seen.has(a.aid)){this.lastKey='';return;}this.seen.add(a.aid);this.acks.push(a.aid);if(this.acks.length>600)this.acks.splice(0,300);this.ver++;
+      if(this.seen.size>5000)this.seen=new Set([...this.seen].slice(-2500));
+      try{Store._replay(a.ids||[]);Store[a.op](...a.args);}catch(e){console.warn('aksi HP gagal',e);}finally{Store._replay([]);}},
+    async tick(){const sc=App.scene(),key=`${sc.id}|${sc.step}|${this.ver}`,now=Date.now();
+      if(key===this.lastKey&&now-this.lastPub<15000)return;if(!this.clients.some(c=>c.up))return;
+      this.lastKey=key;this.lastPub=now;const S=Object.assign({},Store.s);delete S.log;
+      const pay=await z({v:1,at:now,scene:sc.id,step:sc.step,S,acks:this.acks.slice(-400)});
+      this.clients.forEach(c=>c.up&&c.pub(base()+'/state',pay,{retain:true}));},
+    /* ---------- HP peserta ---------- */
+    phone(){const B=base();let i=0;
+      const wrapOp=op=>{const orig=this.orig[op]=Store[op].bind(Store);Store[op]=(...args)=>{Store._rec(true);let r;try{r=orig(...args);}finally{var ids=Store._rec(false);}
+        if(r&&r.ok===false)return r;const a={aid:Math.random().toString(36).slice(2)+Date.now().toString(36),op,args,ids,t:Date.now()};
+        this.pending.set(a.aid,a);this.sendAct(a);return r;};};
+      OPS.forEach(wrapOp);
+      setInterval(()=>{const now=Date.now();for(const a of this.pending.values())if(now-a.t>3000){a.t=now;this.sendAct(a);}},1500);
+      const tryNext=()=>{const u=live.brokers[i%live.brokers.length];i++;let up=false;
+        const c=Mqtt.Client(u,{onUp:()=>{up=true;this.client=c;this.setStatus(this.gotState?'on':'wait');},onDown:()=>this.setStatus('wait'),onMsg:(t,b)=>this.onState(b)});
+        c.sub(B+'/state',0);this.client=c;
+        setTimeout(()=>{if(!up&&!c.up){c.close();tryNext();}},9000);};
+      this.setStatus('wait');tryNext();},
+    sendAct(a){if(this.client&&this.client.up){const {t,...m}=a;this.client.pub(base()+'/act',JSON.stringify(m),{qos:0});}},
+    async onState(b){let o;try{o=await unz(b);}catch(e){return;}if(!o||!o.S||(this.remote&&o.at<this.remote.at))return;
+      this.remote=o;this.gotState=true;const k=App.SC.findIndex(s=>s.id===o.scene);if(k>=0){App.cur=k;App.SC[k].step=o.step;}
+      const ack=new Set(o.acks||[]);for(const k of [...this.pending.keys()])if(ack.has(k))this.pending.delete(k);
+      Store._load(o.S);
+      for(const a of this.pending.values()){try{Store._replay(a.ids||[]);this.orig[a.op](...a.args);}catch(e){}finally{Store._replay([]);}}
+      this.setStatus('on');}
+  };
+  return N;
+})();
+
 const SOLO=(()=>{try{const q=new URLSearchParams(location.search);if(q.has('join')){document.documentElement.classList.add('solo');return true;}}catch(e){}return false;})();
 /* ===== App: world, camera, navigation ===== */
 const App={scale:1,cur:-1,SC:[],cam:{x:0,y:0,s:1},cinematic:!reduceMotion,overview:false,camTw:null,
@@ -2114,7 +2219,8 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     const q=[...S.support.map(x=>({...x,k:'support'})),...S.ideas.map(x=>({...x,k:'idea'}))].sort((a,b)=>(b.edited||b.at)-(a.edited||a.at));
     const b=(act,label,cls='',dis=false)=>`<button class="btn ${cls}" data-act="${act}" ${dis?'disabled':''}>${label}</button>`;
     const sel=(act,opts,val)=>`<select class="ctl" data-act="${act}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
-    let h=`<h3>Demo mode · data simulasi</h3><div class="r">${b('sim',Sim.running?'Jeda simulasi':'Mulai simulasi',Sim.running?'on':'acc')}${b('reset','Reset data')}</div>
+    const lv=Net.role==='host'?`<p class="lvline"><i class="lv"></i>${Net.status==='on'?`Live: HP peserta tersambung lewat ${Net.clients.filter(c=>c.up).length} jalur`:'Live: menyambungkan…'}</p>`:'';
+    let h=lv+`<h3>Demo mode · data simulasi</h3><div class="r">${b('sim',Sim.running?'Jeda simulasi':'Mulai simulasi',Sim.running?'on':'acc')}${b('reset','Reset data')}</div>
      <div class="r"><label style="flex:1">Target peserta <b>${Sim.target}</b><br><input type="range" min="10" max="150" value="${Sim.target}" data-act="target" style="width:100%"></label></div>
      <div class="r">Kecepatan ${sel('speed',[[.5,'0.5×'],[1,'1×'],[2,'2×'],[4,'4×']],Sim.speed)}</div>
      <div class="kv"><span>Peserta · Area</span><b>${S.participants.length} · ${Agg.areaCount()}/${CFG.areas.length}</b></div><div class="kv"><span>Respons · Ide · Inisiatif</span><b>${Agg.responses()} · ${S.ideas.length} · ${sub}</b></div>
@@ -2173,7 +2279,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     let b;if(!me)b=this.join();else if(!i)b=`<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Anda sudah terhubung.</h2><p style="color:var(--ink2);margin:0">Silakan ikuti presentasi di layar utama.</p></div><p style="text-align:center;margin-top:16px"><span class="chip">${esc(me.name)} · ${esc(CFG.areas.find(a=>a.id===me.area).code)}${me.rep?' · Perwakilan Area':''}</span></p><p style="text-align:center"><button class="btn" data-p="leave">Keluar dari sesi</button></p>`;
     else b=this.screen(i,me);
     if(me&&App.scene().part===2)b+=`<button class="heartbtn" data-p="heart"><img src="${ELU.heart}" alt="">Kirim hati</button>`;
-    el.innerHTML=`<div class="scr"><div class="pbar">${logo('yamaha')}<span>${App.scene().part===2?'YOURS':esc(CFG.brand.product)} · ${esc(CFG.session.code)}</span></div><div class="pb">${b}${this.msg?`<div class="err">${esc(this.msg)}</div>`:''}</div></div>`;this.msg='';},
+    el.innerHTML=`<div class="scr"><div class="pbar">${logo('yamaha')}<span>${Net.role==='phone'?`<i class="lv" title="${Net.status==='on'?'Tersambung ke layar utama':'Menyambungkan…'}"></i>`:''}${App.scene().part===2?'YOURS':esc(CFG.brand.product)} · ${esc(CFG.session.code)}</span></div><div class="pb">${b}${this.msg?`<div class="err">${esc(this.msg)}</div>`:''}</div></div>`;this.msg='';},
   join(){return `<h2>Let's connect.</h2><p style="color:var(--ink2);margin:0 0 6px;font-size:15px">Ini tampilan ponsel peserta. Respons uji akan masuk ke sesi demo.</p>
     <label>Kode sesi</label><input value="${esc(CFG.session.code)}" readonly><label for="pj-n">Nama</label><input id="pj-n" maxlength="40" autocomplete="off">
     <label for="pj-a">Area/DDS</label><select id="pj-a"><option value="">Pilih Area/DDS</option>${CFG.areas.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>
@@ -2273,8 +2379,8 @@ const SfxHooks={wasOpen:{},init(){const un=()=>{const first=!SFX._u;SFX._u=true;
       if(t==='react'&&sc.part===2){Fx.heart();SFX.resp();}
       if(t==='reset')Object.keys(this.wasOpen).forEach(i=>this.wasOpen[i]=false);});}};
 /* ===== boot ===== */
-window.CRM={App,Store,Sim,UI,Phone,Agg,CFG,SFX,Warm};
-(function boot(){try{UI.init();Phone.init();App.init();SfxHooks.init();if(SOLO){UI.toggle('phone',true);return;}setTimeout(()=>UI.toast('Klik layar, lalu → untuk mulai · D panel demo · M ponsel peserta · ? shortcut',5200),1400);}
+window.CRM={Net,App,Store,Sim,UI,Phone,Agg,CFG,SFX,Warm};
+(function boot(){try{if(SOLO)for(const k in Warm)if(typeof Warm[k]==='function')Warm[k]=()=>{};UI.init();Phone.init();App.init();if(SOLO){UI.toggle('phone',true);Net.init();return;}SfxHooks.init();Net.init();setTimeout(()=>UI.toast('Klik layar, lalu → untuk mulai · D panel demo · M ponsel peserta · ? shortcut',5200),1400);}
   catch(e){console.error(e);document.body.insertAdjacentHTML('beforeend',`<div style="position:fixed;inset:auto 16px 16px 16px;background:#fff;padding:14px;border-radius:12px;font:14px system-ui;z-index:99">Terjadi kesalahan saat memuat presentasi: ${esc(e.message)}</div>`);}})();
 
 }

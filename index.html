@@ -771,6 +771,32 @@ html[data-live=on] .lv{background:#3BB273;box-shadow:0 0 0 3px rgba(59,178,115,.
 html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infinite}
 @keyframes lvp{50%{opacity:.35}}
 .lvline{margin:0 0 12px;font-size:13px}
+
+/* Peserta teraktif */
+.lb{position:absolute;inset:0}
+.lb-pod,.lb-list{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease,ease),transform .9s var(--ease,ease)}
+.lb.s1 .lb-list{opacity:1;transform:none}
+.lb-pod{position:absolute;left:200px;top:270px;width:1000px;height:600px;display:flex;align-items:flex-end;justify-content:center;gap:28px;opacity:1;transform:none}
+.lb .pc{width:290px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:translateY(60px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.lb.s2 .pc{opacity:1;transform:none}.lb.s2 .pc.r3{transition-delay:0s}.lb.s2 .pc.r2{transition-delay:.5s}.lb.s2 .pc.r1{transition-delay:1s}
+.lb .pc.vac{visibility:hidden}
+.lb .who{text-align:center;margin-bottom:18px}
+.lb .av{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;font:600 38px/1 Inter,sans-serif;color:#fff;background:var(--grad);box-shadow:0 14px 34px rgba(233,87,44,.28)}
+.lb .r1 .av{width:132px;height:132px;font-size:48px}
+.lb .nm{font:600 28px/1.2 Inter,sans-serif;color:var(--ink);max-width:290px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb .ar{font-size:18px;color:var(--ink3);margin-top:4px}
+.lb .sc{font:300 52px/1.1 Inter,sans-serif;color:var(--burnt);margin-top:8px}.lb .r1 .sc{font-size:66px}
+.lb .bar{width:100%;border-radius:22px 22px 0 0;background:#fff;border:1px solid var(--line);border-bottom:none;display:grid;place-items:start center;padding-top:22px}
+.lb .bar b{font:300 64px/1 Inter,sans-serif;color:var(--ink4)}
+.lb .r1 .bar{height:220px;background:var(--grad);border:none}.lb .r1 .bar b{color:rgba(255,255,255,.85)}
+.lb .r2 .bar{height:160px}.lb .r3 .bar{height:115px}
+.lb-list{position:absolute;left:1290px;top:330px;width:480px}
+.lb .lr{display:flex;align-items:center;gap:18px;height:62px;border-bottom:1px solid var(--line);font-size:22px}
+.lb .lr b{width:36px;color:var(--ink3);font-weight:400}.lb .lr .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.lb .lr .n i{font-style:normal;color:var(--ink3);font-size:16px;margin-left:10px}.lb .lr .s{color:var(--burnt);font-weight:500}
+.lb-empty{position:absolute;left:0;right:0;top:520px;text-align:center;display:none}
+.lb.none .lb-empty{display:block}.lb.none .lb-pod,.lb.none .lb-list{display:none}
+.lb-rule{position:absolute;left:200px;right:200px;bottom:120px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--ink3)}
 </style>
 </head>
 <body>
@@ -839,6 +865,8 @@ function qrMatrix(text){
 const pad2=n=>String(n).padStart(2,'0');
 const CFG={
   session:{title:'Beyond the Funnel',code:'YMH-2612',joinHost:'tithodr.github.io',joinPath:'/presentation/',demo:true},
+  leader:{respond:10,quizRight:10,text:10,textMax:3,idea:20,ideaMax:3,voteGiven:2,voteMax:5,voteGot:3,field:5,commit:20,show:10,
+    rule:'Cara hitung: setiap jawaban polling, tebakan, atau kuis +10 · kuis benar +10 · jawaban teks +10 (maks. 3) · kirim ide +20 (maks. 3) · vote ide +2 (maks. 5) · ide Anda di-vote peserta lain +3 per vote · isi field workshop +5 · komitmen Area +20. Kirim hati tidak dihitung.'},
   live:{topic:'yamaha-btf',salt:'q7k2v9m4',brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt']},
   brand:{name:'YAMAHA',product:'Beyond the Funnel'},
   tagline:'Everything starts with a connection.',
@@ -1091,6 +1119,7 @@ const NOTES={
   yq1:'Kuis kilat. Naskah: “Sekarang kuis kilat tiga soal, jawab di HP ya!” Tunggu beberapa detik, lalu tekan → untuk membuka jawaban.',
   yq2:'Soal kedua tentang pembeda YOURS. Setelah jawaban dibuka, ulangi pesannya: minat konsumen terbaca dan bisa jadi penjualan, online maupun di dealer.',
   yq3:'Soal terakhir. Setelah jawaban dibuka, beri apresiasi untuk yang menjawab benar.',
+  top:'Peserta teraktif, sekitar 2 menit. Tahap 1: “Sebelum selesai, kita lihat siapa peserta paling aktif hari ini.” Jelaskan singkat cara hitungnya di bawah layar, dan sampaikan bahwa kirim hati tidak dihitung. Tekan → untuk menampilkan peringkat 4 sampai 10. Tekan → lagi untuk membuka juara 3, 2, lalu 1. Ajak tepuk tangan. Peserta bisa melihat skor dan peringkatnya sendiri di HP.',
   ybye:'Penutup. Naskah: “Terima kasih sudah menyimak. Ingat pesan utamanya: Cara Baru Beli Motor Yamaha. Sekarang saya buka sesi tanya jawab.”'
 };
 
@@ -1364,6 +1393,14 @@ const Agg={
     const f={};Store.s.support.filter(x=>x.status==='approved').forEach(x=>x.text.toLowerCase().replace(/[^a-z0-9À-ɏ\s-]/g,' ').split(/\s+/).forEach(w=>{if(w.length<3||stop.has(w))return;f[w]=(f[w]||0)+1;}));
     return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,36);},
   preds(i){const r=Store.s.resp[i]||{};return Object.keys(r).map(pid=>{const p=Store.P(pid);return{pid,v:r[pid],name:p?p.name:'Peserta',area:p?p.area:''};}).sort((a,b)=>a.v-b.v);},
+  leader(){const L=CFG.leader,S=Store.s,m={};S.participants.forEach(p=>m[p.id]={p,score:0,resp:0,right:0,text:0,idea:0,vote:0,got:0,field:0,commit:0});
+    for(const i in S.resp){const c=CFG.interactions[i];if(!c)continue;for(const pid in S.resp[i]){const o=m[pid];if(!o)continue;o.resp++;if(c.type==='quiz'&&+S.resp[i][pid]===c.correct)o.right++;}}
+    S.support.forEach(r=>{if(m[r.pid]&&r.status!=='hidden')m[r.pid].text++;});
+    S.ideas.forEach(d=>{if(d.status==='hidden')return;if(m[d.pid])m[d.pid].idea++;(d.votes||[]).forEach(v=>{if(v===d.pid)return;if(m[v])m[v].vote++;if(m[d.pid])m[d.pid].got++;});});
+    for(const a in S.init){const F=(S.init[a]||{}).fields||{};for(const k in F){const b=F[k]&&F[k].by;if(m[b]&&String(F[k].v).trim())m[b].field++;}}
+    for(const a in S.commits){const b=S.commits[a].by;if(m[b])m[b].commit++;}
+    const out=Object.values(m);out.forEach(o=>o.score=o.resp*L.respond+o.right*L.quizRight+Math.min(o.text,L.textMax)*L.text+Math.min(o.idea,L.ideaMax)*L.idea+Math.min(o.vote,L.voteMax)*L.voteGiven+o.got*L.voteGot+o.field*L.field+o.commit*L.commit);
+    return out.filter(o=>o.score>0).sort((a,b)=>b.score-a.score||b.resp-a.resp||(a.p.at||0)-(b.p.at||0)||a.p.name.localeCompare(b.p.name));},
   areaCount(){return new Set(Store.s.participants.map(p=>p.area)).size;},
   responses(){let n=0;for(const i in Store.s.resp)n+=Object.keys(Store.s.resp[i]).length;return n+Store.s.support.length;}
 };
@@ -2017,7 +2054,26 @@ quiz('yq1','q1'),quiz('yq2','q2'),quiz('yq3','q3'),
   <div class="h-xl" style="margin-top:40px" data-r="3" data-k="mask">${masks(['Terima kasih!'])}</div>
   <div class="h-s" style="margin-top:24px" data-r="5" data-k="fade"><em>${esc(CFG.yours.master)}</em></div>
   <div class="t-l muted" style="margin-top:40px" data-r="7" data-k="fade">Ada pertanyaan? <span data-hearts></span></div></div>`,
- update(){const n=Store.s.reacts||0;$('[data-hearts]',this.root).textContent=n?`· ${n.toLocaleString('id-ID')} hati dari peserta`:'';}}
+ update(){const n=Store.s.reacts||0;$('[data-hearts]',this.root).textContent=n?`· ${n.toLocaleString('id-ID')} hati dari peserta`:'';}},
+{id:'top',ch:12,part:2,env:'neutral',title:'Peserta teraktif',steps:3,
+ html:()=>`${squircles()}<div class="lb">
+  <div class="hdr"><div class="row" data-r="0"><span class="lbl">Penutup sesi</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Peserta <em>teraktif</em> hari ini.'])}</div></div>
+  <div class="lb-pod">${[2,1,3].map(r=>`<div class="pc r${r}"><div class="who"><div class="av"></div><div class="nm"></div><div class="ar"></div><div class="sc tnum"></div></div><div class="bar"><b>${r}</b></div></div>`).join('')}</div>
+  <div class="lb-list"><div class="lbl" style="margin-bottom:10px">Peringkat 4 sampai ${CFG.leader.show}</div><div class="rows"></div></div>
+  <div class="lb-empty t-l muted">Belum ada aktivitas peserta.</div>
+  <div class="foot lb-rule">${esc(CFG.leader.rule)}</div></div>`,
+ enter(st,base){revealAll(this.root,base);this.render(true);this.apply(st,-1,true);},
+ setStep(st,prev,entering){this.apply(st,prev,entering);},
+ apply(st,prev,entering){const r=$('.lb',this.root);if(!r)return;r.classList.toggle('s1',st>=1);r.classList.toggle('s2',st>=2);
+  if(st===2&&prev!==2&&!entering){SFX.success();$$('.pc .sc',r).forEach((e,k)=>{const v=+e.dataset.v||0;e.textContent='0';setTimeout(()=>countTo(e,v,{dur:1400}),[500,1000,0][k]);});}},
+ update(){clearTimeout(this._u);this._u=setTimeout(()=>this.render(),250);},
+ render(first){const r=$('.lb',this.root);if(!r)return;const L=Agg.leader(),code=a=>(CFG.areas.find(x=>x.id===a)||{}).code||'';
+  const ini=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+  r.classList.toggle('none',!L.length);
+  [2,1,3].forEach((rank,k)=>{const o=L[rank-1],pc=$$('.pc',r)[k];pc.classList.toggle('vac',!o);
+   $('.av',pc).textContent=o?ini(o.p.name):'';$('.nm',pc).textContent=o?o.p.name:'';$('.ar',pc).textContent=o?code(o.p.area):'';
+   const sc=$('.sc',pc);sc.dataset.v=o?o.score:0;if(!sc.getAnimations().length)sc.textContent=o?`${o.score.toLocaleString('id-ID')}`:'';});
+  $('.rows',r).innerHTML=L.slice(3,CFG.leader.show).map((o,j)=>`<div class="lr"><b class="tnum">${j+4}</b><span class="n">${esc(o.p.name)}<i>${esc(code(o.p.area))}</i></span><span class="s tnum">${o.score.toLocaleString('id-ID')}</span></div>`).join('')||'<div class="muted" style="font-size:20px">Belum ada.</div>';}}
 
 ];
 
@@ -2280,10 +2336,15 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
   onStore(T){if(!$('#phone').classList.contains('show'))return;if($('#phone').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){this._dirty=true;return;}
     if([...T].some(t=>['ix','reset','join','resp','support','idea','vote','init','commit','hl'].includes(t)))this.render();},
   render(){const el=$('#phone');if(!el.classList.contains('show'))return;const me=Store.P(this.me);const i=me&&this.active();if(i!==this._li){this._li=i;this.multi=null;this.alloc=null;this.rd=null;this.editS=null;this.editI=null;this.pvv=null;}
-    let b;if(!me)b=this.join();else if(!i)b=`<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Anda sudah terhubung.</h2><p style="color:var(--ink2);margin:0">Silakan ikuti presentasi di layar utama.</p></div><p style="text-align:center;margin-top:16px"><span class="chip">${esc(me.name)} · ${esc(CFG.areas.find(a=>a.id===me.area).code)}${me.rep?' · Perwakilan Area':''}</span></p><p style="text-align:center"><button class="btn" data-p="leave">Keluar dari sesi</button></p>`;
+    let b;if(!me)b=this.join();else if(!i&&App.scene().id==='top')b=this.myScore(me);else if(!i)b=`<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Anda sudah terhubung.</h2><p style="color:var(--ink2);margin:0">Silakan ikuti presentasi di layar utama.</p></div><p style="text-align:center;margin-top:16px"><span class="chip">${esc(me.name)} · ${esc(CFG.areas.find(a=>a.id===me.area).code)}${me.rep?' · Perwakilan Area':''}</span></p><p style="text-align:center"><button class="btn" data-p="leave">Keluar dari sesi</button></p>`;
     else b=this.screen(i,me);
     if(me&&App.scene().part===2)b+=`<button class="heartbtn" data-p="heart"><img src="${ELU.heart}" alt="">Kirim hati</button>`;
     el.innerHTML=`<div class="scr"><div class="pbar">${logo('yamaha')}<span>${Net.role==='phone'?`<i class="lv" title="${Net.status==='on'?'Tersambung ke layar utama':'Menyambungkan…'}"></i>`:''}${App.scene().part===2?'YOURS':esc(CFG.brand.product)} · ${esc(CFG.session.code)}</span></div><div class="pb">${b}${this.msg?`<div class="err">${esc(this.msg)}</div>`:''}</div></div>`;this.msg='';},
+  myScore(me){const L=Agg.leader(),k=L.findIndex(o=>o.p.id===me.id),o=L[k];
+    if(!o)return `<div class="ok-box"><div class="lbl">Skor Anda</div><h2 class="tnum">0</h2><p style="color:var(--ink2);margin:0">Belum ada aktivitas yang tercatat. Terima kasih sudah ikut hadir!</p></div>`;
+    const it=[['Jawaban polling, tebakan, kuis',o.resp],['Kuis benar',o.right],['Jawaban teks',o.text],['Ide dikirim',o.idea],['Vote ide',o.vote],['Vote diterima',o.got],['Field workshop',o.field],['Komitmen Area',o.commit]].filter(x=>x[1]);
+    return `<div class="ok-box"><div class="lbl">Skor Anda</div><h2 class="tnum" style="font-size:44px;color:var(--burnt)">${o.score.toLocaleString('id-ID')}</h2><p style="margin:0 0 12px;color:var(--ink2)">Peringkat <b>${k+1}</b> dari ${L.length} peserta aktif</p>
+      ${it.map(([l,n])=>`<div class="kv" style="display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-top:1px solid var(--line)"><span>${l}</span><b>${n}</b></div>`).join('')}<p style="font-size:12px;color:var(--ink3);margin:10px 0 0">Kirim hati tidak dihitung dalam skor.</p></div>`;},
   join(){return `<h2>Let's connect.</h2><p style="color:var(--ink2);margin:0 0 6px;font-size:15px">${LIVE?'Isi nama dan Area Anda. Jawaban Anda akan langsung tampil di layar utama.':'Ini tampilan ponsel peserta. Respons uji akan masuk ke sesi demo.'}</p>
     <label>Kode sesi</label><input value="${esc(CFG.session.code)}" readonly><label for="pj-n">Nama</label><input id="pj-n" maxlength="40" autocomplete="off">
     <label for="pj-a">Area/DDS</label><select id="pj-a"><option value="">Pilih Area/DDS</option>${CFG.areas.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join('')}</select>

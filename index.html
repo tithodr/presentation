@@ -758,6 +758,12 @@ kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--l
 #phone .pvbig{font-size:44px;font-weight:350;letter-spacing:-.03em;text-align:center;margin:6px 0 0;color:var(--burnt)}
 #phone input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:#E85D2A;height:44px}
 @media (prefers-reduced-motion:reduce){.fig.walk{animation:none;opacity:0}}
+
+/* Mode ponsel peserta (dibuka dari QR) */
+html.solo,html.solo body{background:var(--canvas,#EDEDED);overflow:auto}
+html.solo #stage,html.solo #dock,html.solo #notes,html.solo #help,html.solo #tray,html.solo #toast{display:none!important}
+html.solo #phone{position:fixed;inset:0;left:0;bottom:0;width:100%;height:100%;height:100dvh;border-radius:0;padding:0;background:var(--canvas,#EDEDED);display:block}
+html.solo #phone .scr{border-radius:0;max-width:520px;margin:0 auto}
 </style>
 </head>
 <body>
@@ -825,7 +831,7 @@ function qrMatrix(text){
 /* ===== CENTRAL PRESENTATION CONFIG: edit content here, not in scene code ===== */
 const pad2=n=>String(n).padStart(2,'0');
 const CFG={
-  session:{title:'Beyond the Funnel',code:'YMH-2612',joinHost:'beyond-the-funnel.example',demo:true},
+  session:{title:'Beyond the Funnel',code:'YMH-2612',joinHost:'tithodr.github.io',joinPath:'/presentation/',demo:true},
   brand:{name:'YAMAHA',product:'Beyond the Funnel'},
   tagline:'Everything starts with a connection.',
   motto:'Think National. Act Local. Grow Together.',
@@ -1255,6 +1261,8 @@ const Store=(()=>{
   if(S.timer.running){S.timer.running=false;}
   let saveT=0;const save=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}},400);};
   const emit=(type,data)=>{S.log.push({type,at:Date.now()});if(S.log.length>200)S.log.splice(0,100);for(const f of subs)f(type,data);save();};
+  addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;try{const o=JSON.parse(e.newValue);if(!o||!o.participants)return;S=Object.assign(fresh(),o);S.timer.running=false;
+    for(const t of ['ix','join','resp','support','idea','vote','init','commit','hl'])for(const f of subs)f(t,{sync:true});}catch(_){}});
   const id=p=>p+(S.seq++).toString(36);
   const ok=v=>({ok:true,...v}), err=m=>({ok:false,err:m});
   const areaOK=a=>CFG.areas.some(x=>x.id===a);
@@ -1541,7 +1549,7 @@ const SCENE_DEFS=[
    <div class="h-s" style="margin-top:34px" data-r="4" data-k="mask">${masks([esc(CFG.motto)])}</div>
    <div class="t-l muted" style="margin:26px auto 0;max-width:980px" data-r="6" data-k="fade">Dari funnel menuju hubungan yang berkelanjutan dengan konsumen, lewat kolaborasi National dan Area.</div></div>`},
 {id:'join',ch:0,env:'neutral',title:"Let's connect · Join the session",
- html(){const url=`https://${CFG.session.joinHost}/join/${CFG.session.code}`;let qr='';
+ html(){const url=`https://${CFG.session.joinHost}${CFG.session.joinPath}?join=${CFG.session.code}`;let qr='';
   try{const M=qrMatrix(url),n=M.length;let d='';M.forEach((row,y)=>row.forEach((v,x)=>{if(v)d+=`M${x} ${y}h1v1h-1z`;}));qr=`<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><path d="${d}" fill="#202020"/></svg>`;}catch(e){qr='<div class="faint">QR tidak tersedia</div>';}
   const H={x:1400,y:590},rx=390,ry=300;this.H=H;this.A=CFG.areas.map((a,i)=>{const t=(-90+i*360/CFG.areas.length)*Math.PI/180;return{x:H.x+rx*Math.cos(t),y:H.y+ry*Math.sin(t)};});
   const links=this.A.map(p=>{const mx=(p.x+H.x)/2,my=(p.y+H.y)/2,dx=p.y-H.y,dy=H.x-p.x,l=Math.hypot(dx,dy)||1;return `<path class="link" pathLength="1" d="M${H.x} ${H.y}Q${mx+dx/l*28} ${my+dy/l*28} ${p.x} ${p.y}"/>`;}).join('');
@@ -1549,7 +1557,7 @@ const SCENE_DEFS=[
   return `<div class="abs" style="left:120px;top:150px"><div class="h-l" data-r="0" data-k="mask">${masks(["Let's connect."])}</div>
    <div class="t-l muted" style="margin-top:22px;width:700px" data-r="2" data-k="fade">Pindai QR atau buka link di samping, lalu isi nama, Area/DDS, dan departemen.</div></div>
    <div class="card qrcard" data-r="3" data-k="scale">${qr}</div>
-   <div class="join-url" data-r="4"><div class="lbl">Buka di browser ponsel</div><div class="u">${esc(CFG.session.joinHost)}<br><span class="faint">/join/</span>${esc(CFG.session.code)}</div><div class="lbl" style="margin-bottom:10px">Kode sesi</div><span class="code">${esc(CFG.session.code)}</span></div>
+   <div class="join-url" data-r="4"><div class="lbl">Buka di browser ponsel</div><div class="u">${esc(CFG.session.joinHost)}<span class="faint">${esc(CFG.session.joinPath.replace(/\/$/,""))}</span></div><div class="lbl" style="margin-bottom:10px">Kode sesi</div><span class="code">${esc(CFG.session.code)}</span></div>
    <div class="counters" style="left:490px;top:800px" data-r="5" data-k="kids"><div><div class="n tnum" data-np>0</div><div class="l">peserta terhubung</div></div><div><div class="n tnum"><span data-na>0</span><span class="faint" style="font-size:36px">/${CFG.areas.length}</span></div><div class="l">Area terwakili</div></div></div>
    <svg class="netsvg" viewBox="0 0 1920 1080" data-r="2" data-k="fade"><g>${arcs}</g><g>${links}</g>
     <g>${CFG.areas.map((a,i)=>`<g data-a="${a.id}" transform="translate(${this.A[i].x.toFixed(1)} ${this.A[i].y.toFixed(1)})"><circle class="anchor" r="3.5"/><g class="pd"></g><text text-anchor="middle" y="30">${esc(a.code)}</text></g>`).join('')}</g>
@@ -2005,6 +2013,7 @@ function layoutCloud(words,W,H){const ctx=layoutCloud.c||(layoutCloud.c=document
       const bx={x:x-12,y:y-6,w:tw+24,h:th+12};if(placed.some(b=>!(bx.x+bx.w<b.x||b.x+b.w<bx.x||bx.y+bx.h<b.y||b.y+b.h<bx.y)))continue;placed.push(bx);out.push({w,f,size,x,y,i});break;}});
   return out;}
 
+const SOLO=(()=>{try{const q=new URLSearchParams(location.search);if(q.has('join')){document.documentElement.classList.add('solo');return true;}}catch(e){}return false;})();
 /* ===== App: world, camera, navigation ===== */
 const App={scale:1,cur:-1,SC:[],cam:{x:0,y:0,s:1},cinematic:!reduceMotion,overview:false,camTw:null,
   init(){
@@ -2076,7 +2085,7 @@ const App={scale:1,cur:-1,SC:[],cam:{x:0,y:0,s:1},cinematic:!reduceMotion,overvi
 /* ===== operator UI: dock, notes, help, tray, keyboard ===== */
 const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',page:0},_dt:0,
   init(){
-    document.addEventListener('keydown',e=>this.key(e));
+    document.addEventListener('keydown',e=>{if(!SOLO)this.key(e);});
     $('#dock').addEventListener('click',e=>this.act(e));$('#dock').addEventListener('change',e=>this.act(e));$('#dock').addEventListener('input',e=>{if(['target','svol'].includes(e.target.dataset.act))this.act(e);});
     $('#tray').addEventListener('click',e=>this.act(e));
     let tt=0;document.addEventListener('mousemove',()=>{$('#tray').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('#tray').classList.remove('show'),2600);});
@@ -2252,7 +2261,7 @@ const SfxHooks={wasOpen:{},init(){const un=()=>{const first=!SFX._u;SFX._u=true;
     document.addEventListener('pointerdown',un,true);document.addEventListener('keydown',un,true);
     $('#phone').addEventListener('click',e=>{if(e.target.closest('button,[data-p]'))SFX.tick();});
     Object.keys(CFG.interactions).forEach(i=>this.wasOpen[i]=Store.ix(i).open);
-    Store.sub((t,d)=>{const sc=App.scene(),now=Date.now();
+    Store.sub((t,d)=>{if(d&&d.sync)return;const sc=App.scene(),now=Date.now();
       if(t==='join'&&sc.id==='join')SFX.pop();
       if(t==='ix'&&d&&CFG.interactions[d.i]){const o=Store.ix(d.i).open;if(o!==this.wasOpen[d.i]){this.wasOpen[d.i]=o;if(sc.ix===d.i)o?SFX.open():SFX.close();}}
       if(t==='resp'&&d&&sc.ix===d.i)SFX.resp();
@@ -2265,7 +2274,7 @@ const SfxHooks={wasOpen:{},init(){const un=()=>{const first=!SFX._u;SFX._u=true;
       if(t==='reset')Object.keys(this.wasOpen).forEach(i=>this.wasOpen[i]=false);});}};
 /* ===== boot ===== */
 window.CRM={App,Store,Sim,UI,Phone,Agg,CFG,SFX,Warm};
-(function boot(){try{UI.init();Phone.init();App.init();SfxHooks.init();setTimeout(()=>UI.toast('Klik layar, lalu → untuk mulai · D panel demo · M ponsel peserta · ? shortcut',5200),1400);}
+(function boot(){try{UI.init();Phone.init();App.init();SfxHooks.init();if(SOLO){UI.toggle('phone',true);return;}setTimeout(()=>UI.toast('Klik layar, lalu → untuk mulai · D panel demo · M ponsel peserta · ? shortcut',5200),1400);}
   catch(e){console.error(e);document.body.insertAdjacentHTML('beforeend',`<div style="position:fixed;inset:auto 16px 16px 16px;background:#fff;padding:14px;border-radius:12px;font:14px system-ui;z-index:99">Terjadi kesalahan saat memuat presentasi: ${esc(e.message)}</div>`);}})();
 
 }

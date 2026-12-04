@@ -896,7 +896,7 @@ const CFG={
     workshop:{type:'workshop',label:'CRM Activation Lab',q:'Susun satu inisiatif CRM untuk Area Anda.'},
     /* each option maps to the YOURS answer shown later (ymsg): 0-2 = the three benefits, 3 = master message */
     /* Predict & Reveal prologue */
-    pv:{type:'predict',label:'Tebak angka 1',q:'Menurut Anda, rata-rata berapa pengguna aktif website Yamaha dalam satu hari?',min:0,max:100000,step:500,unit:'pengguna',sim:{mu:30000,sd:1.0,log:true}},
+    pv:{type:'predict',label:'Tebak angka 1',q:'Menurut Anda, berapa pengunjung website Yamaha dalam satu tahun?',min:0,max:40000000,step:100000,unit:'pengunjung',sim:{mu:7000000,sd:.9,log:true}},
     pc:{type:'predict',label:'Tebak angka 2',q:'Dari setiap 100 online prospects Yamaha, menurut Anda berapa yang belum tercatat melakukan pembelian?',min:0,max:100,step:1,unit:'dari 100',sim:{mu:78,sd:13}},
     shop:{type:'single',label:'Pemanasan',q:'Menurut Anda, masalah apa yang paling sering terjadi di dealer saat konsumen mau beli motor?',
       options:['Stok motor yang dicari tidak ready','Konsumen yang ingin bayar cash kadang diarahkan ke kredit','Konsumen tidak tahu status pesanannya','Proses beli terasa lama dan ribet'],sim:[.34,.28,.16,.22]},
@@ -959,9 +959,9 @@ const CFG={
     loop:'Pelanggan setia mengajak teman, jadi warung makin ramai tanpa perlu memasang spanduk baru.'},
   /* ---- Predict & Reveal prologue: provisional references, validate or replace with approved data before production ---- */
   prologue:{
-    visits:{daily:45072,hours:8,
-      note:'Rata-rata pengguna aktif website Yamaha per hari (data internal).',
-      symbol:'Setiap figur mewakili pengguna aktif website.',
+    visits:{annual:16800000,hours:8,
+      note:'Sekitar 16,8 juta pengunjung website Yamaha dalam setahun (data internal).',
+      symbol:'Setiap figur mewakili pengunjung website.',
       network:'Ilustrasi: gabungan seluruh jaringan dealer, dengan 8 jam operasional per hari. Bukan kedatangan nyata di satu dealer.'},
     conversion:{rate:3.3,note:'Conversion rate online prospects 2025: 3,3%. Angka sementara, perlu divalidasi.'},
     situations:['Masih mencari informasi.','Sedang membandingkan produk.','Menunggu waktu yang tepat.','Mempertimbangkan cicilan.','Membutuhkan rekomendasi.','Belum menemukan produk yang sesuai.','Sudah tidak berminat.']
@@ -1041,7 +1041,7 @@ const CFG={
 
 /* Presenter notes (Bahasa Indonesia). Main screen stays minimal; detail lives here. */
 const NOTES={
-  pr1:'Tebak angka pertama, sekitar 2 sampai 3 menit. Tahap A: “Coba tebak, rata-rata berapa pengguna aktif website Yamaha dalam satu hari? Jawab di HP.” Layar hanya menampilkan berapa orang yang sudah menebak. Tekan → untuk menutup dan menampilkan semua tebakan (tahap B). Tekan → lagi untuk membuka angka acuan (tahap C). Tahap D: “Sekarang, bayangkan 45 ribu orang itu datang ke dealer kita.” Tekan → untuk menampilkan per jam, per menit, lalu per detik. Jelaskan bahwa figur mewakili pengguna aktif website, dan hitungan per jam sampai per detik adalah ilustrasi gabungan seluruh dealer. Tahap E: bacakan dua pertanyaan refleksi, lalu tutup dengan “Digital traffic is not just traffic.” Tidak ada pemenang atau skor.',
+  pr1:'Tebak angka pertama, sekitar 2 sampai 3 menit. Tahap A: “Coba tebak, berapa pengunjung website Yamaha dalam satu tahun? Jawab di HP.” Layar hanya menampilkan berapa orang yang sudah menebak. Tekan → untuk menutup dan menampilkan semua tebakan (tahap B). Tekan → lagi untuk membuka angka acuan (tahap C). Tahap D: “Sekitar 16,8 juta dalam setahun. Kalau dibagi per hari, itu sekitar 46 ribu orang. Sekarang, bayangkan mereka datang ke dealer kita.” Tekan → untuk menampilkan per jam, per menit, lalu per detik. Jelaskan bahwa figur mewakili pengunjung website, dan hitungan per jam sampai per detik adalah ilustrasi gabungan seluruh dealer. Tahap E: bacakan dua pertanyaan refleksi, lalu tutup dengan “Digital traffic is not just traffic.” Tidak ada pemenang atau skor.',
   pr2:'Tebak angka kedua, sekitar 2 sampai 3 menit. Tahap A dan B sama seperti tadi. Tahap C: buka angka 97%, lalu tunjukkan 100 figur dengan 3 yang membeli. Tekan → dan kamera beralih ke 97 lainnya: “Bagaimana dengan 97 lainnya?” Tahap D: analogi showroom, lalu dua pertanyaan, lalu kemungkinan situasi mereka. Tegaskan bahwa ini contoh, bukan segmen yang diukur. Tahap E: “Not just a conversion rate. A room for improvement.” Sampaikan sebagai peluang, bukan kegagalan, dan jangan menyiratkan semuanya pasti bisa jadi pembeli.',
   pr3:'Jembatan ke materi utama, sekitar 1 menit. Tekan → untuk tiap kalimat: “Kita tidak hanya butuh lebih banyak traffic. Tidak hanya butuh lebih banyak leads. Kita perlu lebih memahami orang-orang di baliknya.” Beri jeda, lalu tekan → untuk “That’s where CRM begins.” Lanjut langsung ke materi berikutnya.',
   open:'Biarkan opening berjalan beberapa detik tanpa bicara. Setelah itu sapa peserta dan sampaikan bahwa sesi ini bukan briefing satu arah. Ini ruang kerja bersama National dan Area untuk membangun arah CRM.',
@@ -1506,8 +1506,9 @@ function quiz(id,iid){return{id,ch:12,part:2,env:'neutral',title:CFG.interaction
 
 /* ===== Predict & Reveal prologue helpers ===== */
 const fmtN=v=>Number(v).toLocaleString('id-ID');
-function prologueNums(){const V=CFG.prologue.visits,daily=V.daily??Math.round(V.annual/365/(V.roundTo||1))*(V.roundTo||1),sec=daily/(V.hours*3600),r=CFG.prologue.conversion.rate;
-  return{daily,hour:Math.round(daily/V.hours),minute:Math.round(daily/(V.hours*60)),second:sec>=1?Math.round(sec):Math.round(sec*10)/10,conv:r,buyers:Math.max(1,Math.round(r)),non:Math.round(100-r)};}
+const fmtC=v=>Math.abs(v)>=1e6?(Math.round(v/1e5)/10).toLocaleString('id-ID')+' jt':fmtN(v);
+function prologueNums(){const V=CFG.prologue.visits,annual=V.annual??V.daily*365,daily=V.daily??Math.round(V.annual/365),sec=daily/(V.hours*3600),r=CFG.prologue.conversion.rate;
+  return{annual,daily,hour:Math.round(daily/V.hours),minute:Math.round(daily/(V.hours*60)),second:sec>=1?Math.round(sec):Math.round(sec*10)/10,conv:r,buyers:Math.max(1,Math.round(r)),non:Math.round(100-r)};}
 const fig=(x,y,u,cls='',st='')=>`<i class="fig ${cls}" style="left:${x}px;top:${y}px;--u:${u}px;${st}"><b></b><s></s></i>`;
 function dealerSVG(cls=''){return `<svg class="dealer ${cls}" viewBox="0 0 1920 1080"><defs><linearGradient id="dg${cls}" x1="0" x2="1"><stop offset="0" stop-color="#E9572C"/><stop offset="1" stop-color="#F39B57"/></linearGradient></defs>
  <line x1="1100" y1="852" x2="1800" y2="852" stroke="#DAD5CF" stroke-width="2"/>
@@ -1521,7 +1522,7 @@ const PV={
   x(c,v){return 160+(clamp(v,c.min,c.max)-c.min)/(c.max-c.min)*1600;},
   html(iid){const c=CFG.interactions[iid],T=[0,.25,.5,.75,1].map(t=>c.min+(c.max-c.min)*t);
     return `<div class="pv blk"><div class="pv-wait blk"><div class="pv-bar"><i></i></div><div class="pv-wl"><b data-pn>0</b> dari <span data-pt>0</span> peserta sudah menebak. Angkanya dirahasiakan dulu.</div><div class="pv-dots"></div></div>
-     <div class="pv-axis blk"><i class="ax"></i>${T.map(v=>`<span style="left:${PV.x(c,v)}px">${fmtN(v)}</span>`).join('')}</div>
+     <div class="pv-axis blk"><i class="ax"></i>${T.map(v=>`<span style="left:${PV.x(c,v)}px">${fmtC(v)}</span>`).join('')}</div>
      <svg class="pv-lines blk" viewBox="0 0 1920 1080"></svg><div class="pv-marks blk"></div><div class="pv-actual blk"><i></i><span class="pill grad"></span></div></div>`;},
   wait(root,iid){const L=Agg.preds(iid),T=Store.s.participants.length,d=$('.pv-dots',root),n=Math.min(L.length,160);
     $('[data-pn]',root).textContent=L.length;$('[data-pt]',root).textContent=T;$('.pv-bar i',root).style.width=(T?Math.min(1,L.length/T)*100:0)+'%';
@@ -1533,7 +1534,7 @@ const PV={
       if(r<0){r=rows.indexOf(Math.min(...rows));px=rows[r]+G+W/2;}
       html+=`<i class="pv-dot" style="left:${x}px;top:${AX}px"></i>`;if(px>1760-W/2)return;
       rows[r]=px+W/2;const y=rowY(r),area=CFG.areas.find(a=>a.id===p.area)?.code||'';
-      html+=`<div class="pv-chip" style="left:${px-W/2}px;top:${y}px;width:${W}px"><b>${UI.anon?fmtN(p.v):esc(p.name)+' · '+fmtN(p.v)}</b><span>${esc(area)}</span></div>`;
+      html+=`<div class="pv-chip" style="left:${px-W/2}px;top:${y}px;width:${W}px"><b>${UI.anon?fmtC(p.v):esc(p.name)+' · '+fmtC(p.v)}</b><span>${esc(area)}</span></div>`;
       lines+=`<line x1="${px}" y1="${r%2===0?y+H:y}" x2="${x}" y2="${AX}"/>`;});
     box.innerHTML=L.length?html:'<div class="empty" style="position:absolute;left:0;right:0;top:430px;height:120px">Belum ada tebakan yang masuk.</div>';svg.innerHTML=lines;
     if(anim)$$('.pv-chip',box).forEach((e,i)=>reveal(e,'scale',Math.min(i*20,900),600));},
@@ -1592,16 +1593,16 @@ const SCENE_DEFS=[
   for(let r=0;r<12;r++)for(let k=0;k<44;k++){const x=-700+k*40+(r%2)*20,y=446+r*36;if(x>1080)continue;crowd+=fig(x,y,26,'',`--bx:${960-x}px;--by:${215-y}px;--dl:${(Math.random()*.9).toFixed(2)}s`);}
   const path='M1010 800 C 1150 830 1300 852 1440 846';
   const stream=Array.from({length:22},(_,k)=>`<i class="fig walk" style="--u:24px;offset-path:path('${path}');animation-delay:calc(var(--sd,5s) * ${(-k/22).toFixed(3)})"><b></b><s></s></i>`).join('');
-  const eq=[[N.daily,'kedatangan per hari'],[N.hour,'per jam operasional'],[N.minute,'per menit operasional'],[N.second,'per detik operasional','≈']];
+  const eq=[[N.daily,'kedatangan per hari (÷ 365)'],[N.hour,'per jam operasional'],[N.minute,'per menit operasional'],[N.second,'per detik operasional','≈']];
   return `<div class="pr" style="position:absolute;inset:0">${prPredictHead('pv')}
-   <div class="pbig blk"><div class="pnum tnum" data-big>0</div><div class="h-s">Active website users. <em class="ac">Every single day.</em></div><div class="lbl" style="margin-top:12px">${esc(V.note)}</div></div>
+   <div class="pbig blk"><div class="pnum tnum" data-big>0</div><div class="h-s">Website visitors. <em class="ac">In just one year.</em></div><div class="lbl" style="margin-top:12px">${esc(V.note)}</div></div>
    <div class="hum blk"><div class="crowd">${crowd}</div>${dealerSVG('a')}<div class="streamw">${stream}</div>
     <div class="hdr"><div class="h-m">Now, imagine they walked<br>into our dealerships.</div><div class="t-m muted" style="margin-top:12px">Sekarang, bayangkan mereka datang ke dealer kita.</div></div>
     <div class="eqs">${eq.map(([v,l,s],i)=>`<div class="eq"><b class="tnum">${s||''}${fmtN(v)}</b><span>${l}</span></div>`).join('')}</div>
     <div class="foot hfoot">${esc(V.symbol)} ${esc(V.network)}</div></div>
    <div class="refl"><div class="rq rq1 h-ms">Jika sebanyak ini orang datang ke dealer kita setiap hari, apakah kita akan membiarkan mereka melihat-lihat, lalu pergi begitu saja?</div>
     <div class="rq rq2 h-ms">Lalu, mengapa kita harus memperlakukan pengunjung digital secara berbeda?</div>
-    <div class="rfin"><div class="h-l">Digital traffic is not just traffic.</div><div class="h-s" style="margin-top:22px">It’s human interest, attention, and opportunity.</div><div class="t-m muted" style="margin-top:18px">Pengguna digital bukan sekadar angka. Di balik setiap angka ada minat, perhatian, dan peluang.</div></div></div></div>`;},
+    <div class="rfin"><div class="h-l">Digital traffic is not just traffic.</div><div class="h-s" style="margin-top:22px">It’s human interest, attention, and opportunity.</div><div class="t-m muted" style="margin-top:18px">Pengunjung digital bukan sekadar angka. Di balik setiap angka ada minat, perhatian, dan peluang.</div></div></div></div>`;},
  cam(st){return({5:{dx:-110,dy:25,s:.9},6:{dx:-230,dy:40,s:.8}})[st]||{};},
  enter(st,base){this.apply(st,-1,true);},
  setStep(st,prev,entering){this.apply(st,prev,entering);},
@@ -1611,7 +1612,7 @@ const SCENE_DEFS=[
   blkOn(r,'.rq1',st===7||st===8);blkOn(r,'.rq2',st===8);blkOn(r,'.rfin',st===9);
   if(!!Store.ix('pv').reveal!==(st>=2))Store.setIx('pv',{reveal:st>=2});
   if(st>=1&&st<=2&&(entering||prev<1||prev>2))PV.marks(r,'pv',!entering);
-  if(st===2){PV.actual(r,'pv',N.daily,'Angka acuan · '+fmtN(N.daily));if(prev!==2){const b=$('[data-big]',r);b.dataset.v=0;countTo(b,N.daily,{dur:entering?0:2400});if(!entering)SFX.success();}}
+  if(st===2){PV.actual(r,'pv',N.annual,'Angka acuan · ±'+fmtC(N.annual));if(prev!==2){const b=$('[data-big]',r);b.dataset.v=0;countTo(b,N.annual,{dur:entering?0:2400});if(!entering)SFX.success();}}
   if(st>=3){const cr=$('.crowd',r);if(prev===2&&!entering){cr.classList.add('burst');void cr.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>cr.classList.remove('burst')));SFX.morph();}
    const cur=clamp(st,3,6)-3;$$('.eq',r).forEach((e,i)=>{e.classList.toggle('on',i<=cur);e.classList.toggle('cur',i===cur);});r.style.setProperty('--sd',[6,4.2,2.6,1.3][cur]+'s');}
   if(st===9&&prev!==9&&!entering)SFX.success();},
@@ -2296,7 +2297,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
         return q+`<div class="pvbig tnum" id="pv-show">${f(v)}</div><div style="text-align:center;color:var(--ink3);font-size:13px;margin:-4px 0 12px">${esc(c.unit)}</div><input type="range" id="pv-r" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}" aria-label="Geser untuk menebak">
           <label for="pv-n">Atau ketik angkanya</label><input id="pv-n" type="number" inputmode="numeric" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}"><button class="big acc" data-p="pvsub">${my!=null?'Perbarui tebakan':'Kirim tebakan'}</button>`+
           (my!=null?`<p style="color:#2F7A4B;font-size:14px">Tebakan tersimpan: <b>${f(my)}</b>. Masih bisa diubah sampai presenter menutupnya.</p>`:'');}
-      const N=prologueNums(),act=i==='pv'?N.daily:N.non;
+      const N=prologueNums(),act=i==='pv'?N.annual:N.non;
       if(X.reveal){if(my==null)return q+`<div class="ok-box"><div class="lbl">Angka acuan</div><h2 class="tnum">${f(act)}</h2><p style="color:var(--ink2);margin:0">Anda tidak mengirim tebakan untuk pertanyaan ini.</p></div>`;
         const d=Math.abs(my-act);return q+`<div class="ok-box"><div class="lbl">Tebakan Anda</div><h2 class="tnum">${f(my)}</h2><div class="lbl" style="margin-top:14px">Angka acuan</div><h2 class="tnum" style="color:var(--burnt)">${f(act)}</h2><p style="color:var(--ink2);margin:10px 0 0">Selisih ${f(d)}${d===0?'':my>act?', tebakan Anda lebih tinggi.':', tebakan Anda lebih rendah.'}</p></div>`;}
       return q+`<div class="ok-box"><div class="lbl">Tebakan Anda</div><h2 class="tnum">${my!=null?f(my):'-'}</h2><p style="color:var(--ink2);margin:0">Tebakan sudah ditutup. Lihat layar utama, ya.</p></div>`;}

@@ -946,6 +946,12 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 /* HP */
 #phone .ktp{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}#phone .ktp b{color:var(--burnt);font-size:18px}
 #phone .ktp strong{display:block;font-size:15px;margin-bottom:3px}#phone .ktp span{font-size:13px;color:var(--ink2);line-height:1.4}
+
+.lvdiag{margin:-4px 0 14px;font-size:12px}
+.lvdiag>div{display:grid;grid-template-columns:78px 1fr;column-gap:8px;padding:4px 0;border-top:1px solid var(--line)}
+.lvdiag b{font-weight:600;color:#B08A5A}.lvdiag b.ok{color:#2E9A62}.lvdiag b.bad{color:#B4532A}
+.lvdiag span{color:var(--ink2);word-break:break-all}.lvdiag i{grid-column:2;font-style:normal;color:var(--ink3)}
+.lvdiag .lvmsg{margin:8px 0;font-size:12.5px;line-height:1.45;color:var(--ink2);background:#FFF4E6;border-radius:10px;padding:8px 10px}
 /* ===== Kolase UI (aksen oranye menyala) ===== */
 :root{--uo:#FF6A2B;--uo2:#FF9A5C;--uglow:rgba(255,106,43,.5);--uink:#141414}
 .uc{position:absolute;z-index:6;pointer-events:none;font-family:Inter,system-ui,sans-serif;color:var(--uink)}
@@ -2498,20 +2504,20 @@ const Mqtt=(()=>{
   const vlen=n=>{const o=[];do{let d=n%128;n=Math.floor(n/128);if(n>0)d|=128;o.push(d);}while(n>0);return o;};
   const pkt=(h,body)=>{const b=body instanceof Uint8Array?body:Uint8Array.from(body);const L=vlen(b.length);const o=new Uint8Array(1+L.length+b.length);o[0]=h;o.set(L,1);o.set(b,1+L.length);return o;};
   function Client(url,{onMsg,onUp,onDown}){
-    let ws=null,buf=new Uint8Array(0),pid=1,ping=0,alive=false,closed=false,tries=0,subs=[],inflight=new Map();
+    let ws=null,buf=new Uint8Array(0),pid=1,ping=0,alive=false,closed=false,tries=0,subs=[],inflight=new Map(),lastCode=null,fails=0,why='';
     const send=b=>{try{if(ws&&ws.readyState===1){ws.send(b);return true;}}catch(e){}return false;};
-    const connect=()=>{if(closed)return;try{ws=new WebSocket(url,['mqtt']);}catch(e){return retry();}
+    const connect=()=>{if(closed)return;try{ws=new WebSocket(url,['mqtt']);}catch(e){why='WebSocket ditolak browser';fails++;return retry();}
       ws.binaryType='arraybuffer';const to=setTimeout(()=>{try{ws.close();}catch(e){}},8000);
       ws.onopen=()=>{const id='btf'+Math.random().toString(36).slice(2,12);send(pkt(0x10,[...str('MQTT'),4,0x02,0,30,...str(id)]));};
       ws.onmessage=e=>{const d=new Uint8Array(e.data);const n=new Uint8Array(buf.length+d.length);n.set(buf);n.set(d,buf.length);buf=n;parse();};
-      ws.onclose=()=>{clearTimeout(to);clearInterval(ping);const was=alive;alive=false;if(was)onDown&&onDown();retry();};
+      ws.onclose=e=>{clearTimeout(to);clearInterval(ping);lastCode=e.code;if(!alive){fails++;why=e.code===1006?'koneksi diputus sebelum tersambung':'ditutup (kode '+e.code+')';}const was=alive;alive=false;if(was)onDown&&onDown();retry();UI.dockSoon&&UI.dockSoon();};
       ws.onerror=()=>{};
       api._to=to;};
     const retry=()=>{if(closed)return;tries++;setTimeout(connect,Math.min(15000,800*tries));};
     const parse=()=>{for(;;){if(buf.length<2)return;let m=1,v=0,i=1,d;do{if(i>=buf.length)return;d=buf[i++];v+=(d&127)*m;m*=128;}while(d&128);
       if(buf.length<i+v)return;const h=buf[0],b=buf.slice(i,i+v);buf=buf.slice(i+v);handle(h,b);}};
     const handle=(h,b)=>{const t=h>>4;
-      if(t===2){clearTimeout(api._to);if(b[1]!==0){try{ws.close();}catch(e){}return;}alive=true;tries=0;
+      if(t===2){clearTimeout(api._to);if(b[1]!==0){why='ditolak server (kode '+b[1]+')';try{ws.close();}catch(e){}return;}alive=true;tries=0;why='';
         ping=setInterval(()=>send(Uint8Array.of(0xC0,0)),20000);
         subs.forEach(([tp,q])=>doSub(tp,q));for(const [k,p] of inflight)send(p.map((x,j)=>j===0?x|8:x));onUp&&onUp();}
       else if(t===3){const q=(h>>1)&3,tl=(b[0]<<8)|b[1];const topic=td.decode(b.slice(2,2+tl));let o=2+tl;
@@ -2520,7 +2526,7 @@ const Mqtt=(()=>{
       else if(t===4){inflight.delete((b[0]<<8)|b[1]);}};
     const doSub=(tp,q)=>{const id=nid();send(pkt(0x82,[id>>8,id&255,...str(tp),q]));};
     const nid=()=>{pid=pid%65535+1;return pid;};
-    const api={get up(){return alive;},url,
+    const api={get up(){return alive;},get fails(){return fails;},get why(){return why;},url,
       sub(tp,q=0){subs.push([tp,q]);if(alive)doSub(tp,q);},
       pub(tp,payload,{qos=0,retain=false}={}){const p=payload instanceof Uint8Array?payload:te.encode(payload);
         const hd=[...str(tp)];let id=0;if(qos){id=nid();hd.push(id>>8,id&255);}
@@ -2552,6 +2558,14 @@ const Net=(()=>{
       this.setStatus('wait');Store.sub(()=>this.ver++);
       setTimeout(()=>{if(this.status!=='on')UI.toast('Belum tersambung ke server live. Kalau memakai wifi kantor, coba sambungkan laptop ke hotspot HP, lalu muat ulang halaman.',9000);},15000);
       setInterval(()=>this.tick(),450);},
+    async test(){const out=[];UI.toast('Menguji koneksi ke server live…',2500);
+      await Promise.all(this.clients.map(async c=>{const u=new URL(c.url.replace(/^wss/,'https'));let reach=false;
+        try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),6000);await fetch(u.origin+'/',{mode:'no-cors',cache:'no-store',signal:ctl.signal});clearTimeout(tm);reach=true;}catch(e){}
+        out.push({host:u.host,reach,up:c.up});}));
+      this.diag=out;const anyUp=out.some(o=>o.up),anyReach=out.some(o=>o.reach);
+      this.diagMsg=anyUp?'Koneksi live normal.':anyReach?'Server bisa dijangkau, tapi koneksi WebSocket diblokir di perangkat ini. Biasanya oleh software keamanan kantor, antivirus, VPN, atau ekstensi browser. Coba browser lain, matikan VPN atau ekstensi, atau pakai laptop lain.':
+        'Perangkat ini tidak bisa menjangkau server live sama sekali. Kemungkinan diblokir software keamanan atau jaringan. Coba hotspot HP, browser lain, atau laptop lain.';
+      UI.dockSoon&&UI.dockSoon();UI.toast(this.diagMsg,9000);},
     onAct(b){let a;try{a=JSON.parse(new TextDecoder().decode(b));}catch(e){return;}
       if(!a||!a.aid||!OPS.includes(a.op)||!Array.isArray(a.args))return;if(this.seen.has(a.aid)){this.lastKey='';return;}this.seen.add(a.aid);this.acks.push(a.aid);if(this.acks.length>600)this.acks.splice(0,300);this.ver++;
       if(this.seen.size>5000)this.seen=new Set([...this.seen].slice(-2500));
@@ -2694,7 +2708,10 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     const q=[...S.support.map(x=>({...x,k:'support'})),...S.ideas.map(x=>({...x,k:'idea'}))].sort((a,b)=>(b.edited||b.at)-(a.edited||a.at));
     const b=(act,label,cls='',dis=false)=>`<button class="btn ${cls}" data-act="${act}" ${dis?'disabled':''}>${label}</button>`;
     const sel=(act,opts,val)=>`<select class="ctl" data-act="${act}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${String(v)===String(val)?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
-    const lv=Net.role==='host'?`<p class="lvline"><i class="lv"></i>${Net.status==='on'?`Live: HP peserta tersambung lewat ${Net.clients.filter(c=>c.up).length} jalur`:'Live: menyambungkan…'}</p>`:'';
+    const lv=Net.role==='host'?`<p class="lvline"><i class="lv"></i>${Net.status==='on'?`Live: HP peserta tersambung lewat ${Net.clients.filter(c=>c.up).length} jalur`:'Live: menyambungkan…'}</p>
+      <div class="lvdiag">${Net.clients.map(c=>{const h=c.url.replace(/^wss:\/\//,'').replace(/\/mqtt$/,''),d=(Net.diag||[]).find(x=>c.url.includes(x.host));
+        return `<div><b class="${c.up?'ok':c.fails?'bad':''}">${c.up?'tersambung':c.fails?'gagal':'mencoba…'}</b><span>${esc(h)}</span><i>${c.up?'':esc(c.why||'')}${d&&!c.up?` · server ${d.reach?'terjangkau':'tidak terjangkau'}`:''}</i></div>`;}).join('')}
+      ${Net.diagMsg?`<p class="lvmsg">${esc(Net.diagMsg)}</p>`:''}<div class="r">${b('nettest','Tes koneksi')}</div></div>`:'';
     let h=(LIVE?lv+`<h3>Sesi live · data peserta asli</h3><div class="r">${b('reset','Reset sesi (hapus semua data)')}</div>`
      :`<h3>Demo mode · data simulasi</h3><div class="r">${b('sim',Sim.running?'Jeda simulasi':'Mulai simulasi',Sim.running?'on':'acc')}${b('reset','Reset data')}</div>
      <div class="r"><label style="flex:1">Target peserta <b>${Sim.target}</b><br><input type="range" min="10" max="150" value="${Sim.target}" data-act="target" style="width:100%"></label></div>
@@ -2718,7 +2735,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     el.innerHTML=h;},
   act(e){const a=e.target.dataset?.act;if(!a)return;const sc=App.scene(),S=Store.s,v=e.target.value;
     if(e.type==='click'&&e.target.tagName==='SELECT')return;
-    const A={sim:()=>{if(LIVE)return;Sim.running?Sim.pause():Sim.start();},reset:()=>{Sim.pause();Store.reset();Phone.me=null;try{localStorage.removeItem(ME_KEY);}catch(x){}App.replay();this.toast((LIVE?'Sesi di-reset. Peserta perlu join ulang.':'Data demo di-reset'));},
+    const A={nettest:()=>Net.test(),sim:()=>{if(LIVE)return;Sim.running?Sim.pause():Sim.start();},reset:()=>{Sim.pause();Store.reset();Phone.me=null;try{localStorage.removeItem(ME_KEY);}catch(x){}App.replay();this.toast((LIVE?'Sesi di-reset. Peserta perlu join ulang.':'Data demo di-reset'));},
       target:()=>{Sim.target=+v;},speed:()=>{Sim.speed=+v;},addp:()=>{if(!LIVE)Sim.addParticipant();},
       jump:()=>App.go(+v,{}),prev:()=>App.prev(),next:()=>App.next(),replay:()=>App.replay(),overview:()=>App.toggleOverview(),
       ixopen:()=>{if(sc.ix){Store.setIx(sc.ix,{open:!Store.ix(sc.ix).open});this.toast(Store.ix(sc.ix).open?'Interaksi dibuka':'Interaksi ditutup');}},

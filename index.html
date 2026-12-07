@@ -921,6 +921,31 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 
 #phone .rcx-btn .tx{flex:1;min-width:0;text-align:left;white-space:normal;line-height:1.2;font-size:20px}
 #phone .rcx-btn small{flex:none}
+
+/* Key takeaway */
+.kt .kt-row{position:absolute;left:160px;right:160px;top:330px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.kt .kt-c{background:#fff;border:1px solid var(--line);border-radius:30px;padding:40px 38px 44px;box-shadow:0 26px 60px -36px rgba(160,60,20,.45);min-height:420px}
+.kt .kt-c b{display:block;font:300 72px/1 Inter,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:26px}
+.kt .kt-c h3{font-size:36px;line-height:1.18;font-weight:500;letter-spacing:-.015em;margin:0 0 18px}
+.kt .kt-c p{font-size:23px;line-height:1.45;color:var(--ink2);margin:0}
+.kt .kt-foot{position:absolute;left:160px;right:160px;top:850px;display:flex;align-items:center;gap:18px;font-size:24px}
+.kt .kt-foot em{font-family:'Instrument Serif',serif;font-size:32px;color:var(--plum)}
+.ypill.sm{padding:10px 18px;border-radius:999px}
+/* Rapor Area */
+.ai .ai-grid{position:absolute;left:150px;right:150px;top:270px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ai .ai-c{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 24px;min-height:0;box-shadow:0 20px 50px -34px rgba(160,60,20,.4)}
+.ai .ai-c.none{background:rgba(255,255,255,.5);box-shadow:none}
+.ai .ai-h{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin-bottom:8px;min-height:34px}.ai .ai-h b{font-size:25px;font-weight:600;margin-right:4px}
+.ai .ai-b{font-size:14px;font-weight:600;color:#fff;background:var(--grad);border-radius:999px;padding:4px 12px}
+.ai .ai-n{font-size:19px;color:var(--ink2);margin-bottom:8px}.ai .ai-n span{font:300 40px/1 Inter,sans-serif;color:var(--burnt);margin-right:8px;vertical-align:-6px}
+.ai .ai-r{display:flex;justify-content:space-between;gap:12px;font-size:17px;padding:7px 0;border-top:1px solid var(--line)}
+.ai .ai-r i{font-style:normal;color:var(--ink3);flex:none}.ai .ai-r span{text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai .ai-r em{font-family:Inter,sans-serif;font-style:normal;color:var(--burnt);margin-left:6px}
+.ai .ai-empty{font-size:18px;color:var(--ink3);margin-top:30px}
+.ai .ai-foot{position:absolute;left:150px;right:150px;top:975px;font-size:17px;color:var(--ink3)}
+/* HP */
+#phone .ktp{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}#phone .ktp b{color:var(--burnt);font-size:18px}
+#phone .ktp strong{display:block;font-size:15px;margin-bottom:3px}#phone .ktp span{font-size:13px;color:var(--ink2);line-height:1.4}
 /* ===== Kolase UI (aksen oranye menyala) ===== */
 :root{--uo:#FF6A2B;--uo2:#FF9A5C;--uglow:rgba(255,106,43,.5);--uink:#141414}
 .uc{position:absolute;z-index:6;pointer-events:none;font-family:Inter,system-ui,sans-serif;color:var(--uink)}
@@ -1206,6 +1231,9 @@ const CFG={
   },
   /* ---- Bagian 2 content: taken from the YOURS brand & communication materials ---- */
   yours:{
+    takeaways:[['YOURS bukan sekadar jualan online.','Setiap kunjungan meninggalkan jejak minat: motor yang dilihat, tipe yang dibandingkan, sampai checkout yang belum selesai.'],
+      ['Data minat bisa jadi penjualan, online maupun di dealer.','Termasuk dari konsumen yang belum membeli hari ini. Peluangnya bisa ditindaklanjuti oleh dealer terdekat.'],
+      ['Peran Area sederhana, tapi penting.','Kenalkan YOURS di kegiatan yang sudah ada, teruskan materi resmi, dan hubungkan peluang ke dealer.']],
     agenda:['Kenalan dengan YOURS','Kenapa YOURS penting','Pesan komunikasinya','Peran Area dan arah ke depan'],
     letters:[['Y','Yamaha'],['O','Online'],['U','Ultimate'],['R','Retail'],['S','Shop']],
     intro:'YOURS adalah platform e-commerce khusus yang sedang dikembangkan Yamaha. Konsumen bisa menjelajah, memilih, dan membeli motor Yamaha secara online. Lebih dari itu, setiap kunjungan di YOURS, termasuk yang belum berakhir dengan pembelian, membantu kita membaca minat konsumen.',
@@ -1332,6 +1360,7 @@ const NOTES={
   yq2:'Soal kedua tentang pembeda YOURS. Setelah jawaban dibuka, ulangi pesannya: minat konsumen terbaca dan bisa jadi penjualan, online maupun di dealer.',
   yq3:'Soal terakhir. Setelah jawaban dibuka, beri apresiasi untuk yang menjawab benar.',
   top:'Peserta teraktif, sekitar 2 menit. Tahap 1: “Sebelum selesai, kita lihat siapa peserta paling aktif hari ini.” Jelaskan singkat cara hitungnya di bawah layar, dan sampaikan bahwa kirim hati tidak dihitung. Tekan → untuk menampilkan peringkat 4 sampai 10. Tekan → lagi untuk membuka juara 3, 2, lalu 1. Ajak tepuk tangan. Peserta bisa melihat skor dan peringkatnya sendiri di HP.',
+  ykey:'Key takeaway, sekitar 1 menit. Bacakan tiga poin dengan santai. Sampaikan bahwa ringkasan yang sama muncul di HP peserta, jadi bisa di-screenshot.',
   ybye:'Penutup. Naskah: “Terima kasih sudah menyimak. Ingat pesan utamanya: Cara Baru Beli Motor Yamaha. Sekarang saya buka sesi tanya jawab.”'
 };
 
@@ -1608,6 +1637,14 @@ const Agg={
     return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,36);},
   preds(i){const r=Store.s.resp[i]||{};return Object.keys(r).map(pid=>{const p=Store.P(pid);return{pid,v:r[pid],name:p?p.name:'Peserta',area:p?p.area:''};}).sort((a,b)=>a.v-b.v);},
   race(i){const R=Store.s.resp[i]||{};return Object.entries(R).map(([pid,v])=>({p:Store.P(pid),v})).filter(o=>o.p&&o.v&&o.v.ms).sort((a,b)=>a.v.ms-b.v.ms);},
+  areaInfo(){const S=Store.s,L=Agg.leader(),R=Agg.race('race'),out=CFG.areas.map(a=>{const ps=S.participants.filter(p=>p.area===a.id),ids=new Set(ps.map(p=>p.id));
+      const sc=L.filter(o=>ids.has(o.p.id)),rc=R.filter(o=>ids.has(o.p.id));
+      return {a,n:ps.length,star:sc[0]||null,fast:rc[0]||null,ideas:S.ideas.filter(d=>ids.has(d.pid)&&d.status!=='hidden').length,commit:!!(S.commits&&S.commits[a.id]),
+        total:sc.reduce((x,o)=>x+o.score,0),avgScore:ps.length?sc.reduce((x,o)=>x+o.score,0)/ps.length:0,avgRace:rc.length?rc.reduce((x,o)=>x+o.v.ms,0)/rc.length:Infinity,badges:[]};});
+    const act=out.filter(o=>o.n);const best=(f,cmp)=>{let b=null;act.forEach(o=>{if(f(o)==null)return;if(!b||cmp(f(o),f(b)))b=o;});return b;};
+    const b1=best(o=>o.n,(x,y)=>x>y),b2=best(o=>o.avgRace===Infinity?null:o.avgRace,(x,y)=>x<y),pool=act.filter(o=>o.n>=3).length?3:2,b3=best(o=>o.n>=pool?(o.avgScore||null):null,(x,y)=>x>y);
+    if(b1&&act.length>1)b1.badges.push('Paling ramai');if(b2)b2.badges.push('Tercepat');if(b3&&act.length>1)b3.badges.push('Paling aktif');
+    return out;},
   leader(){const L=CFG.leader,S=Store.s,m={};S.participants.forEach(p=>m[p.id]={p,score:0,resp:0,right:0,text:0,idea:0,vote:0,got:0,field:0,commit:0});
     for(const i in S.resp){const c=CFG.interactions[i];if(!c)continue;for(const pid in S.resp[i]){const o=m[pid];if(!o)continue;o.resp++;if(c.type==='quiz'&&+S.resp[i][pid]===c.correct)o.right++;}}
     S.support.forEach(r=>{if(m[r.pid]&&r.status!=='hidden')m[r.pid].text++;});
@@ -2412,6 +2449,11 @@ Object.assign(keyMsg('ykm',11,['Data &gt; instant sales.'],150,'Yang belum membe
   <div class="plans" data-r="2" data-k="kids">${Y.plans.map(p=>`<div class="card pl"><img src="${ELU[p.el]}" alt=""><span class="pill">${esc(p.k)}</span><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p></div>`).join('')}</div>
   <div class="plclose h-s" data-r="5" data-k="fade"><em>${esc(Y.planClose)}</em></div>`;}},
 quiz('yq1','q1'),quiz('yq2','q2'),quiz('yq3','q3'),
+{id:'ykey',ch:12,part:2,env:'neutral',title:'Key takeaway',
+ html:()=>{const K=CFG.yours.takeaways;return `${squircles()}<div class="kt">
+  <div class="hdr"><div class="row" data-r="0"><span class="lbl">Yang dibawa pulang</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['Tiga hal yang perlu <em>diingat</em>.'])}</div></div>
+  <div class="kt-row">${K.map((k,i)=>`<div class="kt-c" data-r="${2+i}" data-k="pop"><b class="tnum">0${i+1}</b><h3>${esc(k[0])}</h3><p>${esc(k[1])}</p></div>`).join('')}</div>
+  <div class="kt-foot" data-r="5" data-k="fade"><span class="ypill sm">${logo('yoursColor','height:26px')}</span><em>${esc(CFG.yours.master)}</em><span class="muted">· Ringkasan ini juga ada di HP Anda.</span></div></div>`;}},
 {id:'ybye',ch:12,part:2,env:'warm',title:'Penutup Bagian 2',
  html:()=>`${squircles()}<div class="abs center-x" style="top:250px"><div data-r="1" data-k="scale"><span class="ypill">${logo('yoursColor','height:54px')}</span></div>
   <div class="h-xl" style="margin-top:40px" data-r="3" data-k="mask">${masks(['Terima kasih!'])}</div>
@@ -2709,11 +2751,17 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
   onStore(T){if(!$('#phone').classList.contains('show'))return;if($('#phone').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){this._dirty=true;return;}
     if([...T].some(t=>['ix','reset','join','resp','support','idea','vote','init','commit','hl'].includes(t)))this.render();},
   render(){const el=$('#phone');if(!el.classList.contains('show'))return;const me=Store.P(this.me);const i=me&&this.active();if(i!==this._li){this._li=i;this.multi=null;this.alloc=null;this.rd=null;this.editS=null;this.editI=null;this.pvv=null;}
+    const scid=App.scene().id;
     let b;const snd=Net.role==='phone'&&Net.pending.size?`<div class="sending"><i class="lv"></i>Mengirim ke layar utama… Jawaban Anda tersimpan dan akan terkirim otomatis.</div>`:'';
-    if(!me)b=this.join();else if(!i&&App.scene().id==='top')b=this.myScore(me);else if(!i)b=`<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Anda sudah terhubung.</h2><p style="color:var(--ink2);margin:0">Silakan ikuti presentasi di layar utama.</p></div><p style="text-align:center;margin-top:16px"><span class="chip">${esc(me.name)} · ${esc(CFG.areas.find(a=>a.id===me.area).code)}${me.rep?' · Perwakilan Area':''}</span></p><p style="text-align:center"><button class="btn" data-p="leave">Keluar dari sesi</button></p>`;
+    if(!me)b=this.join();else if(!i&&App.scene().id==='top')b=this.myScore(me);else if(!i&&scid==='ykey')b=this.keyTake();else if(!i)b=`<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Anda sudah terhubung.</h2><p style="color:var(--ink2);margin:0">Silakan ikuti presentasi di layar utama.</p></div><p style="text-align:center;margin-top:16px"><span class="chip">${esc(me.name)} · ${esc(CFG.areas.find(a=>a.id===me.area).code)}${me.rep?' · Perwakilan Area':''}</span></p><p style="text-align:center"><button class="btn" data-p="leave">Keluar dari sesi</button></p>`;
     else b=this.screen(i,me);
     if(me&&App.scene().part===2&&!(i&&CFG.interactions[i].type==='race'))b+=`<button class="heartbtn" data-p="heart"><img src="${ELU.heart}" alt="">Kirim hati</button>`;
     el.innerHTML=`<div class="scr"><div class="pbar">${logo('yamaha')}<span>${Net.role==='phone'?`<i class="lv" title="${Net.status==='on'?'Tersambung ke layar utama':'Menyambungkan…'}"></i>`:''}${App.scene().part===2?'YOURS':esc(CFG.brand.product)} · ${esc(CFG.session.code)}</span></div><div class="pb">${snd}${b}${this.msg?`<div class="err">${esc(this.msg)}</div>`:''}</div></div>`;this.msg='';},
+  keyTake(){const K=CFG.yours.takeaways;return `<div class="ok-box" style="text-align:left"><div class="lbl">Yang dibawa pulang</div>${K.map((k,i)=>`<div class="ktp"><b>0${i+1}</b><div><strong>${esc(k[0])}</strong><span>${esc(k[1])}</span></div></div>`).join('')}<p style="font-size:12px;color:var(--ink3);margin:10px 0 0">Silakan di-screenshot.</p></div>`;},
+  myArea(me){const o=Agg.areaInfo().find(x=>x.a.id===me.area);if(!o)return '';const fs=v=>(v/1000).toFixed(1).replace('.',',')+' detik';
+    const row=(l,v)=>`<div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-top:1px solid var(--line)"><span style="color:var(--ink3)">${l}</span><b style="text-align:right">${v}</b></div>`;
+    return `<div class="ok-box" style="text-align:left"><div class="lbl">Rapor Area Anda</div><h2 style="margin:4px 0 6px">${esc(o.a.name)}</h2>${o.badges.length?`<div style="margin:0 0 8px">${o.badges.map(x=>`<span class="pill grad" style="font-size:12px;margin-right:6px">${esc(x)}</span>`).join('')}</div>`:''}
+      ${row('Peserta hadir',o.n)}${row('Bintang Area',o.star?`${esc(o.star.p.name)} · ${o.star.score}`:'—')}${row('Checkout tercepat',o.fast?`${esc(o.fast.p.name)} · ${fs(o.fast.v.ms)}`:'—')}${row('Ide terkirim',o.ideas)}${row('Total skor Area',o.total.toLocaleString('id-ID'))}</div>`;},
   myScore(me){const L=Agg.leader(),k=L.findIndex(o=>o.p.id===me.id),o=L[k];
     if(!o)return `<div class="ok-box"><div class="lbl">Skor Anda</div><h2 class="tnum">0</h2><p style="color:var(--ink2);margin:0">Belum ada aktivitas yang tercatat. Terima kasih sudah ikut hadir!</p></div>`;
     const it=[['Jawaban polling, tebakan, kuis',o.resp],['Kuis benar',o.right],['Jawaban teks',o.text],['Ide dikirim',o.idea],['Vote ide',o.vote],['Vote diterima',o.got],['Field workshop',o.field],['Komitmen Area',o.commit]].filter(x=>x[1]);

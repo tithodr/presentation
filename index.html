@@ -1098,7 +1098,7 @@ const CFG={
     rows:[['Hari 1','Beli NMAX di dealer','Beli NMAX di dealer'],['Minggu 1','Tidak ada kabar','Pesan terima kasih dan tips awal'],['Bulan 2','Lupa jadwal servis pertama','Diingatkan servis pertama'],
       ['Bulan 5','','Diundang riding komunitas di Areanya'],['Tahun 1','Servis di bengkel terdekat saja','Mengajak teman beli di dealer yang sama'],['Tahun 3','Ganti motor, tanpa ingat dealer lama','Kembali untuk upgrade ke tipe baru']],
     endA:'Ceritanya berhenti di hari pertama.',endB:'Ceritanya terus berjalan, dan bertambah satu teman.',punch:['Motornya sama.','Ceritanya yang beda.']},
-  live:{topic:'yamaha-btf',salt:'q7k2v9m4',brokers:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt']},
+  live:{topic:'yamaha-btf',salt:'q7k2v9m4',brokers:['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt']},
   brand:{name:'YAMAHA',product:'Beyond the Funnel'},
   tagline:'Everything starts with a connection.',
   motto:'Think National. Act Local. Grow Together.',
@@ -2550,6 +2550,7 @@ const Net=(()=>{
     host(){const B=base();
       live.brokers.forEach(u=>{const c=Mqtt.Client(u,{onMsg:(t,b)=>this.onAct(b),onUp:()=>{this.setStatus('on');this.lastKey='';},onDown:()=>this.setStatus(this.clients.some(x=>x.up)?'on':'wait')});c.sub(B+'/act',1);this.clients.push(c);});
       this.setStatus('wait');Store.sub(()=>this.ver++);
+      setTimeout(()=>{if(this.status!=='on')UI.toast('Belum tersambung ke server live. Kalau memakai wifi kantor, coba sambungkan laptop ke hotspot HP, lalu muat ulang halaman.',9000);},15000);
       setInterval(()=>this.tick(),450);},
     onAct(b){let a;try{a=JSON.parse(new TextDecoder().decode(b));}catch(e){return;}
       if(!a||!a.aid||!OPS.includes(a.op)||!Array.isArray(a.args))return;if(this.seen.has(a.aid)){this.lastKey='';return;}this.seen.add(a.aid);this.acks.push(a.aid);if(this.acks.length>600)this.acks.splice(0,300);this.ver++;

@@ -961,6 +961,82 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 .pr .pv-near .pn .m{font-size:22px}.pr .pv-near .pn .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr .pv-near .pn b{font-weight:500}.pr .pv-near .pn em{font-style:normal;font-family:Inter,sans-serif;color:var(--burnt);font-weight:600;margin-left:4px}
 #phone .nearwin{background:linear-gradient(90deg,#E9572C,#F2814E);color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;font-weight:600;margin:0 0 12px;text-align:center}
+
+/* Rekap 2026 ala story */
+.wr{position:absolute;inset:0}
+.wr-in{position:absolute;inset:0;transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.25,1)}
+.wr.deck .wr-in{opacity:0;transform:translateX(-80px);pointer-events:none}
+.wr-qs{position:absolute;left:160px;top:560px;display:flex;flex-direction:column;gap:16px}
+.wr .wq{display:flex;align-items:center;gap:20px;font-size:30px}
+.wr .wq b{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff;font-size:22px;font-weight:600}
+.wr-cnt{position:absolute;right:180px;top:560px;text-align:right}
+.wr-cnt span{display:block;font:200 200px/1 Inter,sans-serif;color:var(--burnt);letter-spacing:-.04em}
+.wr-cnt small{font-size:26px;color:var(--ink2)}
+.wr-side{position:absolute;left:160px;top:330px;width:520px;opacity:0;transform:translateX(-40px);transition:opacity .6s .2s,transform .8s .2s cubic-bezier(.2,.9,.25,1)}
+.wr.deck .wr-side{opacity:1;transform:none}
+.wr-st{font-size:84px;font-weight:500;letter-spacing:-.03em;line-height:1;margin:10px 0 24px}
+.wr-src{font-size:22px;color:var(--ink3);max-width:420px}
+.wr-deck{position:absolute;left:820px;top:70px;width:640px;height:940px;opacity:0;transform:translateY(60px) scale(.96);transition:opacity .6s,transform .9s cubic-bezier(.2,.9,.25,1.1);pointer-events:none}
+.wr.deck .wr-deck{opacity:1;transform:none}
+.wr-bars{position:absolute;left:28px;right:28px;top:26px;display:flex;gap:8px;z-index:5}
+.wr-bars i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.wr-bars i b{display:block;height:100%;width:0;background:#fff}
+.wr-bars i.done b{width:100%}.wr-bars i.cur b{width:100%;transition:width 6s linear}
+.wr .wc{position:absolute;inset:0;border-radius:44px;padding:90px 52px 52px;color:#fff;overflow:hidden;opacity:0;transform:translateX(120px) rotate(4deg) scale(.94);transition:opacity .5s,transform .8s cubic-bezier(.2,.9,.25,1.15);box-shadow:0 50px 100px -40px rgba(120,40,10,.55)}
+.wr .wc.past{opacity:0;transform:translateX(-140px) rotate(-5deg) scale(.9)}
+.wr .wc.on{opacity:1;transform:none}
+.wr .c1{background:linear-gradient(155deg,#FF7A3D 0%,#E9572C 45%,#B8325E 100%)}
+.wr .c2{background:linear-gradient(160deg,#2B1440 0%,#5A2257 55%,#E9572C 140%)}
+.wr .c3{background:linear-gradient(150deg,#FFC9A6 0%,#F59A8F 50%,#E9572C 100%);color:#2A1208}
+.wr .c4{background:linear-gradient(165deg,#F2814E 0%,#E9572C 60%,#9E2B1E 100%)}
+.wr .c5{background:#1B120F}
+.wr .wl{font-size:24px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;opacity:.85;position:relative;z-index:2}
+.wr .wbig{font-size:92px;font-weight:700;letter-spacing:-.035em;line-height:1.02;margin:28px 0 14px;position:relative;z-index:2;word-break:break-word}
+.wr .wbig.pop{animation:wpop .9s cubic-bezier(.2,.9,.25,1.25)}
+@keyframes wpop{0%{transform:scale(.6) translateY(30px);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:none}}
+.wr .wsub{font-size:26px;opacity:.92;position:relative;z-index:2}.wr .wsub b{font-weight:700}
+.wr .wlist{margin-top:56px;position:relative;z-index:2}
+.wr .wr-l{display:grid;grid-template-columns:230px 1fr 70px;align-items:center;gap:16px;font-size:24px;margin:16px 0}
+.wr .wr-l i{height:16px;border-radius:8px;background:rgba(255,255,255,.25);position:relative;overflow:hidden}
+.wr .wr-l i::after{content:"";position:absolute;inset:0;width:var(--w);background:#fff;border-radius:8px}
+.wr .wr-l b{text-align:right}
+.wr .whrs{position:absolute;left:52px;right:52px;bottom:60px;height:360px;display:flex;align-items:flex-end;gap:16px;z-index:2}
+.wr .wh{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:12px}
+.wr .wh i{width:100%;height:var(--h);border-radius:18px 18px 8px 8px;background:rgba(255,255,255,.22);transition:height .9s cubic-bezier(.2,.9,.25,1.1)}
+.wr .wh.hi i{background:linear-gradient(#FFB27A,#FF6A2B);box-shadow:0 0 40px rgba(255,120,60,.6)}
+.wr .wh span{font-size:17px;opacity:.8}
+.wr .wcloud{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline;margin-top:40px;position:relative;z-index:2;font-weight:600}
+.wr .wstats{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px;margin-top:50px;position:relative;z-index:2}
+.wr .wstats b{display:block;font:300 120px/1 Inter,sans-serif;letter-spacing:-.04em}
+.wr .wstats span{font-size:22px;opacity:.9}
+.wr .wstats .one{grid-column:1/-1;border-top:1px solid rgba(255,255,255,.3);padding-top:26px}
+.wr .wstats .one b{font-size:90px;display:inline;margin-right:16px}
+.wr .wq1{font-size:44px;line-height:1.15;font-weight:500;margin:40px 0 0;letter-spacing:-.02em}
+.wr .wq2{font-size:76px;line-height:1.05;font-weight:700;letter-spacing:-.035em;margin:40px 0 0}
+.wr .wq2 em{font-family:'Instrument Serif',serif;font-weight:400;font-size:96px;background:linear-gradient(90deg,#FF9A5C,#FF6A2B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wr .wq3{position:absolute;left:52px;right:52px;bottom:60px;font-size:26px;line-height:1.4;color:rgba(255,255,255,.75)}
+.wr .wc.c5.on .wq2{animation:wpop .9s cubic-bezier(.2,.9,.25,1.25) .6s both}.wr .wc.c5.on .wq3{animation:wfade .8s ease 1.4s both}
+@keyframes wfade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.wr .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.35;z-index:1;animation:wbl 9s ease-in-out infinite}
+.wr .b1{width:420px;height:420px;right:-160px;top:-120px;background:#FFC08A}.wr .b2{width:260px;height:260px;left:-90px;bottom:-60px;background:#FF3D77;animation-delay:-3s}
+.wr .b3{width:380px;height:380px;right:-140px;top:120px;background:#E9572C}.wr .b4{width:360px;height:360px;right:-120px;bottom:-100px;background:#fff}.wr .b5{width:200px;height:200px;left:-60px;top:260px;background:#E9572C}
+.wr .b6{width:460px;height:460px;left:-200px;bottom:-200px;background:#FFC08A}
+@keyframes wbl{50%{transform:translate(-30px,24px) scale(1.08)}}
+/* HP */
+#phone .wrp h2{margin:6px 0 16px}
+#phone .wrp input{width:100%;height:56px;font-size:20px}
+#phone .wrc{border-radius:18px;padding:16px 18px;margin:10px 0;color:#fff}
+#phone .wrc small{display:block;font-size:12px;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
+#phone .wrc b{display:block;font-size:26px;margin:4px 0 2px}#phone .wrc span{font-size:13px;opacity:.9}
+#phone .wrc.a{background:linear-gradient(135deg,#FF7A3D,#B8325E)}#phone .wrc.b{background:linear-gradient(135deg,#2B1440,#5A2257)}#phone .wrc.c{background:linear-gradient(135deg,#FFC9A6,#E9572C);color:#2A1208}
+
+#phone .wchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+#phone .wchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:12.5px;color:var(--ink2);cursor:pointer;text-align:left}
+#phone .wchips button.on{background:var(--burnt);border-color:var(--burnt);color:#fff}
+
+.exi.ex4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.exi.ex4 .card{padding:34px 32px}.exi.ex4 .n{font:300 46px/1 Inter,sans-serif;color:var(--burnt);margin-bottom:22px}
+.exi.ex4 .k{font-size:22px;font-weight:600;color:var(--ink);margin-bottom:12px}.exi.ex4 .v{font-size:26px;line-height:1.35;color:var(--ink2)}
 /* ===== Kolase UI (aksen oranye menyala) ===== */
 :root{--uo:#FF6A2B;--uo2:#FF9A5C;--uglow:rgba(255,106,43,.5);--uink:#141414}
 .uc{position:absolute;z-index:6;pointer-events:none;font-family:Inter,system-ui,sans-serif;color:var(--uink)}
@@ -1155,7 +1231,7 @@ const CFG={
     {stage:'Di semua tahap',team:'Digital Data Utilization',ic:'data',role:'Menyatukan dan mengolah data dari semua kanal menjadi insight dan keputusan.',scope:['Tracking dan analytics','Integrasi data antar kanal','Kualitas data dan consent','Segmentasi dan audiens','Dashboard dan pengukuran'],crm:'Fondasi Customer 360, segmentasi, dan cara mengukur hasil CRM.',ana:'Ingat detail-detail yang pernah ia ceritakan.',kpis:[]}],
 
   autoOpenInteractions:true,   // assumption: entering an interaction scene opens it; leaving closes it
-  workshopMinutes:20,
+  workshopMinutes:10,
   simTarget:48,
   interactions:{
     maturity:{type:'rating',label:'Pertanyaan 1 · Kematangan CRM',q:'Menurut Anda, sejauh mana CRM sudah berjalan di Area Anda?',
@@ -1207,22 +1283,15 @@ const CFG={
     {t:'E-Commerce Recovery',ic:'yoursMarkColor',insight:'Konsumen belum menyelesaikan belanja online-nya.',act:'Kirim pengingat keranjang atau checkout lewat kanal yang diizinkan.'},
     {t:'Community Engagement',ic:'social',insight:'Konsumen punya hobi atau minat riding yang sama.',act:'Buat kegiatan komunitas yang sesuai dengan minat mereka.'}],
   workshopSteps:[
-    {t:'Identify',i:['Segmen konsumen','Insight konsumen','Masalah atau peluang yang ada']},
-    {t:'Design',i:['Tujuan bisnis','Ide aktivasi CRM','Pesan atau pengalaman untuk konsumen']},
-    {t:'Execute',i:['Langkah eksekusi','Tugas Area','Peran dealer, jika perlu','Hal yang dibutuhkan dari National']},
-    {t:'Measure',i:['Ukuran keberhasilan','PIC','Timeline','Kesiapan pilot']}],
+    {t:'Untuk siapa?',i:['Pilih konsumen yang mau disapa','Tinggal ketuk pilihan di HP']},
+    {t:'Mau ngapain?',i:['Satu kegiatan sederhana','Yang realistis untuk Area']},
+    {t:'Butuh apa?',i:['Bantuan dari National','Data, materi, tools, atau anggaran']},
+    {t:'Kasih nama',i:['Nama singkat yang gampang diingat','Perwakilan Area mengirim']}],
   canvasFields:[
-    {k:'name',l:'Nama inisiatif',h:'Nama singkat yang mudah diingat.',e:'MAXI Members Ride Activation'},
-    {k:'segment',l:'Segmen konsumen',h:'Siapa konsumen yang dituju?',e:'Pemilik MAXI yang suka touring'},
-    {k:'insight',l:'Insight konsumen',h:'Apa yang kita tahu tentang mereka?',e:'Suka pengalaman riding dan kegiatan komunitas'},
-    {k:'problem',l:'Masalah atau peluang',h:'Masalah atau peluang apa yang mau dijawab?',e:'Setelah beli motor, hubungan dengan konsumen kurang terjaga'},
-    {k:'objective',l:'Tujuan bisnis',h:'Hasil apa yang ingin dicapai?',e:'Meningkatkan engagement dan loyalitas'},
-    {k:'activation',l:'Ide aktivasi CRM',h:'Kegiatan CRM apa yang akan dijalankan?',e:'Undangan ke kegiatan riding di daerah'},
-    {k:'plan',l:'Rencana eksekusi',h:'Langkah-langkah utamanya apa saja?',e:'Pilih segmen, siapkan pesan, undang, jalankan kegiatan, minta masukan'},
-    {k:'support',l:'Kebutuhan dari National',h:'Hal apa yang dibutuhkan dari National?',e:'Segmentasi, panduan komunikasi, tools komunikasi'},
-    {k:'kpi',l:'Ukuran keberhasilan (KPI)',h:'Bagaimana kita tahu inisiatif ini berhasil?',e:'Jumlah pendaftar, jumlah yang hadir, kepuasan peserta'},
-    {k:'pic',l:'PIC',h:'Siapa penanggung jawabnya di Area?',e:'Koordinator CRM Area'},
-    {k:'date',l:'Target tanggal eksekusi',h:'Kapan pilot mulai dijalankan?',e:'Dalam 60 hari'}],
+    {k:'segment',l:'Untuk siapa?',h:'Konsumen mana yang mau disapa?',e:'Pemilik NMAX yang suka touring',chips:['Pemilik motor baru','Pemilik lama yang jarang servis','Calon konsumen yang belum jadi beli','Komunitas motor di Area']},
+    {k:'activation',l:'Mau ngapain?',h:'Kegiatan sederhana apa yang mau dijalankan?',e:'Undang riding bareng di Area',chips:['Undangan riding atau kegiatan komunitas','Pengingat servis yang personal','Info promo yang sesuai minat','Follow-up calon konsumen dari data']},
+    {k:'support',l:'Butuh apa dari National?',h:'Bantuan apa yang paling dibutuhkan?',e:'Materi komunikasi siap pakai',chips:['Data dan segmentasi konsumen','Materi komunikasi siap pakai','Tools untuk kirim pesan','Dukungan anggaran kegiatan']},
+    {k:'name',l:'Kasih nama inisiatifnya',h:'Nama singkat yang gampang diingat.',e:'Gaspol Bareng Bali',chips:[]}],
   exampleInitiative:{name:'MAXI Members Ride Activation',segment:'Pemilik MAXI yang suka touring.',insight:'Mereka tertarik dengan pengalaman riding dan kegiatan komunitas.',objective:'Meningkatkan engagement dan loyalitas konsumen.',activation:'Undangan yang relevan ke kegiatan riding MAXI di daerah.',
     plan:['Tentukan segmen konsumen yang sesuai.','Siapkan materi komunikasi.','Undang konsumen lewat kanal yang diizinkan.','Jalankan kegiatan riding lokal.','Kumpulkan data kehadiran dan masukan.'],
     support:['Segmentasi konsumen','Panduan komunikasi','Tools komunikasi yang sesuai'],kpi:['Jumlah yang mendaftar','Jumlah yang hadir','Kepuasan peserta']},
@@ -1351,7 +1420,7 @@ const NOTES={
   examples:'Ada enam contoh aktivasi untuk inspirasi. Semuanya hanya contoh untuk memancing ide. Tekan → untuk pindah ke contoh berikutnya.',
   board:'Peserta mengirim ide berisi peluang, kegiatan, dan hal yang dibutuhkan dari National. Ide langsung muncul di papan, dan pengirimnya bisa mengedit atau menghapusnya dari HP. Peserta juga bisa memberi upvote, satu suara untuk setiap ide, dan bisa membatalkannya lagi. Gunakan tombol Sorot di panel Demo untuk membahas ide tertentu. Ajak diskusi ide yang relevan untuk konsumen, realistis dijalankan, punya nilai bisnis, dan bisa ditiru Area lain.',
   k4:'Key message: ide hebat tidak selalu datang dari National.',
-  t5:'Workshop 20 menit dengan prinsip One Area. One CRM Initiative. Setiap Area menyusun satu inisiatif yang realistis sesuai peluang dan kekuatan lokalnya.',
+  t5:'Workshop 10 menit dengan prinsip One Area. One CRM Initiative. Cukup 4 pertanyaan: untuk siapa, mau ngapain, butuh apa dari National, dan nama inisiatifnya. Setiap pertanyaan punya pilihan cepat yang tinggal diketuk. Setiap Area menyusun satu inisiatif yang realistis sesuai peluang dan kekuatan lokalnya.',
   lab:'Jelaskan alurnya: Identify, Design, Execute, lalu Measure. Tekan → untuk menampilkan Canvas dan contoh. Contoh MAXI hanya ilustrasi. Setelah itu, mulai timer workshop.',
   progress:'Pantau progres setiap Area. Timer bisa dimulai atau dijeda lewat panel Demo. Statusnya ada empat: belum mulai, sedang dikerjakan, siap direview, dan sudah dikirim. Hampiri Area yang belum mulai.',
   showcase:'Kartu inisiatif dibuat otomatis dari hasil yang sudah dikirim. Tekan → untuk zoom ke setiap Area. Tampilkan beberapa saja sesuai waktu, karena semuanya tetap tersimpan untuk laporan.',
@@ -1582,6 +1651,9 @@ const Store=(()=>{
       if(!ix(i).open)return err('Interaksi sedang ditutup.');
       if(c.type==='rating'){data=+data;if(!(data>=1&&data<=c.scale.length))return err('Pilih nilai 1–5.');}
       if(c.type==='single'||c.type==='quiz'){data=+data;if(!(data>=0&&data<c.options.length))return err('Pilih satu opsi.');}
+      if(c.type==='wrap'){const a=+(data&&data.a),h=+(data&&data.h);let w=String((data&&data.w)||'').replace(/\s+/g,' ').trim().slice(0,18);
+        if(!(a>=0&&a<c.apps.length)||!(h>=0&&h<c.hours.length))return err('Jawaban belum lengkap.');if(!w)return err('Isi satu kata dulu, ya.');
+        if(c.block.some(b=>w.toLowerCase().split(/[^a-z]+/).includes(b)))return err('Coba kata lain, ya.');w=w.charAt(0).toUpperCase()+w.slice(1);data={a,h,w};}
       if(c.type==='race'){const g=x=>+(data&&data[x]),ms=Math.round(g('ms')),m=g('m'),k=g('c'),d=g('d'),p=g('p');if(!(ms>=300&&ms<=120000)||!(m>=0&&m<c.motors.length)||!(k>=0&&k<c.colors.length)||!(d>=0&&d<c.dealers.length)||!(p>=0&&p<c.pays.length))return err('Data checkout tidak valid.');data={ms,m,c:k,d,p};}
       if(c.type==='predict'){data=Math.round(+data);if(!Number.isFinite(data)||data<c.min||data>c.max)return err(`Isi angka antara ${c.min.toLocaleString('id-ID')} dan ${c.max.toLocaleString('id-ID')}.`);}
       if(c.type==='multi'){data=[...new Set((data||[]).map(Number))].filter(x=>x>=0&&x<c.options.length);if(!data.length||data.length>c.max)return err(`Pilih 1–${c.max} opsi.`);}
@@ -1622,10 +1694,10 @@ const Store=(()=>{
       if(I.status==='submitted')return err('Inisiatif sudah dikirim.');
       const f=I.fields[k]||{v:'',ver:0};if(baseVer!=null&&f.ver!==baseVer)return err(`Baru saja diubah oleh ${P(f.by)?.name||'anggota lain'}. Muat ulang field ini.`,);
       I.fields[k]={v:String(v).slice(0,200),ver:f.ver+1,by:pid,at:Date.now()};
-      const n=api.filled(a);I.status=n===0?'none':(I.status==='review'&&n===11?'review':'progress');emit('init',{a});return ok({ver:I.fields[k].ver});},
+      const n=api.filled(a);I.status=n===0?'none':(I.status==='review'&&n===CFG.canvasFields.length?'review':'progress');emit('init',{a});return ok({ver:I.fields[k].ver});},
     filled:a=>Object.values(api.initOf(a).fields).filter(f=>String(f.v).trim()).length,
     setInitStatus(a,st,pid){const I=api.initOf(a);if(pid){const p=P(pid);if(!p||p.area!==a)return err('Tidak berwenang.');if(st==='submitted'&&!p.rep)return err('Hanya perwakilan Area yang bisa mengirim versi final.');}
-      if((st==='review'||st==='submitted')&&api.filled(a)<11)return err('Lengkapi semua 11 field.');I.status=st;if(st==='submitted')I.at=Date.now();emit('init',{a});return ok();},
+      if((st==='review'||st==='submitted')&&api.filled(a)<CFG.canvasFields.length)return err(`Lengkapi semua ${CFG.canvasFields.length} pertanyaan.`);I.status=st;if(st==='submitted')I.at=Date.now();emit('init',{a});return ok();},
     commit(a,pid,{readiness,pic,date,support}){const p=P(pid);if(!p||p.area!==a||!p.rep)return err('Hanya perwakilan Area yang dapat mengirim komitmen.');
       if(api.initOf(a).status!=='submitted')return err('Kirim dulu inisiatif Area Anda.');
       if(!(readiness>=0&&readiness<4))return err('Pilih kesiapan pilot.');if(!String(pic||'').trim())return err('Isi PIC.');if(!date)return err('Isi tanggal target.');
@@ -1652,6 +1724,9 @@ const Agg={
     const f={};Store.s.support.filter(x=>x.status==='approved').forEach(x=>x.text.toLowerCase().replace(/[^a-z0-9À-ɏ\s-]/g,' ').split(/\s+/).forEach(w=>{if(w.length<3||stop.has(w))return;f[w]=(f[w]||0)+1;}));
     return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,36);},
   preds(i){const r=Store.s.resp[i]||{};return Object.keys(r).map(pid=>{const p=Store.P(pid);return{pid,v:r[pid],name:p?p.name:'Peserta',area:p?p.area:''};}).sort((a,b)=>a.v-b.v);},
+  wrap(i){const c=CFG.interactions[i],R=Store.s.resp[i]||{},v=Object.entries(R).filter(([pid])=>Store.P(pid)).map(x=>x[1]),apps=Array(c.apps.length).fill(0),hours=Array(c.hours.length).fill(0),wm={};
+    v.forEach(o=>{apps[o.a]++;hours[o.h]++;const k=o.w.toLowerCase();(wm[k]||(wm[k]={w:o.w,n:0})).n++;});
+    return {n:v.length,apps,hours,words:Object.values(wm).sort((a,b)=>b.n-a.n||a.w.localeCompare(b.w)).map(o=>[o.w,o.n])};},
   race(i){const R=Store.s.resp[i]||{};return Object.entries(R).map(([pid,v])=>({p:Store.P(pid),v})).filter(o=>o.p&&o.v&&o.v.ms).sort((a,b)=>a.v.ms-b.v.ms);},
   near(i){const X=Store.ix(i);if(!X.shown||typeof prologueNums!=='function')return [];const N=prologueNums(),act=i==='pv'?N.annual:i==='pc'?N.conv:null;if(act==null)return [];
     const T=(Store.s.rt||{})[i]||{};return Agg.preds(i).map(o=>({...o,d:Math.abs(o.v-act),t:T[o.pid]||Infinity})).sort((a,b)=>a.d-b.d||a.t-b.t||a.name.localeCompare(b.name)).slice(0,3).map((o,k)=>({...o,rank:k+1,pts:CFG.leader.near[k]||0}));},
@@ -1689,6 +1764,8 @@ const Sim={running:false,target:CFG.simTarget,speed:1,_t:0,
     if(sc.part===2&&Math.random()<.3)Store.react(pick(ps).id);
     const open=Object.keys(CFG.interactions).filter(i=>Store.ix(i).open);
     for(const i of open){const c=CFG.interactions[i];
+      if(c.type==='wrap'){const done=S.resp[i]||{};const todo=ps.filter(p=>!(p.id in done));if(todo.length&&Math.random()<.6){const p=pick(todo);
+        Store.respond(i,p.id,{a:wpick([.42,.2,.14,.1,.07,.05,.02]),h:wpick([.12,.38,.18,.14,.13,.05]),w:pick(c.simWords)});}continue;}
       if(c.type==='race'){const done=S.resp[i]||{};const todo=ps.filter(p=>!(p.id in done));if(todo.length&&Math.random()<.6){const p=pick(todo),g=Math.sqrt(-2*Math.log(Math.random()||1e-6))*Math.cos(2*Math.PI*Math.random());
         Store.respond(i,p.id,{ms:clamp(Math.round(Math.exp(Math.log(c.sim.mu)+g*c.sim.sd)),900,60000),m:wpick([.5,.3,.2]),c:wpick([.5,.3,.2]),d:wpick([.6,.25,.15]),p:wpick([.3,.4,.3])});}continue;}
       if(['rating','single','multi','allocate','quiz','predict'].includes(c.type)){const done=S.resp[i]||{};const todo=ps.filter(p=>!(p.id in done));if(!todo.length||Math.random()<.25)continue;const p=pick(todo);
@@ -2271,16 +2348,14 @@ keyMsg('k4',5,['Great ideas don’t always','start at National.'],112,'Ide bagus
 chTitle('t5',6,['Build it together.'],{sub:'Dari insight konsumen menjadi aksi nyata.',top:360,card:'One Area. One CRM Initiative. Setiap Area menyusun satu inisiatif CRM yang realistis, sesuai peluang dan kekuatan lokalnya.'}),
 {id:'lab',ch:6,env:'neutral',title:'Workshop challenge & Activation Canvas',steps:3,
  html(){const W=CFG.workshopSteps,X=CFG.exampleInitiative;
-  return `<div class="blk" data-b="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div class="hdr"><div class="row" data-r="0"><span class="lbl">Tantangan workshop · 20 menit</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['One Area. One CRM Initiative.'])}</div></div>
+  return `<div class="blk" data-b="0" style="position:absolute;left:0;top:0;width:1920px;height:1080px"><div class="hdr"><div class="row" data-r="0"><span class="lbl">Tantangan workshop · ${CFG.workshopMinutes} menit</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['One Area. One CRM Initiative.'])}</div></div>
    <div class="flow4"><svg class="netsvg" style="width:1680px;height:100px" viewBox="0 0 1680 100" data-r="2" data-k="lines"><path class="ln" pathLength="1" stroke-dasharray="1" d="M84 42H1404" stroke="#CFCDC9" stroke-width="1.3"/></svg>
    ${W.map((s,i)=>`<div class="f4 ${i===0?'a':''}" style="left:${i*440}px" data-r="${3+i}"><div class="c">0${i+1}</div><h4>${s.t}</h4>${s.i.map(t=>`<div class="i">${esc(t)}</div>`).join('')}</div>`).join('')}</div></div>
-  <div class="blk" data-b="1" style="position:absolute;left:0;top:1180px;width:1920px;height:1080px"><div class="hdr"><div class="row" data-r="0"><span class="lbl">Area CRM Activation Canvas</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['11 isian, satu inisiatif.'])}</div></div>
+  <div class="blk" data-b="1" style="position:absolute;left:0;top:1180px;width:1920px;height:1080px"><div class="hdr"><div class="row" data-r="0"><span class="lbl">Area CRM Activation Canvas</span></div><div class="h-m" data-r="1" data-k="mask">${masks(['4 pertanyaan, satu inisiatif.'])}</div></div>
    <div class="cfields" data-r="2" data-k="kids">${CFG.canvasFields.map((f,i)=>`<div class="card cf"><div class="n">${pad2(i+1)}</div><h5>${esc(f.l)}</h5><p>${esc(f.h)}</p><em>Contoh: ${esc(f.e)}</em></div>`).join('')}
     <div class="card cf" style="background:var(--grad);color:#fff;border:0"><div class="n" style="color:rgba(255,255,255,.8)">Di ponsel</div><h5>Satu canvas per Area</h5><p style="color:rgba(255,255,255,.9)">Diisi bersama, tersimpan otomatis, lalu dikirim oleh perwakilan Area.</p></div></div></div>
-  <div class="blk" data-b="2" style="position:absolute;left:0;top:2360px;width:1920px;height:1080px"><div class="hdr"><div class="row" data-r="0"><span class="lbl">Contoh inisiatif</span><span class="pill grad" style="height:30px;font-size:14px">Contoh</span></div><div class="h-m" data-r="1" data-k="mask">${masks([esc(X.name)])}</div></div>
-   <div class="exi" data-r="2" data-k="kids"><div class="card"><div class="k">Segmen konsumen</div><div class="v">${esc(X.segment)}</div><div class="k">Insight konsumen</div><div class="v">${esc(X.insight)}</div><div class="k">Tujuan bisnis</div><div class="v">${esc(X.objective)}</div><div class="k">Aktivasi CRM</div><div class="v" style="margin:0">${esc(X.activation)}</div></div>
-    <div class="card"><div class="k">Langkah eksekusi</div><ol>${X.plan.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>
-    <div class="card"><div class="k">Kebutuhan dari National</div><ol>${X.support.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="k" style="margin-top:22px">Ukuran keberhasilan</div><ol>${X.kpi.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div></div>
+  <div class="blk" data-b="2" style="position:absolute;left:0;top:2360px;width:1920px;height:1080px"><div class="hdr"><div class="row" data-r="0"><span class="lbl">Contoh inisiatif</span><span class="pill grad" style="height:30px;font-size:14px">Contoh</span></div><div class="h-m" data-r="1" data-k="mask">${masks([esc(CFG.canvasFields.find(f=>f.k==='name').e)])}</div></div>
+   <div class="exi ex4" data-r="2" data-k="kids">${CFG.canvasFields.map((f,k)=>`<div class="card"><div class="n">${pad2(k+1)}</div><div class="k">${esc(f.l)}</div><div class="v">${esc(f.e)}</div></div>`).join('')}</div>
    <div class="foot" data-r="4" data-k="fade">Ini hanya contoh.</div></div>`;},
  cam:st=>({dy:st*1180}),
  enter(st,base){revealAll($(`[data-b="${st}"]`,this.root),base);},
@@ -2300,8 +2375,8 @@ chTitle('t5',6,['Build it together.'],{sub:'Dari insight konsumen menjadi aksi n
   $('.timer',this.root).classList.toggle('paused',!T.running);$('[data-tl]',this.root).textContent='Sisa waktu workshop'+(T.running?'':t<=0?' · selesai':' · dijeda');
   if(T.running){SFX.timer(t);if(t<=0)Store.timer('pause');}},
  update(){const S=Store.s,mem={};S.participants.forEach(p=>mem[p.area]=(mem[p.area]||0)+1);const cnt=[0,0,0,0],LBL=['Belum mulai','Sedang dikerjakan','Siap direview','Sudah dikirim'];
-  CFG.areas.forEach(a=>{const I=S.init[a.id]||{fields:{},status:'none'},f=Store.filled(a.id),pc=Math.round(f/11*100),st={none:0,progress:1,review:2,submitted:3}[I.status]??0;cnt[st]++;
-   const c=$(`[data-a="${a.id}"]`,this.root);$('.rf',c).style.strokeDashoffset=(150.8*(1-f/11)).toFixed(1);$('[data-pc]',c).textContent=`${pc}% · ${mem[a.id]||0} anggota`;
+  CFG.areas.forEach(a=>{const I=S.init[a.id]||{fields:{},status:'none'},f=Store.filled(a.id),pc=Math.round(f/CFG.canvasFields.length*100),st={none:0,progress:1,review:2,submitted:3}[I.status]??0;cnt[st]++;
+   const c=$(`[data-a="${a.id}"]`,this.root);$('.rf',c).style.strokeDashoffset=(150.8*(1-f/CFG.canvasFields.length)).toFixed(1);$('[data-pc]',c).textContent=`${pc}% · ${mem[a.id]||0} anggota`;
    const cls=['','','lav','grad'][st];$('[data-st2]',c).innerHTML=`<span class="pill ${cls}">${st===1?'<i class="dot" style="width:7px;height:7px;background:var(--amber)"></i>':''}${LBL[st]}</span>`;
    c.classList.toggle('s3',st===3);c.style.opacity=mem[a.id]?1:.55;});
   LBL.forEach((l,i)=>$(`[data-lg${i}]`,this.root).textContent=`${l} · ${cnt[i]}`);this.tick();}},
@@ -2316,9 +2391,8 @@ chTitle('t5',6,['Build it together.'],{sub:'Dari insight konsumen menjadi aksi n
   const card=$(`.shc[data-a="${a}"]`,r),d=$('.detail',r);if(card){const cr=card.offsetLeft+120+card.offsetWidth/2,ct=card.offsetTop+330+card.offsetHeight/2;d.style.transformOrigin=`${cr-260}px ${ct-260}px`;}},
  fillDetail(a){const I=Store.s.init[a],F=k=>esc(I.fields[k]?.v||'Belum diisi'),C=Store.s.commits[a],ar=CFG.areas.find(x=>x.id===a);
   $('.detail',this.root).innerHTML=`<div class="a">${esc(ar.code)}${C?`<span class="pill grad" style="height:28px;font-size:13px">${esc(CFG.readiness[C.readiness])}</span>`:''}</div><h3>${F('name')}</h3>
-   <div class="g"><div><div class="k">Peluang</div><div class="v">${F('segment')}. ${F('problem')}.</div></div><div><div class="k">Ide aktivasi</div><div class="v">${F('activation')}</div></div><div><div class="k">Tujuan bisnis</div><div class="v">${F('objective')}</div></div>
-   <div><div class="k">Rencana eksekusi</div><div class="v">${F('plan')}</div></div><div><div class="k">Kebutuhan dari National</div><div class="v">${F('support')}</div></div><div><div class="k">KPI</div><div class="v">${F('kpi')}</div></div>
-   <div><div class="k">PIC</div><div class="v">${F('pic')}</div></div><div><div class="k">Timeline</div><div class="v">${F('date')}</div></div><div><div class="k">Insight konsumen</div><div class="v">${F('insight')}</div></div></div>`;},
+   <div class="g"><div><div class="k">Untuk siapa</div><div class="v">${F('segment')}</div></div><div><div class="k">Mau ngapain</div><div class="v">${F('activation')}</div></div><div><div class="k">Butuh dari National</div><div class="v">${F('support')}</div></div>
+   <div><div class="k">PIC</div><div class="v">${esc(C?.pic||'Belum diisi')}</div></div><div><div class="k">Target eksekusi</div><div class="v">${esc(C?.date||'Belum diisi')}</div></div></div>`;},
  update(){const L=this.subs(),g=$('.shgrid',this.root);countTo($('[data-n]',this.root),L.length,{dur:500});
   if(!L.length){g.innerHTML='<div class="empty" style="position:static;grid-column:1/-1;padding:120px 0">Inisiatif yang disubmit akan muncul di sini.</div>';return;}
   const have={};$$('.shc',g).forEach(c=>have[c.dataset.a]=c);$$('.empty',g).forEach(e=>e.remove());
@@ -2773,7 +2847,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     const L=['type,area,status,title,activation_or_objective,national_support,votes_or_kpi,pic,target_date,readiness'];
     ['pv','pc'].forEach(i=>Agg.preds(i).forEach(p=>L.push(['prediction',code(p.area),CFG.interactions[i].label,p.name,p.v,'','','','',''].map(q).join(','))));
     S.ideas.forEach(d=>L.push(['idea',code(d.area),d.status,d.opp,d.act,d.sup,d.votes.length,'','',''].map(q).join(',')));
-    Object.entries(S.init).forEach(([a,I])=>{const f=k=>I.fields[k]?.v||'',C=S.commits[a];L.push(['initiative',code(a),I.status,f('name'),f('objective'),f('support'),f('kpi'),f('pic'),f('date'),C?CFG.readiness[C.readiness]:''].map(q).join(','));});
+    Object.entries(S.init).forEach(([a,I])=>{const f=k=>I.fields[k]?.v||'',C=S.commits[a];L.push(['initiative',code(a),I.status,f('name'),f('segment'),f('activation'),f('support'),C?.pic||'',C?.date||'',C?CFG.readiness[C.readiness]:''].map(q).join(','));});
     return L.join('\n');},
   copy(t,l){try{navigator.clipboard.writeText(t).then(()=>this.toast(l+' disalin ke clipboard'),()=>this.toast('Clipboard ditolak oleh viewer'));}catch(e){this.toast('Clipboard tidak tersedia');}}
 };
@@ -2802,6 +2876,18 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     const it=[['Jawaban polling, tebakan, kuis',o.resp],['Kuis benar',o.right],['Jawaban teks',o.text],['Ide dikirim',o.idea],['Vote ide',o.vote],['Vote diterima',o.got],['Field workshop',o.field],['Komitmen Area',o.commit]].filter(x=>x[1]);
     return `<div class="ok-box"><div class="lbl">Skor Anda</div><h2 class="tnum" style="font-size:44px;color:var(--burnt)">${o.score.toLocaleString('id-ID')}</h2><p style="margin:0 0 12px;color:var(--ink2)">Peringkat <b>${k+1}</b> dari ${L.length} peserta aktif</p>
       ${it.map(([l,n])=>`<div class="kv" style="display:flex;justify-content:space-between;font-size:14px;padding:5px 0;border-top:1px solid var(--line)"><span>${l}</span><b>${n}</b></div>`).join('')}<p style="font-size:12px;color:var(--ink3);margin:10px 0 0">Kirim hati tidak dihitung dalam skor.</p></div>`;},
+  wrapUI(i,c,my){const X=Store.ix(i);
+    if(my){const W=Agg.wrap(i),n=W.n||1,same=W.apps[my.a],pc=Math.round(same/n*100);
+      return `<div class="wrp done"><div class="lbl">Rekap 2026-mu</div>
+        <div class="wrc a"><small>Aplikasi favoritmu</small><b>${c.apps[my.a][0]} ${esc(c.apps[my.a][1])}</b><span>${same>1?`Sama seperti ${same-1} orang lain di ruangan ini.`:'Pilihanmu paling unik di ruangan ini!'}</span></div>
+        <div class="wrc b"><small>Jam tersibukmu</small><b>${esc(c.hours[my.h][1])}</b><span>${esc(c.hours[my.h][0])}</span></div>
+        <div class="wrc c"><small>Katamu untuk 2026</small><b>${esc(my.w)}</b></div>
+        <p class="muted" style="font-size:13px;margin:12px 0 0">${X.open?'Lihat layar utama sebentar lagi, ya.':'Sekarang lihat rekap ruangan di layar utama!'}</p></div>`;}
+    if(!X.open)return `<div class="wrp"><h2>Rekap 2026</h2><p class="muted">Tunggu aba-aba dari presenter, ya.</p></div>`;
+    const R=this.wr||(this.wr={s:0});
+    if(R.s===0)return `<div class="wrp"><div class="lbl">Pertanyaan 1 dari 3</div><h2>${esc(c.qs[0])}</h2>${c.apps.map(([e,n],k)=>`<button class="rcx-btn" data-p="wra" data-v="${k}"><span class="mi">${e}</span><span class="tx">${esc(n)}</span></button>`).join('')}</div>`;
+    if(R.s===1)return `<div class="wrp"><div class="lbl">Pertanyaan 2 dari 3</div><h2>${esc(c.qs[1])}</h2>${c.hours.map(([n,t],k)=>`<button class="rcx-btn" data-p="wrh" data-v="${k}"><span class="tx">${esc(n)}</span><small>${esc(t)}</small></button>`).join('')}</div>`;
+    return `<div class="wrp"><div class="lbl">Pertanyaan 3 dari 3</div><h2>${esc(c.qs[2])}</h2><input id="wr-w" maxlength="18" autocomplete="off" placeholder="Misalnya: Cuan, Healing, Naik level"><button class="btn" data-p="wrw" style="margin-top:12px;width:100%">Kirim rekapku</button></div>`;},
   raceUI(i,c,my){const fs=v=>(v/1000).toFixed(1).replace('.',',');
     if(my){const L=Agg.race(i),k=L.findIndex(o=>o.p.id===this.me);this.rc=null;
       return `<div class="rcp done"><div class="big">🏁</div><h2>Selesai!</h2><div class="tm tnum">${fs(my.ms)}<small> detik</small></div><p>${esc(c.motors[my.m])} warna ${esc(c.colors[my.c][0])}<br>${esc(c.dealers[my.d])} · ${esc(c.pays[my.p])}</p><p class="muted">Posisi sementara: <b>${k+1}</b> dari ${L.length}. Lihat juaranya di layar!</p><p class="tiny">Simulasi untuk seru-seruan, bukan pesanan sungguhan.</p></div>`;}
@@ -2825,6 +2911,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     const done=my!=null?`<p style="color:#2F7A4B;font-size:14px">${icon('check','ico" style="width:16px;height:16px;vertical-align:-3px')} Jawaban tersimpan. Anda masih bisa mengubahnya selama voting dibuka.</p><button class="btn" data-p="unresp" style="width:100%;height:44px">Batalkan jawaban</button>`:'';
     if(c.type==='rating')return q+c.scale.map((s,k)=>`<button class="opt ${my===k+1?'sel':''}" data-p="rate" data-v="${k+1}"><b>${k+1}</b>${esc(s)}</button>`).join('')+done;
     if(c.type==='race')return this.raceUI(i,c,my);
+    if(c.type==='wrap')return this.wrapUI(i,c,my);
     if(c.type==='predict'){const X=Store.ix(i),f=fmtN;
       if(X.open){const v=this.pvv??my??Math.round((c.min+c.max)/2/c.step)*c.step;this.pvv=v;
         return q+`<div class="pvbig tnum" id="pv-show">${f(v)}</div><div style="text-align:center;color:var(--ink3);font-size:13px;margin:-4px 0 12px">${esc(c.unit)}</div><input type="range" id="pv-r" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}" aria-label="Geser untuk menebak">
@@ -2853,9 +2940,9 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
         (mine.length?`<div class="lbl" style="margin:20px 0 8px">Ide saya</div>`:'')+mine.map(x=>`<div class="vi"><div>${esc(x.opp)}<br><small>${esc(x.act)}${x.status==='rejected'?' · tidak ditampilkan':''}</small></div><button data-p="iedit" data-v="${x.id}">Edit</button><button data-p="idel" data-v="${x.id}">Hapus</button></div>`).join('');}
     if(c.type==='workshop'){const I=Store.initOf(me.area),n=Store.filled(me.area),ar=CFG.areas.find(a=>a.id===me.area);
       if(I.status==='submitted')return `<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Inisiatif ${esc(ar.code)} sudah terkirim.</h2><p style="color:var(--ink2);margin:0">${esc(I.fields.name?.v||'')}</p></div>`;
-      return `<div class="lbl" style="margin-top:8px">Canvas ${esc(ar.code)} · dikerjakan bersama</div><div class="rem"><span>${n}/11 field terisi</span><b>${{none:'Belum mulai',progress:'Sedang dikerjakan',review:'Siap direview'}[I.status]||''}</b></div>`+
-        CFG.canvasFields.map(f=>{const F=I.fields[f.k]||{v:'',ver:0};return `<div class="fld"><label for="wf-${f.k}"><span>${esc(f.l)}</span><small style="color:var(--ink3)">${F.by&&F.by!==me.id?esc(Store.P(F.by)?.name||''):''}</small></label><input id="wf-${f.k}" data-k="${f.k}" data-ver="${F.ver}" value="${esc(F.v)}" placeholder="${esc(f.e)}"><div class="conf" data-cf="${f.k}"></div></div>`;}).join('')+
-        `<button class="big" data-p="wreview" ${n<11?'disabled':''}>Tandai siap direview</button>${me.rep?`<button class="big acc" data-p="wsubmit" ${n<11?'disabled':''}>Kirim final (perwakilan Area)</button>`:'<p style="font-size:13px;color:var(--ink3)">Pengiriman final dilakukan oleh perwakilan Area.</p>'}`;}
+      return `<div class="lbl" style="margin-top:8px">Canvas ${esc(ar.code)} · dikerjakan bersama</div><div class="rem"><span>${n}/${CFG.canvasFields.length} pertanyaan terisi</span><b>${{none:'Belum mulai',progress:'Sedang dikerjakan',review:'Siap direview'}[I.status]||''}</b></div>`+
+        CFG.canvasFields.map(f=>{const F=I.fields[f.k]||{v:'',ver:0};return `<div class="fld"><label for="wf-${f.k}"><span>${esc(f.l)}</span><small style="color:var(--ink3)">${F.by&&F.by!==me.id?esc(Store.P(F.by)?.name||''):''}</small></label><input id="wf-${f.k}" data-k="${f.k}" data-ver="${F.ver}" value="${esc(F.v)}" placeholder="Contoh: ${esc(f.e)}">${(f.chips||[]).length?`<div class="wchips">${f.chips.map(x=>`<button class="${F.v===x?'on':''}" data-p="wchip" data-k="${f.k}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}<div class="conf" data-cf="${f.k}"></div></div>`;}).join('')+
+        `<button class="big" data-p="wreview" ${n<CFG.canvasFields.length?'disabled':''}>Tandai siap direview</button>${me.rep?`<button class="big acc" data-p="wsubmit" ${n<CFG.canvasFields.length?'disabled':''}>Kirim final (perwakilan Area)</button>`:'<p style="font-size:13px;color:var(--ink3)">Pengiriman final dilakukan oleh perwakilan Area.</p>'}`;}
     if(c.type==='commit'){const I=Store.initOf(me.area),C=Store.s.commits[me.area];
       if(!me.rep)return q+`<p style="color:var(--ink2)">Komitmen final dikirim oleh perwakilan Area Anda.</p>${C?`<div class="ok-box">Komitmen Area sudah dikonfirmasi: <b>${esc(CFG.readiness[C.readiness])}</b></div>`:''}`;
       if(I.status!=='submitted')return q+`<p style="color:var(--ink2)">Kirim dulu inisiatif Area di CRM Activation Lab, setelah itu komitmen bisa diisi.</p>`;
@@ -2864,7 +2951,11 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     return q;},
   res(r,okMsg){if(!r.ok){this.msg=r.err;}else if(okMsg)UI.toast(okMsg);this.render();},
   click(e){const t=e.target.closest('[data-p]');if(!t)return;const a=t.dataset.p,v=t.dataset.v,me=this.me,i=this.active();
+    if(a==='wchip'){const P=Store.P(me),inp=$('#wf-'+t.dataset.k);if(!P||!inp)return;const r=Store.editField(P.area,t.dataset.k,v,+inp.dataset.ver,me);if(!r.ok)return this.res(r);return this.render();}
     if(a==='join'){const prof={name:$('#pj-n').value.trim(),area:$('#pj-a').value,rep:$('#pj-r').checked};const r=Store.join(prof);if(r.ok){this.me=r.p.id;try{localStorage.setItem(ME_KEY,r.p.id);localStorage.setItem(ME_KEY+'-prof',JSON.stringify({...prof,epoch:null}));}catch(x){}}return this.res(r,'Terhubung ke sesi');}
+    if(a==='wra'){this.wr={s:1,a:+v};return this.render();}
+    if(a==='wrh'&&this.wr){this.wr.h=+v;this.wr.s=2;return this.render();}
+    if(a==='wrw'&&this.wr){const w=($('#wr-w')||{}).value||'';const r=Store.respond(i,me,{a:this.wr.a,h:this.wr.h,w});if(r.ok)this.wr=null;return this.res(r,'Rekapmu terkirim!');}
     if(a==='rcm'&&this.rc){this.rc.m=+v;this.rc.phase='c';return this.render();}
     if(a==='rcc'&&this.rc){this.rc.c=+v;this.rc.phase='d';return this.render();}
     if(a==='rcd'&&this.rc){this.rc.d=+v;this.rc.phase='p';return this.render();}

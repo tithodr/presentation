@@ -1165,7 +1165,7 @@ const CFG={
     /* Predict & Reveal prologue */
     race:{type:'race',label:'Checkout tercepat',q:'Pilih motor, warna, dealer, dan cara bayar, lalu tekan Pesan. Secepat-cepatnya!',motors:['NMAX','Aerox','Fazzio'],colors:[['Oranye','#E9572C'],['Hitam','#1E1E1E'],['Putih','#F4F1EC']],dealers:['Deta Yamaha','Mekar Motor','Putera'],pays:['Transfer / Virtual Account','Debit','Credit'],sim:{mu:4300,sd:.35}},
     pv:{type:'predict',label:'Tebak angka 1',q:'Menurut Anda, berapa pengunjung website Yamaha dalam satu tahun?',min:0,max:12000000,axisMax:20000000,step:100000,unit:'pengunjung',sim:{mu:5000000,sd:.7,log:true}},
-    pc:{type:'predict',label:'Tebak angka 2',q:'Dari setiap 100 online prospects Yamaha, menurut Anda berapa yang belum tercatat melakukan pembelian?',min:0,max:100,step:1,unit:'dari 100',sim:{mu:78,sd:13}},
+    pc:{type:'predict',label:'Tebak angka 2',q:'Dari setiap 100 online prospects Yamaha, menurut Anda berapa yang sudah terkonversi menjadi pembelian?',min:0,max:100,step:1,unit:'dari 100',sim:{mu:18,sd:10}},
     shop:{type:'single',label:'Pemanasan',q:'Menurut Anda, masalah apa yang paling sering terjadi di dealer saat konsumen mau beli motor?',
       options:['Stok motor yang dicari tidak ready','Konsumen yang ingin bayar cash kadang diarahkan ke kredit','Konsumen tidak tahu status pesanannya','Proses beli terasa lama dan ribet'],sim:[.34,.28,.16,.22]},
     q1:{type:'quiz',label:'Kuis kilat 1 dari 3',q:'YOURS itu singkatan dari apa?',options:['Yamaha Online Ultimate Retail Shop','Your Own Ultimate Riding Style','Yamaha Official User Rewards System'],correct:0},
@@ -1314,7 +1314,7 @@ const CFG={
 /* Presenter notes (Bahasa Indonesia). Main screen stays minimal; detail lives here. */
 const NOTES={
   pr1:'Tebak angka pertama, sekitar 2 sampai 3 menit. Tahap A: “Coba tebak, berapa pengunjung website Yamaha dalam satu tahun? Jawab di HP.” Layar hanya menampilkan berapa orang yang sudah menebak. Tekan → untuk menutup dan menampilkan semua tebakan (tahap B). Tekan → lagi untuk membuka angka acuan (tahap C). Tahap D: “Sekitar 16,8 juta dalam setahun. Kalau dibagi per hari, itu sekitar 46 ribu orang. Sekarang, bayangkan mereka datang ke dealer kita.” Tekan → untuk menampilkan per jam, per menit, lalu per detik. Jelaskan bahwa figur mewakili pengunjung website, dan hitungan per jam sampai per detik adalah ilustrasi gabungan seluruh dealer. Tahap E: bacakan dua pertanyaan refleksi, lalu tutup dengan “Digital traffic is not just traffic.” Tidak ada pemenang atau skor.',
-  pr2:'Tebak angka kedua, sekitar 2 sampai 3 menit. Tahap A dan B sama seperti tadi. Tahap C: buka angka 97%, lalu tunjukkan 100 figur dengan 3 yang membeli. Tekan → dan kamera beralih ke 97 lainnya: “Bagaimana dengan 97 lainnya?” Tahap D: analogi showroom, lalu dua pertanyaan, lalu kemungkinan situasi mereka. Tegaskan bahwa ini contoh, bukan segmen yang diukur. Tahap E: “Not just a conversion rate. A room for improvement.” Sampaikan sebagai peluang, bukan kegagalan, dan jangan menyiratkan semuanya pasti bisa jadi pembeli.',
+  pr2:'Tebak angka kedua, sekitar 2 sampai 3 menit. Tahap A dan B sama seperti tadi. Tahap C: buka angka 3,3%, yaitu online prospects yang sudah terkonversi menjadi pembelian, lalu tunjukkan 100 figur dengan 3 yang membeli. Tekan → dan kamera beralih ke 97 lainnya: “Bagaimana dengan 97 lainnya?” Tahap D: analogi showroom, lalu dua pertanyaan, lalu kemungkinan situasi mereka. Tegaskan bahwa ini contoh, bukan segmen yang diukur. Tahap E: “Not just a conversion rate. A room for improvement.” Sampaikan sebagai peluang, bukan kegagalan, dan jangan menyiratkan semuanya pasti bisa jadi pembeli.',
   pr3:'Jembatan ke materi utama, sekitar 1 menit. Tekan → untuk tiap kalimat: “Kita tidak hanya butuh lebih banyak traffic. Tidak hanya butuh lebih banyak leads. Kita perlu lebih memahami orang-orang di baliknya.” Beri jeda, lalu tekan → untuk “That’s where CRM begins.” Lanjut langsung ke materi berikutnya.',
   open:'Biarkan opening berjalan beberapa detik tanpa bicara. Setelah itu sapa peserta dan sampaikan bahwa sesi ini bukan briefing satu arah. Ini ruang kerja bersama National dan Area untuk membangun arah CRM.',
   welcome:'Sampaikan filosofi Think National, Act Local, Grow Together. National hadir sebagai enabler dan partner, sedangkan Area adalah pemilik eksekusi di lapangan. Kira-kira sesi ini terdiri dari 20% informasi, 20% arahan, 40% interaksi, dan 20% kolaborasi serta komitmen.',
@@ -1980,7 +1980,7 @@ const SCENE_DEFS=[
    figs+=`<i class="fig ${buy?'buy':'rest'}" style="--u:40px;--gx:${gx}px;--gy:${gy}px;--ax:${ax}px;--ay:${ay}px;--dl:${(i*.012).toFixed(3)}s"><b></b><s></s></i>`;}
   const spots=[[150,400],[560,452],[300,560],[760,600],[180,712],[620,770],[400,868]];
   return `<div class="pr" style="position:absolute;inset:0">${prPredictHead('pc')}
-   <div class="pbig blk"><div class="pnum tnum"><span data-big>0</span>%</div><div class="h-s">The space beyond our current conversion.</div><div class="lbl" style="margin-top:12px">${esc(P.conversion.note)}</div></div>
+   <div class="pbig blk"><div class="pnum tnum"><span data-big>0</span>%</div><div class="h-s">Online prospects that turned into purchases.</div><div class="lbl" style="margin-top:12px">${esc(P.conversion.note)}</div></div>
    <div class="hk hk97 blk"><div class="h-l">What about the other ${N.non}?</div><div class="t-m muted" style="margin-top:14px">Bagaimana dengan ${N.non} lainnya?</div></div>
    <div class="hk hkana blk"><div class="h-ms">Bayangkan 100 orang datang ke showroom Yamaha.</div><div class="qs"><div class="t-l">Apakah kita hanya akan fokus pada ${N.buyers===3?'tiga':N.buyers} orang yang membeli?</div><div class="t-l" style="color:var(--burnt)">Atau kita juga ingin memahami ${N.non} orang lainnya?</div></div></div>
    <div class="h100 blk"><div class="dlr">${dealerSVG('b')}</div>${figs}
@@ -1999,7 +1999,7 @@ const SCENE_DEFS=[
   $('.hkana',r).classList.toggle('qon',st>=6);blkOn(r,'.r1',st===8);blkOn(r,'.r2',st===9);
   if(!!Store.ix('pc').reveal!==(st>=2))Store.setIx('pc',{reveal:st>=2});
   if(st>=1&&st<=2&&(entering||prev<1||prev>2))PV.marks(r,'pc',!entering);
-  if(st===2){PV.actual(r,'pc',N.non,'Angka acuan · '+N.non);if(prev!==2){const b=$('[data-big]',r);b.dataset.v=0;countTo(b,N.non,{dur:entering?0:1800});if(!entering)SFX.success();}}
+  if(st===2){const cv=(+N.conv).toLocaleString('id-ID',{maximumFractionDigits:1});PV.actual(r,'pc',N.conv,'Angka acuan · '+cv);if(prev!==2){const b=$('[data-big]',r);if(entering)b.textContent=cv;else{const t0=performance.now(),D=1800,f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);b.textContent=(N.conv*e).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});if(k<1)requestAnimationFrame(f);else b.textContent=cv;};requestAnimationFrame(f);SFX.success();}}}
   if(st===3&&prev===2&&!entering)$$('.h100 .fig',r).forEach((e,i)=>reveal(e,'scale',i*9,500));
   if(st===5&&prev===4&&!entering)SFX.morph();
   if(st===9&&prev!==9&&!entering)SFX.success();},
@@ -2813,7 +2813,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
         return q+`<div class="pvbig tnum" id="pv-show">${f(v)}</div><div style="text-align:center;color:var(--ink3);font-size:13px;margin:-4px 0 12px">${esc(c.unit)}</div><input type="range" id="pv-r" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}" aria-label="Geser untuk menebak">
           <label for="pv-n">Atau ketik angkanya</label><input id="pv-n" type="number" inputmode="numeric" min="${c.min}" max="${c.max}" step="${c.step}" value="${v}"><button class="big acc" data-p="pvsub">${my!=null?'Perbarui tebakan':'Kirim tebakan'}</button>`+
           (my!=null?`<p style="color:#2F7A4B;font-size:14px">Tebakan tersimpan: <b>${f(my)}</b>. Masih bisa diubah sampai presenter menutupnya.</p>`:'');}
-      const N=prologueNums(),act=i==='pv'?N.annual:N.non;
+      const N=prologueNums(),act=i==='pv'?N.annual:N.conv;
       if(X.reveal){if(my==null)return q+`<div class="ok-box"><div class="lbl">Angka acuan</div><h2 class="tnum">${f(act)}</h2><p style="color:var(--ink2);margin:0">Anda tidak mengirim tebakan untuk pertanyaan ini.</p></div>`;
         const d=Math.abs(my-act);return q+`<div class="ok-box"><div class="lbl">Tebakan Anda</div><h2 class="tnum">${f(my)}</h2><div class="lbl" style="margin-top:14px">Angka acuan</div><h2 class="tnum" style="color:var(--burnt)">${f(act)}</h2><p style="color:var(--ink2);margin:10px 0 0">Selisih ${f(d)}${d===0?'':my>act?', tebakan Anda lebih tinggi.':', tebakan Anda lebih rendah.'}</p></div>`;}
       return q+`<div class="ok-box"><div class="lbl">Tebakan Anda</div><h2 class="tnum">${my!=null?f(my):'-'}</h2><p style="color:var(--ink2);margin:0">Tebakan sudah ditutup. Lihat layar utama, ya.</p></div>`;}

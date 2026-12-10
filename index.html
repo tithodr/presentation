@@ -952,6 +952,15 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 .lvdiag b{font-weight:600;color:#B08A5A}.lvdiag b.ok{color:#2E9A62}.lvdiag b.bad{color:#B4532A}
 .lvdiag span{color:var(--ink2);word-break:break-all}.lvdiag i{grid-column:2;font-style:normal;color:var(--ink3)}
 .lvdiag .lvmsg{margin:8px 0;font-size:12.5px;line-height:1.45;color:var(--ink2);background:#FFF4E6;border-radius:10px;padding:8px 10px}
+
+/* Tebakan paling jitu */
+.pr .pv-near{position:absolute;left:1500px;top:820px;width:360px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 22px;box-shadow:0 22px 50px -30px rgba(160,60,20,.45);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.25,1.15);pointer-events:none;z-index:4}
+.pr .pv-near:empty{display:none}
+.pr.nearon .pv-near{opacity:1;transform:none}
+.pr .pv-near .pn{display:flex;align-items:center;gap:10px;font-size:20px;padding:6px 0;border-top:1px solid var(--line)}
+.pr .pv-near .pn .m{font-size:22px}.pr .pv-near .pn .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr .pv-near .pn b{font-weight:500}.pr .pv-near .pn em{font-style:normal;font-family:Inter,sans-serif;color:var(--burnt);font-weight:600;margin-left:4px}
+#phone .nearwin{background:linear-gradient(90deg,#E9572C,#F2814E);color:#fff;border-radius:16px;padding:14px 16px;font-size:15px;font-weight:600;margin:0 0 12px;text-align:center}
 /* ===== Kolase UI (aksen oranye menyala) ===== */
 :root{--uo:#FF6A2B;--uo2:#FF9A5C;--uglow:rgba(255,106,43,.5);--uink:#141414}
 .uc{position:absolute;z-index:6;pointer-events:none;font-family:Inter,system-ui,sans-serif;color:var(--uink)}
@@ -1098,8 +1107,8 @@ function qrMatrix(text){
 const pad2=n=>String(n).padStart(2,'0');
 const CFG={
   session:{title:'Beyond the Funnel',code:'YMH-2612',joinHost:'tithodr.github.io',joinPath:'/presentation/',demo:true},
-  leader:{respond:10,quizRight:10,text:10,textMax:3,idea:20,ideaMax:3,voteGiven:2,voteMax:5,voteGot:3,field:5,commit:20,show:10,
-    rule:'Cara hitung: setiap jawaban polling, tebakan, atau kuis +10 · kuis benar +10 · jawaban teks +10 (maks. 3) · kirim ide +20 (maks. 3) · vote ide +2 (maks. 5) · ide Anda di-vote peserta lain +3 per vote · isi field workshop +5 · komitmen Area +20. Kirim hati tidak dihitung.'},
+  leader:{near:[30,20,10],respond:10,quizRight:10,text:10,textMax:3,idea:20,ideaMax:3,voteGiven:2,voteMax:5,voteGot:3,field:5,commit:20,show:10,
+    rule:'Cara hitung: setiap jawaban polling, tebakan, atau kuis +10 · kuis benar +10 · 3 tebakan angka terdekat +30/+20/+10 (jika sama, yang lebih dulu menang) · jawaban teks +10 (maks. 3) · kirim ide +20 (maks. 3) · vote ide +2 (maks. 5) · ide Anda di-vote peserta lain +3 per vote · isi field workshop +5 · komitmen Area +20. Kirim hati tidak dihitung.'},
   twostory:{who:'Dimas, 27 tahun',motor:'NMAX',
     rows:[['Hari 1','Beli NMAX di dealer','Beli NMAX di dealer'],['Minggu 1','Tidak ada kabar','Pesan terima kasih dan tips awal'],['Bulan 2','Lupa jadwal servis pertama','Diingatkan servis pertama'],
       ['Bulan 5','','Diundang riding komunitas di Areanya'],['Tahun 1','Servis di bengkel terdekat saja','Mengajak teman beli di dealer yang sama'],['Tahun 3','Ganti motor, tanpa ingat dealer lama','Kembali untuk upgrade ke tipe baru']],
@@ -1582,6 +1591,7 @@ const Store=(()=>{
         if(S.support.some(x=>x.pid===pid&&x.text.toLowerCase()===t.toLowerCase()))return err('Jawaban yang sama sudah dikirim.');
         const r={id:id('s'),pid,area:P(pid).area,text:t,status:'approved',at:Date.now()};S.support.push(r);emit('support',r);return ok({r});}
       (S.resp[i]||(S.resp[i]={}))[pid]=data; // one response per participant: resubmission replaces, never duplicates
+      ((S.rt||(S.rt={}))[i]||(S.rt[i]={}))[pid]=Date.now();
       emit('resp',{i,pid});return ok();},
     myResp:(i,pid)=>(S.resp[i]||{})[pid],
     /* participants can undo or edit their own answers while the interaction is open */
@@ -1643,6 +1653,8 @@ const Agg={
     return Object.entries(f).sort((a,b)=>b[1]-a[1]).slice(0,36);},
   preds(i){const r=Store.s.resp[i]||{};return Object.keys(r).map(pid=>{const p=Store.P(pid);return{pid,v:r[pid],name:p?p.name:'Peserta',area:p?p.area:''};}).sort((a,b)=>a.v-b.v);},
   race(i){const R=Store.s.resp[i]||{};return Object.entries(R).map(([pid,v])=>({p:Store.P(pid),v})).filter(o=>o.p&&o.v&&o.v.ms).sort((a,b)=>a.v.ms-b.v.ms);},
+  near(i){const X=Store.ix(i);if(!X.shown||typeof prologueNums!=='function')return [];const N=prologueNums(),act=i==='pv'?N.annual:i==='pc'?N.conv:null;if(act==null)return [];
+    const T=(Store.s.rt||{})[i]||{};return Agg.preds(i).map(o=>({...o,d:Math.abs(o.v-act),t:T[o.pid]||Infinity})).sort((a,b)=>a.d-b.d||a.t-b.t||a.name.localeCompare(b.name)).slice(0,3).map((o,k)=>({...o,rank:k+1,pts:CFG.leader.near[k]||0}));},
   areaInfo(){const S=Store.s,L=Agg.leader(),R=Agg.race('race'),out=CFG.areas.map(a=>{const ps=S.participants.filter(p=>p.area===a.id),ids=new Set(ps.map(p=>p.id));
       const sc=L.filter(o=>ids.has(o.p.id)),rc=R.filter(o=>ids.has(o.p.id));
       return {a,n:ps.length,star:sc[0]||null,fast:rc[0]||null,ideas:S.ideas.filter(d=>ids.has(d.pid)&&d.status!=='hidden').length,commit:!!(S.commits&&S.commits[a.id]),
@@ -1651,13 +1663,14 @@ const Agg={
     const b1=best(o=>o.n,(x,y)=>x>y),b2=best(o=>o.avgRace===Infinity?null:o.avgRace,(x,y)=>x<y),pool=act.filter(o=>o.n>=3).length?3:2,b3=best(o=>o.n>=pool?(o.avgScore||null):null,(x,y)=>x>y);
     if(b1&&act.length>1)b1.badges.push('Paling ramai');if(b2)b2.badges.push('Tercepat');if(b3&&act.length>1)b3.badges.push('Paling aktif');
     return out;},
-  leader(){const L=CFG.leader,S=Store.s,m={};S.participants.forEach(p=>m[p.id]={p,score:0,resp:0,right:0,text:0,idea:0,vote:0,got:0,field:0,commit:0});
+  leader(){const L=CFG.leader,S=Store.s,m={};S.participants.forEach(p=>m[p.id]={p,score:0,resp:0,right:0,text:0,idea:0,vote:0,got:0,field:0,commit:0,near:0});
+    ['pv','pc'].forEach(i=>Agg.near(i).forEach(o=>{if(m[o.pid])m[o.pid].near+=o.pts;}));
     for(const i in S.resp){const c=CFG.interactions[i];if(!c)continue;for(const pid in S.resp[i]){const o=m[pid];if(!o)continue;o.resp++;if(c.type==='quiz'&&+S.resp[i][pid]===c.correct)o.right++;}}
     S.support.forEach(r=>{if(m[r.pid]&&r.status!=='hidden')m[r.pid].text++;});
     S.ideas.forEach(d=>{if(d.status==='hidden')return;if(m[d.pid])m[d.pid].idea++;(d.votes||[]).forEach(v=>{if(v===d.pid)return;if(m[v])m[v].vote++;if(m[d.pid])m[d.pid].got++;});});
     for(const a in S.init){const F=(S.init[a]||{}).fields||{};for(const k in F){const b=F[k]&&F[k].by;if(m[b]&&String(F[k].v).trim())m[b].field++;}}
     for(const a in S.commits){const b=S.commits[a].by;if(m[b])m[b].commit++;}
-    const out=Object.values(m);out.forEach(o=>o.score=o.resp*L.respond+o.right*L.quizRight+Math.min(o.text,L.textMax)*L.text+Math.min(o.idea,L.ideaMax)*L.idea+Math.min(o.vote,L.voteMax)*L.voteGiven+o.got*L.voteGot+o.field*L.field+o.commit*L.commit);
+    const out=Object.values(m);out.forEach(o=>o.score=o.resp*L.respond+o.right*L.quizRight+Math.min(o.text,L.textMax)*L.text+Math.min(o.idea,L.ideaMax)*L.idea+Math.min(o.vote,L.voteMax)*L.voteGiven+o.got*L.voteGot+o.field*L.field+o.commit*L.commit+o.near);
     return out.filter(o=>o.score>0).sort((a,b)=>b.score-a.score||b.resp-a.resp||(a.p.at||0)-(b.p.at||0)||a.p.name.localeCompare(b.p.name));},
   areaCount(){return new Set(Store.s.participants.map(p=>p.area)).size;},
   responses(){let n=0;for(const i in Store.s.resp)n+=Object.keys(Store.s.resp[i]).length;return n+Store.s.support.length;}
@@ -1894,7 +1907,9 @@ const PV={
       lines+=`<line x1="${px}" y1="${r%2===0?y+H:y}" x2="${x}" y2="${AX}"/>`;});
     box.innerHTML=L.length?html:'<div class="empty" style="position:absolute;left:0;right:0;top:430px;height:120px">Belum ada tebakan yang masuk.</div>';svg.innerHTML=lines;
     if(anim)$$('.pv-chip',box).forEach((e,i)=>reveal(e,'scale',Math.min(i*20,900),600));},
-  actual(root,iid,val,label){const c=CFG.interactions[iid],a=$('.pv-actual',root);a.style.left=PV.x(c,val)+'px';$('span',a).textContent=label;}
+  near(root,iid){const box=$('.pv-near',root);if(!box)return;const L=Agg.near(iid),c=CFG.interactions[iid],md=['🥇','🥈','🥉'],fv=v=>iid==='pv'?fmtC(v):(+v).toLocaleString('id-ID');
+    box.innerHTML=L.length?`<div class="lbl">Tebakan paling jitu</div>${L.map(o=>`<div class="pn"><span class="m">${md[o.rank-1]}</span><span class="n">${UI.anon?'Peserta':esc(o.name)}</span><b class="tnum">${fv(o.v)}</b><em>+${o.pts}</em></div>`).join('')}`:'';},
+  actual(root,iid,val,label){const c=CFG.interactions[iid],a=$('.pv-actual',root);if(!$('.pv-near',root)){const d=document.createElement('div');d.className='pv-near';root.appendChild(d);}a.style.left=PV.x(c,val)+'px';$('span',a).textContent=label;}
 };
 function prPredictHead(iid){const c=CFG.interactions[iid];return `<div class="hdr pq blk"><div class="row"><span class="lbl">${esc(c.label)}</span><span class="status" data-st><i class="dot"></i><span>Voting ditutup</span></span></div><div class="h-ms q">${esc(c.q)}</div></div>
   <div class="stat pq blk"><div class="n tnum" data-n>0</div><div class="l">tebakan</div></div>${PV.html(iid)}`;}
@@ -1966,9 +1981,10 @@ const SCENE_DEFS=[
   blkOn(r,'.pq',st<=1);blkOn(r,'.pv',st<=2);blkOn(r,'.pv-wait',st===0);blkOn(r,'.pv-axis',st>=1&&st<=2);blkOn(r,'.pv-marks',st>=1&&st<=2);blkOn(r,'.pv-lines',st>=1&&st<=2);
   blkOn(r,'.pv-actual',st===2);blkOn(r,'.pbig',st===2);blkOn(r,'.hum',st>=3);r.classList.toggle('dimhum',st>=7);
   blkOn(r,'.rq1',st===7||st===8);blkOn(r,'.rq2',st===8);blkOn(r,'.rfin',st===9);
-  if(!!Store.ix('pv').reveal!==(st>=2))Store.setIx('pv',{reveal:st>=2});
+  if(!!Store.ix('pv').reveal!==(st>=2))Store.setIx('pv',Object.assign({reveal:st>=2},st>=2?{shown:true}:{}));
+  $('.pr',this.root).classList.toggle('nearon',st===2);
   if(st>=1&&st<=2&&(entering||prev<1||prev>2))PV.marks(r,'pv',!entering);
-  if(st===2){PV.actual(r,'pv',N.annual,'Angka acuan · ±'+fmtC(N.annual));if(prev!==2){const b=$('[data-big]',r);b.dataset.v=0;countTo(b,N.annual,{dur:entering?0:2400});if(!entering)SFX.success();}}
+  if(st===2){setTimeout(()=>PV.near(r,'pv'),entering?0:1900);PV.actual(r,'pv',N.annual,'Angka acuan · ±'+fmtC(N.annual));if(prev!==2){const b=$('[data-big]',r);b.dataset.v=0;countTo(b,N.annual,{dur:entering?0:2400});if(!entering)SFX.success();}}
   if(st>=3){const cr=$('.crowd',r);if(prev===2&&!entering){cr.classList.add('burst');void cr.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>cr.classList.remove('burst')));SFX.morph();}
    const cur=clamp(st,3,6)-3;$$('.eq',r).forEach((e,i)=>{e.classList.toggle('on',i<=cur);e.classList.toggle('cur',i===cur);});r.style.setProperty('--sd',[6,4.2,2.6,1.3][cur]+'s');}
   if(st===9&&prev!==9&&!entering)SFX.success();},
@@ -1997,9 +2013,10 @@ const SCENE_DEFS=[
   blkOn(r,'.pv-actual',st===2);blkOn(r,'.pbig',st===2||st===3);blkOn(r,'.h100',st>=3);blkOn(r,'.hk97',st===4);blkOn(r,'.hkana',st>=5&&st<=7);
   h.classList.toggle('hot3',st===3);h.classList.toggle('rev',st>=4);h.classList.toggle('anl',st>=5);h.classList.toggle('sits',st===7);h.classList.toggle('dimx',st>=8);
   $('.hkana',r).classList.toggle('qon',st>=6);blkOn(r,'.r1',st===8);blkOn(r,'.r2',st===9);
-  if(!!Store.ix('pc').reveal!==(st>=2))Store.setIx('pc',{reveal:st>=2});
+  if(!!Store.ix('pc').reveal!==(st>=2))Store.setIx('pc',Object.assign({reveal:st>=2},st>=2?{shown:true}:{}));
+  $('.pr',this.root).classList.toggle('nearon',st===2);
   if(st>=1&&st<=2&&(entering||prev<1||prev>2))PV.marks(r,'pc',!entering);
-  if(st===2){const cv=(+N.conv).toLocaleString('id-ID',{maximumFractionDigits:1});PV.actual(r,'pc',N.conv,'Angka acuan · '+cv);if(prev!==2){const b=$('[data-big]',r);if(entering)b.textContent=cv;else{const t0=performance.now(),D=1800,f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);b.textContent=(N.conv*e).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});if(k<1)requestAnimationFrame(f);else b.textContent=cv;};requestAnimationFrame(f);SFX.success();}}}
+  if(st===2){setTimeout(()=>PV.near(r,'pc'),entering?0:1900);const cv=(+N.conv).toLocaleString('id-ID',{maximumFractionDigits:1});PV.actual(r,'pc',N.conv,'Angka acuan · '+cv);if(prev!==2){const b=$('[data-big]',r);if(entering)b.textContent=cv;else{const t0=performance.now(),D=1800,f=n=>{const k=Math.min(1,(n-t0)/D),e=1-Math.pow(1-k,3);b.textContent=(N.conv*e).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1});if(k<1)requestAnimationFrame(f);else b.textContent=cv;};requestAnimationFrame(f);SFX.success();}}}
   if(st===3&&prev===2&&!entering)$$('.h100 .fig',r).forEach((e,i)=>reveal(e,'scale',i*9,500));
   if(st===5&&prev===4&&!entering)SFX.morph();
   if(st===9&&prev!==9&&!entering)SFX.success();},
@@ -2815,7 +2832,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
           (my!=null?`<p style="color:#2F7A4B;font-size:14px">Tebakan tersimpan: <b>${f(my)}</b>. Masih bisa diubah sampai presenter menutupnya.</p>`:'');}
       const N=prologueNums(),act=i==='pv'?N.annual:N.conv;
       if(X.reveal){if(my==null)return q+`<div class="ok-box"><div class="lbl">Angka acuan</div><h2 class="tnum">${f(act)}</h2><p style="color:var(--ink2);margin:0">Anda tidak mengirim tebakan untuk pertanyaan ini.</p></div>`;
-        const d=Math.abs(my-act);return q+`<div class="ok-box"><div class="lbl">Tebakan Anda</div><h2 class="tnum">${f(my)}</h2><div class="lbl" style="margin-top:14px">Angka acuan</div><h2 class="tnum" style="color:var(--burnt)">${f(act)}</h2><p style="color:var(--ink2);margin:10px 0 0">Selisih ${f(d)}${d===0?'':my>act?', tebakan Anda lebih tinggi.':', tebakan Anda lebih rendah.'}</p></div>`;}
+        const d=Math.abs(my-act),nr=Agg.near(i).find(o=>o.pid===this.me),nb=nr?`<div class="nearwin">${['🥇','🥈','🥉'][nr.rank-1]} Tebakan Anda termasuk 3 terdekat! <b>+${nr.pts} poin</b></div>`:'';return q+nb+`<div class="ok-box"><div class="lbl">Tebakan Anda</div><h2 class="tnum">${f(my)}</h2><div class="lbl" style="margin-top:14px">Angka acuan</div><h2 class="tnum" style="color:var(--burnt)">${f(act)}</h2><p style="color:var(--ink2);margin:10px 0 0">Selisih ${f(d)}${d===0?'':my>act?', tebakan Anda lebih tinggi.':', tebakan Anda lebih rendah.'}</p></div>`;}
       return q+`<div class="ok-box"><div class="lbl">Tebakan Anda</div><h2 class="tnum">${my!=null?f(my):'-'}</h2><p style="color:var(--ink2);margin:0">Tebakan sudah ditutup. Lihat layar utama, ya.</p></div>`;}
     if(c.type==='quiz'){const X=Store.ix(i);if(!X.open&&X.reveal){const ok=my===c.correct;
         return q+`<div class="ok-box"><div class="ck">${icon('check','ico')}</div><div class="lbl">Jawaban yang benar</div><h2 style="font-size:22px">${esc(c.options[c.correct])}</h2><p style="color:var(--ink2);margin:0">${my==null?'Anda belum menjawab soal ini.':ok?'Jawaban Anda benar. Mantap!':'Belum tepat, tidak apa-apa. Lanjut ke soal berikutnya!'}</p></div>`;}

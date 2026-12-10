@@ -1037,6 +1037,20 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 .exi.ex4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .exi.ex4 .card{padding:34px 32px}.exi.ex4 .n{font:300 46px/1 Inter,sans-serif;color:var(--burnt);margin-bottom:22px}
 .exi.ex4 .k{font-size:22px;font-weight:600;color:var(--ink);margin-bottom:12px}.exi.ex4 .v{font-size:26px;line-height:1.35;color:var(--ink2)}
+
+#phone .wchips button i{display:block;font-style:normal;font-size:10.5px;color:var(--ink3);margin-top:2px}
+#phone .wchips button.on i{color:rgba(255,255,255,.8)}
+#phone .wtw{margin:10px 0 2px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#FFF3EA,#FFE6D6);border:1px solid #F8CDB3}
+#phone .wtw label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:8px}
+#phone .wtw label b{display:table;margin-bottom:6px;font-size:10.5px;font-weight:600;color:#fff;background:var(--burnt);border-radius:999px;padding:2px 8px;vertical-align:1px}
+#phone .wtw input{margin:0;background:#fff}
+#phone .wuq{margin:14px 0 10px;padding:11px 13px;border-radius:12px;background:#FFF6EE;border:1px dashed #F2A97E;font-size:13px;color:var(--ink2);line-height:1.45}
+#phone .wuq.same{background:#fff;border-color:var(--line)}
+.pill.uniq{background:#fff;color:var(--burnt);border:1px solid var(--burnt);margin-left:8px}
+
+#phone .wmore{display:flex;gap:14px;margin:6px 0 2px}
+#phone .wmore button{border:0;background:none;padding:4px 0;font-size:12.5px;font-weight:600;color:var(--burnt);display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+#phone .wmore .ico{width:14px;height:14px}
 /* ===== Kolase UI (aksen oranye menyala) ===== */
 :root{--uo:#FF6A2B;--uo2:#FF9A5C;--uglow:rgba(255,106,43,.5);--uink:#141414}
 .uc{position:absolute;z-index:6;pointer-events:none;font-family:Inter,system-ui,sans-serif;color:var(--uink)}
@@ -1288,9 +1302,11 @@ const CFG={
     {t:'Butuh apa?',i:['Bantuan dari National','Data, materi, tools, atau anggaran']},
     {t:'Kasih nama',i:['Nama singkat yang gampang diingat','Perwakilan Area mengirim']}],
   canvasFields:[
-    {k:'segment',l:'Untuk siapa?',h:'Konsumen mana yang mau disapa?',e:'Pemilik NMAX yang suka touring',chips:['Pemilik motor baru','Pemilik lama yang jarang servis','Calon konsumen yang belum jadi beli','Komunitas motor di Area']},
-    {k:'activation',l:'Mau ngapain?',h:'Kegiatan sederhana apa yang mau dijalankan?',e:'Undang riding bareng di Area',chips:['Undangan riding atau kegiatan komunitas','Pengingat servis yang personal','Info promo yang sesuai minat','Follow-up calon konsumen dari data']},
-    {k:'support',l:'Butuh apa dari National?',h:'Bantuan apa yang paling dibutuhkan?',e:'Materi komunikasi siap pakai',chips:['Data dan segmentasi konsumen','Materi komunikasi siap pakai','Tools untuk kirim pesan','Dukungan anggaran kegiatan']},
+    {k:'segment',l:'Untuk siapa?',h:'Konsumen mana yang mau disapa?',e:'Pemilik NMAX yang suka touring',chips:['Pemilik motor baru','Pemilik lama yang jarang servis','Calon konsumen yang belum jadi beli','Komunitas motor di Area','Pekerja harian yang pakai motor untuk kerja','Mahasiswa dan pekerja muda','Ibu-ibu pengguna skutik','Konsumen yang pernah test ride','Pemilik motor sport atau MAXI','Pemilik yang motornya hampir 3 tahun','Konsumen dari kota kecil di Area','Pengguna aplikasi Yamaha'],
+     tw:{k:'segment_x',d:['Spesifiknya siapa di Area kamu?','Driver ojol pengguna NMAX di Medan'],q:{'Pemilik motor baru':['Motor apa, di kota mana?','Pembeli NMAX 3 bulan terakhir di Denpasar'],'Pemilik lama yang jarang servis':['Motor apa, sudah berapa lama?','Pemilik Aerox 2 tahun yang belum servis 6 bulan'],'Calon konsumen yang belum jadi beli':['Dari mana mereka datang?','Pengisi form test ride Fazzio di Jambi'],'Komunitas motor di Area':['Komunitas yang mana?','NMAX Owners Bali']}}},
+    {k:'activation',l:'Mau ngapain?',h:'Kegiatan sederhana apa yang mau dijalankan?',e:'Undang riding bareng di Area',chips:['Undangan riding atau kegiatan komunitas','Pengingat servis yang personal','Info promo yang sesuai minat','Follow-up calon konsumen dari data','Kelas safety riding','Cek kendaraan di lokasi komunitas','Sapaan di momen spesial','Tips perawatan lewat konten','Ajak test ride model terbaru','Ajak konsumen mengajak temannya','Kumpul santai di dealer','Tantangan atau kuis berhadiah kecil'],
+     tw:{k:'activation_x',d:['Di mana, kapan, atau momen apa?','Di kampus saat penerimaan mahasiswa baru'],q:{'Undangan riding atau kegiatan komunitas':['Ke mana, atau di momen apa?','Touring ke Kintamani saat libur Galungan'],'Pengingat servis yang personal':['Apa yang bikin terasa personal?','Sebut nama dan jadwal servis motornya'],'Info promo yang sesuai minat':['Promo apa, untuk minat apa?','Aksesori touring untuk yang suka riding jauh'],'Follow-up calon konsumen dari data':['Follow-up dengan cara apa?','Ajak test ride ulang di dealer terdekat']}}},
+    {k:'support',l:'Butuh apa dari National?',h:'Bantuan apa yang paling dibutuhkan?',e:'Materi komunikasi siap pakai',chips:['Data dan segmentasi konsumen','Materi komunikasi siap pakai','Tools untuk kirim pesan','Dukungan anggaran kegiatan','Pelatihan untuk tim Area','Akses dashboard hasil','Koordinasi dengan dealer','Contoh program yang sudah jalan']},
     {k:'name',l:'Kasih nama inisiatifnya',h:'Nama singkat yang gampang diingat.',e:'Gaspol Bareng Bali',chips:[]}],
   exampleInitiative:{name:'MAXI Members Ride Activation',segment:'Pemilik MAXI yang suka touring.',insight:'Mereka tertarik dengan pengalaman riding dan kegiatan komunitas.',objective:'Meningkatkan engagement dan loyalitas konsumen.',activation:'Undangan yang relevan ke kegiatan riding MAXI di daerah.',
     plan:['Tentukan segmen konsumen yang sesuai.','Siapkan materi komunikasi.','Undang konsumen lewat kanal yang diizinkan.','Jalankan kegiatan riding lokal.','Kumpulkan data kehadiran dan masukan.'],
@@ -1541,6 +1557,8 @@ const wpick=w=>{let s=w.reduce((a,b)=>a+b,0),r=Math.random()*s;for(let i=0;i<w.l
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmtDate=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
 const ICONS={
+  refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
   shield:'<path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
   social:'<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
   web:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5h18"/>',
@@ -1695,7 +1713,10 @@ const Store=(()=>{
       const f=I.fields[k]||{v:'',ver:0};if(baseVer!=null&&f.ver!==baseVer)return err(`Baru saja diubah oleh ${P(f.by)?.name||'anggota lain'}. Muat ulang field ini.`,);
       I.fields[k]={v:String(v).slice(0,200),ver:f.ver+1,by:pid,at:Date.now()};
       const n=api.filled(a);I.status=n===0?'none':(I.status==='review'&&n===CFG.canvasFields.length?'review':'progress');emit('init',{a});return ok({ver:I.fields[k].ver});},
-    filled:a=>Object.values(api.initOf(a).fields).filter(f=>String(f.v).trim()).length,
+    twistOf(f,v){return f.tw&&v&&(f.chips||[]).includes(v)?{k:f.tw.k,ask:f.tw.q[v]||f.tw.d}:null;},
+    fieldDone(a,f){const F=api.initOf(a).fields,v=String(F[f.k]?.v||'').trim();if(!v)return false;const tw=api.twistOf(f,v);return !tw||!!String(F[tw.k]?.v||'').trim();},
+    fieldText(a,k){const f=CFG.canvasFields.find(x=>x.k===k),F=api.initOf(a).fields,v=String(F[k]?.v||'').trim(),tw=f&&api.twistOf(f,v),x=tw?String(F[tw.k]?.v||'').trim():'';return x?`${v}: ${x}`:v;},
+    filled:a=>CFG.canvasFields.filter(f=>api.fieldDone(a,f)).length,
     setInitStatus(a,st,pid){const I=api.initOf(a);if(pid){const p=P(pid);if(!p||p.area!==a)return err('Tidak berwenang.');if(st==='submitted'&&!p.rep)return err('Hanya perwakilan Area yang bisa mengirim versi final.');}
       if((st==='review'||st==='submitted')&&api.filled(a)<CFG.canvasFields.length)return err(`Lengkapi semua ${CFG.canvasFields.length} pertanyaan.`);I.status=st;if(st==='submitted')I.at=Date.now();emit('init',{a});return ok();},
     commit(a,pid,{readiness,pic,date,support}){const p=P(pid);if(!p||p.area!==a||!p.rep)return err('Hanya perwakilan Area yang dapat mengirim komitmen.');
@@ -2389,7 +2410,7 @@ chTitle('t5',6,['Build it together.'],{sub:'Dari insight konsumen menjadi aksi n
  cam(st){return st?{dy:10,s:1.015}:{};},
  setStep(st){const r=$('.showcase',this.root),L=this.subs();if(!st||!L[st-1]){delete r.dataset.focus;return;}const a=L[st-1];r.dataset.focus=a;this.fillDetail(a);
   const card=$(`.shc[data-a="${a}"]`,r),d=$('.detail',r);if(card){const cr=card.offsetLeft+120+card.offsetWidth/2,ct=card.offsetTop+330+card.offsetHeight/2;d.style.transformOrigin=`${cr-260}px ${ct-260}px`;}},
- fillDetail(a){const I=Store.s.init[a],F=k=>esc(I.fields[k]?.v||'Belum diisi'),C=Store.s.commits[a],ar=CFG.areas.find(x=>x.id===a);
+ fillDetail(a){const I=Store.s.init[a],F=k=>esc(Store.fieldText(a,k)||'Belum diisi'),C=Store.s.commits[a],ar=CFG.areas.find(x=>x.id===a);
   $('.detail',this.root).innerHTML=`<div class="a">${esc(ar.code)}${C?`<span class="pill grad" style="height:28px;font-size:13px">${esc(CFG.readiness[C.readiness])}</span>`:''}</div><h3>${F('name')}</h3>
    <div class="g"><div><div class="k">Untuk siapa</div><div class="v">${F('segment')}</div></div><div><div class="k">Mau ngapain</div><div class="v">${F('activation')}</div></div><div><div class="k">Butuh dari National</div><div class="v">${F('support')}</div></div>
    <div><div class="k">PIC</div><div class="v">${esc(C?.pic||'Belum diisi')}</div></div><div><div class="k">Target eksekusi</div><div class="v">${esc(C?.date||'Belum diisi')}</div></div></div>`;},
@@ -2847,7 +2868,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     const L=['type,area,status,title,activation_or_objective,national_support,votes_or_kpi,pic,target_date,readiness'];
     ['pv','pc'].forEach(i=>Agg.preds(i).forEach(p=>L.push(['prediction',code(p.area),CFG.interactions[i].label,p.name,p.v,'','','','',''].map(q).join(','))));
     S.ideas.forEach(d=>L.push(['idea',code(d.area),d.status,d.opp,d.act,d.sup,d.votes.length,'','',''].map(q).join(',')));
-    Object.entries(S.init).forEach(([a,I])=>{const f=k=>I.fields[k]?.v||'',C=S.commits[a];L.push(['initiative',code(a),I.status,f('name'),f('segment'),f('activation'),f('support'),C?.pic||'',C?.date||'',C?CFG.readiness[C.readiness]:''].map(q).join(','));});
+    Object.entries(S.init).forEach(([a,I])=>{const f=k=>I.fields[k]?.v||'',C=S.commits[a];L.push(['initiative',code(a),I.status,f('name'),Store.fieldText(a,'segment'),Store.fieldText(a,'activation'),f('support'),C?.pic||'',C?.date||'',C?CFG.readiness[C.readiness]:''].map(q).join(','));});
     return L.join('\n');},
   copy(t,l){try{navigator.clipboard.writeText(t).then(()=>this.toast(l+' disalin ke clipboard'),()=>this.toast('Clipboard ditolak oleh viewer'));}catch(e){this.toast('Clipboard tidak tersedia');}}
 };
@@ -2857,7 +2878,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
   init(){try{this.me=localStorage.getItem(ME_KEY);}catch(e){}const p=$('#phone');p.addEventListener('click',e=>this.click(e));p.addEventListener('input',e=>this.input(e));
     p.addEventListener('focusout',()=>setTimeout(()=>{if(this._dirty&&!p.contains(document.activeElement)){this._dirty=false;this.render();}},50));},
   active(){const sc=App.scene();if(sc.ix&&(Store.ix(sc.ix).open||Store.ix(sc.ix).reveal||CFG.interactions[sc.ix].type==='predict'))return sc.ix;return Object.keys(CFG.interactions).find(i=>Store.ix(i).open)||null;},
-  onStore(T){if(!$('#phone').classList.contains('show'))return;if($('#phone').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){this._dirty=true;return;}
+  onStore(T){if(!$('#phone').classList.contains('show'))return;if($('#phone').contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){this._dirty=true;this.patchWs();return;}
     if([...T].some(t=>['ix','reset','join','resp','support','idea','vote','init','commit','hl'].includes(t)))this.render();},
   render(){const el=$('#phone');if(!el.classList.contains('show'))return;const me=Store.P(this.me);const i=me&&this.active();if(i!==this._li){this._li=i;this.multi=null;this.alloc=null;this.rd=null;this.editS=null;this.editI=null;this.pvv=null;}
     const scid=App.scene().id;
@@ -2941,7 +2962,7 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     if(c.type==='workshop'){const I=Store.initOf(me.area),n=Store.filled(me.area),ar=CFG.areas.find(a=>a.id===me.area);
       if(I.status==='submitted')return `<div class="ok-box"><div class="ck">${icon('check','ico')}</div><h2 style="font-size:22px">Inisiatif ${esc(ar.code)} sudah terkirim.</h2><p style="color:var(--ink2);margin:0">${esc(I.fields.name?.v||'')}</p></div>`;
       return `<div class="lbl" style="margin-top:8px">Canvas ${esc(ar.code)} · dikerjakan bersama</div><div class="rem"><span>${n}/${CFG.canvasFields.length} pertanyaan terisi</span><b>${{none:'Belum mulai',progress:'Sedang dikerjakan',review:'Siap direview'}[I.status]||''}</b></div>`+
-        CFG.canvasFields.map(f=>{const F=I.fields[f.k]||{v:'',ver:0};return `<div class="fld"><label for="wf-${f.k}"><span>${esc(f.l)}</span><small style="color:var(--ink3)">${F.by&&F.by!==me.id?esc(Store.P(F.by)?.name||''):''}</small></label><input id="wf-${f.k}" data-k="${f.k}" data-ver="${F.ver}" value="${esc(F.v)}" placeholder="Contoh: ${esc(f.e)}">${(f.chips||[]).length?`<div class="wchips">${f.chips.map(x=>`<button class="${F.v===x?'on':''}" data-p="wchip" data-k="${f.k}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}<div class="conf" data-cf="${f.k}"></div></div>`;}).join('')+
+        CFG.canvasFields.map(f=>{const F=I.fields[f.k]||{v:'',ver:0};return `<div class="fld"><label for="wf-${f.k}"><span>${esc(f.l)}</span><small style="color:var(--ink3)">${F.by&&F.by!==me.id?esc(Store.P(F.by)?.name||''):''}</small></label><input id="wf-${f.k}" data-k="${f.k}" data-ver="${F.ver}" value="${esc(F.v)}" placeholder="Contoh: ${esc(f.e)}">${(f.chips||[]).length?this.chipRow(f,F,ar):''}${(()=>{const tw=Store.twistOf(f,String(F.v).trim());if(!tw)return '';const T=I.fields[tw.k]||{v:'',ver:0},[tq,te]=tw.ask;return `<div class="wtw"><label for="wf-${tw.k}"><b>Biar khas ${esc(ar.code)}</b>${esc(tq)}</label><input id="wf-${tw.k}" data-k="${tw.k}" data-ver="${T.ver}" value="${esc(T.v)}" placeholder="Contoh: ${esc(te)}"><div class="conf" data-cf="${tw.k}"></div></div>`;})()}<div class="conf" data-cf="${f.k}"></div></div>`;}).join('')+
         `<button class="big" data-p="wreview" ${n<CFG.canvasFields.length?'disabled':''}>Tandai siap direview</button>${me.rep?`<button class="big acc" data-p="wsubmit" ${n<CFG.canvasFields.length?'disabled':''}>Kirim final (perwakilan Area)</button>`:'<p style="font-size:13px;color:var(--ink3)">Pengiriman final dilakukan oleh perwakilan Area.</p>'}`;}
     if(c.type==='commit'){const I=Store.initOf(me.area),C=Store.s.commits[me.area];
       if(!me.rep)return q+`<p style="color:var(--ink2)">Komitmen final dikirim oleh perwakilan Area Anda.</p>${C?`<div class="ok-box">Komitmen Area sudah dikonfirmasi: <b>${esc(CFG.readiness[C.readiness])}</b></div>`:''}`;
@@ -2951,6 +2972,8 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     return q;},
   res(r,okMsg){if(!r.ok){this.msg=r.err;}else if(okMsg)UI.toast(okMsg);this.render();},
   click(e){const t=e.target.closest('[data-p]');if(!t)return;const a=t.dataset.p,v=t.dataset.v,me=this.me,i=this.active();
+    if(a==='wmore'){this.chipOff=this.chipOff||{};this.chipOff[t.dataset.k]=(this.chipOff[t.dataset.k]||0)+1;return this.render();}
+    if(a==='wown'){const inp=$('#wf-'+t.dataset.k);if(inp){inp.focus();inp.select();}return;}
     if(a==='wchip'){const P=Store.P(me),inp=$('#wf-'+t.dataset.k);if(!P||!inp)return;const r=Store.editField(P.area,t.dataset.k,v,+inp.dataset.ver,me);if(!r.ok)return this.res(r);return this.render();}
     if(a==='join'){const prof={name:$('#pj-n').value.trim(),area:$('#pj-a').value,rep:$('#pj-r').checked};const r=Store.join(prof);if(r.ok){this.me=r.p.id;try{localStorage.setItem(ME_KEY,r.p.id);localStorage.setItem(ME_KEY+'-prof',JSON.stringify({...prof,epoch:null}));}catch(x){}}return this.res(r,'Terhubung ke sesi');}
     if(a==='wra'){this.wr={s:1,a:+v};return this.render();}
@@ -2985,10 +3008,19 @@ const Phone={me:null,tab:'send',msg:'',alloc:null,multi:null,rd:null,_dirty:fals
     if(a==='wreview'||a==='wsubmit'){const p=Store.P(me);return this.res(Store.setInitStatus(p.area,a==='wsubmit'?'submitted':'review',me),a==='wsubmit'?'Inisiatif terkirim':'Ditandai siap direview');}
     if(a==='rd'){this.rd=+v;return this.render();}
     if(a==='csub'){const p=Store.P(me);const r=Store.commit(p.area,me,{readiness:this.rd??Store.s.commits[p.area]?.readiness,pic:$('#pc-p').value,date:$('#pc-d').value,support:$('#pc-s').value});return this.res(r,'Komitmen tersimpan');}},
+  /* while someone is typing, keep the workshop counter, buttons and teammates' fields live without a full re-render */
+  patchWs(){const me=Store.P(this.me),rem=$('#phone .rem');if(!me||!rem)return;const I=Store.initOf(me.area),n=Store.filled(me.area),N=CFG.canvasFields.length;
+    const sp=$('span',rem),b=$('b',rem);if(sp)sp.textContent=`${n}/${N} pertanyaan terisi`;if(b)b.textContent={none:'Belum mulai',progress:'Sedang dikerjakan',review:'Siap direview'}[I.status]||'';
+    $$('#phone [data-p="wreview"],#phone [data-p="wsubmit"]').forEach(x=>x.disabled=n<N);
+    $$('#phone input[data-k]').forEach(x=>{if(x===document.activeElement)return;const F=I.fields[x.dataset.k];if(F&&+x.dataset.ver<F.ver){x.value=F.v;x.dataset.ver=F.ver;}});
+    $$('#phone .wchips button').forEach(x=>x.classList.toggle('on',String(I.fields[x.dataset.k]?.v||'').trim()===x.dataset.v));},
+  chipRow(f,F,ar){const L=f.chips,n=4,ai=Math.max(0,CFG.areas.findIndex(x=>x.id===ar.id)),off=((this.chipOff||{})[f.k]||0),st=(ai*n+off*n)%L.length;
+    let show=Array.from({length:Math.min(n,L.length)},(_,k)=>L[(st+k)%L.length]);const cur=String(F.v||'').trim();if(L.includes(cur)&&!show.includes(cur))show=[cur,...show.slice(0,n-1)];
+    return `<div class="wchips">${show.map(x=>`<button class="${cur===x?'on':''}" data-p="wchip" data-k="${f.k}" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="wmore">${L.length>n?`<button data-p="wmore" data-k="${f.k}">${icon('refresh','ico')}Ide lain</button>`:''}<button data-p="wown" data-k="${f.k}">${icon('edit','ico')}Tulis sendiri</button></div>`;},
   input(e){const t=e.target;if(t.id==='pv-r'||t.id==='pv-n'){let v=Math.round(+t.value);if(!Number.isFinite(v))return;const lo=+t.min||0,hi=t.max!==''?+t.max:Infinity;if(v>hi||v<lo){v=clamp(v,lo,hi);t.value=v;}this.pvv=v;const sh=$('#pv-show');if(sh)sh.textContent=fmtN(v);const o=$(t.id==='pv-r'?'#pv-n':'#pv-r');if(o)o.value=v;return;}
     if(!t.dataset.k)return;clearTimeout(t._sv);t._sv=setTimeout(()=>{const p=Store.P(this.me);if(!p)return;
     const r=Store.editField(p.area,t.dataset.k,t.value,+t.dataset.ver,this.me);const cf=$(`[data-cf="${t.dataset.k}"]`);
-    if(r.ok){t.dataset.ver=r.ver;if(cf)cf.textContent='';}else if(cf)cf.textContent=r.err;},600);}
+    if(r.ok){t.dataset.ver=r.ver;if(cf)cf.textContent='';this.patchWs();const f=CFG.canvasFields.find(x=>x.k===t.dataset.k);if(f&&f.tw&&!!Store.twistOf(f,t.value.trim())!==!!$('#wf-'+f.tw.k))this.render();}else if(cf)cf.textContent=r.err;},600);}
 };
 
 /* ===== sound hooks: only where the screen shows the change ===== */

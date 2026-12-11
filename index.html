@@ -1146,6 +1146,82 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 @keyframes ucf{0%,100%{transform:translate(0,0)}35%{transform:translate(-10px,6px)}70%{transform:translate(6px,-4px)}}
 @keyframes ucb{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.ucl.on .uc-cur,.ucl.on .uc-chat{animation:none}}
+/* ===== Opening trailer ===== */
+#trailer{position:fixed;inset:0;z-index:9999;background:#050507;color:#fff;overflow:hidden;opacity:0;transition:opacity 1.2s ease;cursor:default}
+#trailer.show{opacity:1}#trailer.leaving{opacity:0}
+#trailer .tr-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:Inter,system-ui,sans-serif;
+  background:radial-gradient(1200px 700px at 50% 55%,#1a0f0a 0%,#0a0708 55%,#050507 100%)}
+.tr-grain{position:absolute;inset:0;width:100%;height:100%;opacity:.07;mix-blend-mode:screen;pointer-events:none;z-index:8;image-rendering:pixelated}
+.tr-vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%);z-index:7;pointer-events:none}
+.tr-bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:9;transition:height 1.6s cubic-bezier(.7,0,.2,1);overflow:hidden;display:flex;align-items:center;padding:0 64px;box-sizing:border-box}
+.tr-bar.top{top:0}.tr-bar.bot{bottom:0}#trailer.bars .tr-bar{height:118px}
+.tr-ts{display:flex;align-items:center;gap:18px;font:500 26px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;opacity:0;transition:opacity .5s}
+.tr-ts.on{opacity:1}.tr-ts i{width:13px;height:13px;border-radius:50%;background:#ff4b2b;box-shadow:0 0 14px #ff4b2b;animation:trrec 1s steps(2) infinite}
+.tr-ts .pl{font-size:16px;color:rgba(255,255,255,.55);letter-spacing:.3em}.tr-ts.flip .tm{animation:trflip .5s ease}
+.tr-tag{margin-left:auto;font:600 14px/1 Inter,sans-serif;letter-spacing:.42em;color:rgba(255,255,255,.45)}
+.tr-tick{white-space:nowrap;font:500 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:rgba(255,255,255,.42);animation:trtick 60s linear infinite}
+@keyframes trtick{to{transform:translateX(-50%)}}@keyframes trrec{50%{opacity:.15}}@keyframes trflip{0%{opacity:0;transform:translateY(-14px)}100%{opacity:1;transform:none}}
+.tr-cap,.tr-fact,.tr-big,.tr-title,.tr-vis{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .6s,filter .6s}
+.tr-cap{z-index:5;align-items:flex-end;padding-bottom:190px}
+.tr-cap p{margin:0;font-weight:500;font-size:54px;letter-spacing:-.02em;text-align:center;max-width:1400px;line-height:1.2;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+.tr-cap p.kick{font:600 22px/1 Inter,sans-serif;letter-spacing:.6em;color:#F39B57;padding-bottom:280px}
+.tr-cap p.em{font-size:64px;font-weight:600}.tr-cap p.em .w{background:linear-gradient(180deg,#fff 30%,#F7B27E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr-cap .w{display:inline-block;opacity:0;transform:translateY(26px);filter:blur(10px);animation:trw .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes trw{to{opacity:1;transform:none;filter:none}}
+.tr-cap.out,.tr-fact.out,.tr-big.out,.tr-vis.out,.tr-title.out{opacity:0;filter:blur(14px)}
+/* big slam text */
+.tr-big{z-index:6}.tr-big b{font-weight:700;font-size:210px;letter-spacing:-.04em;line-height:1;text-shadow:-6px 0 rgba(255,60,40,.55),6px 0 rgba(60,160,255,.35),0 0 80px rgba(243,155,87,.35)}
+.tr-big.in b{animation:trslam .9s cubic-bezier(.2,.9,.2,1)}
+@keyframes trslam{0%{transform:scale(1.35);opacity:0;filter:blur(18px)}40%{opacity:1;filter:none}100%{transform:scale(1)}}
+/* fact */
+.tr-fact{z-index:6;flex-direction:column;gap:22px}
+.tr-fact .num b{display:block;font-weight:700;font-size:200px;letter-spacing:-.045em;line-height:.95;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) no-repeat,linear-gradient(180deg,#fff 20%,#FFD2B0 60%,#E9572C);background-size:250% 100%,100% 100%;background-position:150% 0,0 0;animation:trshine 1.8s .4s ease-out forwards;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(233,87,44,.35))}
+.tr-fact.in .num{animation:trslam 1s cubic-bezier(.2,.9,.2,1)}
+.tr-fact .sub{font-size:40px;font-weight:400;color:rgba(255,255,255,.85);max-width:1300px;text-align:center;line-height:1.3;opacity:0;animation:trw .8s .5s forwards}
+.tr-fact .src{position:absolute;right:72px;bottom:140px;font:500 15px ui-monospace,Menlo,monospace;letter-spacing:.12em;color:rgba(255,255,255,.45);opacity:0;animation:trw .6s .9s forwards}
+@keyframes trshine{to{background-position:-60% 0,0 0}}
+@keyframes trsweep{from{transform:translateX(-80%)}to{transform:translateX(80%)}}
+/* visuals */
+.tr-vis{z-index:3;opacity:.9}.tr-vis.dim{opacity:.12;filter:blur(8px)}.tr-vis.in{animation:trpush 9s ease-out forwards}
+@keyframes trpush{from{transform:scale(1.08);opacity:0}12%{opacity:1}to{transform:scale(1)}}
+.tr-vis .ph{width:330px;height:640px;border-radius:52px;border:2px solid rgba(255,255,255,.35);padding:14px;box-shadow:0 0 120px rgba(243,155,87,.25),inset 0 0 0 6px rgba(255,255,255,.04);margin-top:-90px}
+.tr-vis .scr{width:100%;height:100%;border-radius:40px;overflow:hidden;position:relative;background:linear-gradient(180deg,#2a170f,#120b09);padding:70px 18px 0;box-sizing:border-box}
+.tr-vis .clk{font-size:76px;font-weight:300;text-align:center;letter-spacing:-.03em;margin-bottom:40px;color:rgba(255,255,255,.92)}
+.tr-vis .nt{background:rgba(255,255,255,.12);backdrop-filter:blur(6px);border-radius:18px;padding:16px 18px;font-size:17px;margin-bottom:12px;color:rgba(255,255,255,.88);opacity:0;transform:translateY(-20px) scale(.96);animation:trnt .6s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes trnt{to{opacity:1;transform:none}}
+.tr-vis .feed .scr{padding:18px}.tr-vis .rail{display:flex;flex-direction:column;gap:14px;animation:trrail 3.2s linear infinite;filter:blur(1.2px)}
+.tr-vis .pc{border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(243,155,87,.18));flex:none}
+@keyframes trrail{to{transform:translateY(-1100px)}}
+.tr-vis .trroad{position:absolute;inset:0}.tr-vis .trroad .sk{position:absolute;left:-700px;height:4px;display:block;border-radius:3px;background:linear-gradient(90deg,transparent,#F39B57 60%,#fff);box-shadow:0 0 18px #F39B57;animation:trstreak linear infinite}
+@keyframes trstreak{to{transform:translateX(3200px)}}
+.tr-vis .trroad .hl{position:absolute;left:50%;top:50%;width:900px;height:900px;margin:-450px;background:radial-gradient(circle,rgba(255,220,180,.22),transparent 60%);animation:trhl 4s ease-in-out infinite}
+@keyframes trhl{50%{transform:scale(1.15);opacity:.6}}
+.tr-vis .cc{display:grid;grid-template-columns:repeat(2,340px);gap:26px;position:relative;margin-top:-110px}
+.tr-vis .chip{border:1px solid rgba(255,255,255,.22);border-radius:26px;padding:28px 30px;background:rgba(255,255,255,.05);opacity:0;animation:trnt .7s cubic-bezier(.2,.9,.2,1) forwards}
+.tr-vis .chip b{display:block;font-size:56px;font-weight:600;letter-spacing:-.03em}.tr-vis .chip span{font:500 18px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.6)}
+.tr-vis .cur{position:absolute;width:340px;height:150px;border-radius:26px;border:2px solid #F39B57;box-shadow:0 0 40px rgba(243,155,87,.5);animation:trcur 3.6s 1.2s ease-in-out infinite both}
+@keyframes trcur{0%,100%{transform:translate(0,0)}25%{transform:translate(366px,0)}50%{transform:translate(0,176px)}75%{transform:translate(366px,176px)}}
+.tr-vis .ch{display:flex;flex-direction:column;gap:14px;width:760px;margin-top:-120px}
+.tr-vis .bb{border-radius:22px;padding:18px 24px;font-size:24px;max-width:620px;opacity:0;animation:trnt .5s forwards}
+.tr-vis .bb.gen{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);animation:trnt .5s forwards,trdim 1s 2.4s forwards}
+.tr-vis .bb.me{align-self:flex-end;background:linear-gradient(135deg,#E9572C,#F39B57);color:#fff;font-weight:500;box-shadow:0 18px 60px rgba(233,87,44,.45);animation-delay:2.6s}
+@keyframes trdim{to{opacity:.18;filter:blur(2px)}}
+/* title */
+.tr-title{z-index:6;flex-direction:column;gap:30px}
+.tr-title .lg-w{color:#fff;opacity:0;animation:trw 1.2s .6s forwards}
+.tr-title h1{margin:0;font-weight:700;font-size:150px;letter-spacing:.02em;line-height:1;position:relative}
+.tr-title h1 span{background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,1) 50%,transparent 58%) no-repeat,linear-gradient(180deg,#fff 0%,#d9d4cf 45%,#8d8680 52%,#f4efe9 70%,#fff 100%);background-size:250% 100%,100% 100%;background-position:150% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 50px rgba(243,155,87,.45));display:inline-block;animation:trtitle 2.4s cubic-bezier(.2,.8,.2,1) both,trshine 2.4s 1.4s ease-in-out forwards}
+.tr-title p{margin:0;font:600 18px Inter,sans-serif;letter-spacing:.6em;color:#F39B57;opacity:0;animation:trw 1s 1.6s forwards}
+@keyframes trtitle{0%{letter-spacing:.5em;opacity:0;filter:blur(20px)}100%{letter-spacing:.02em;opacity:1}}
+.tr-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:10;pointer-events:none}.tr-flash.go{animation:trflash .45s ease-out forwards}
+@keyframes trflash{0%{opacity:var(--k,1)}100%{opacity:0}}
+.tr-wait{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:rgba(255,255,255,.55);cursor:pointer;transition:opacity .6s}
+.tr-wait .pl{width:96px;height:96px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:30px;padding-left:6px;box-sizing:border-box;animation:trpl 2.4s ease-in-out infinite}
+@keyframes trpl{50%{box-shadow:0 0 0 18px rgba(243,155,87,.08);border-color:rgba(243,155,87,.6)}}
+.tr-wait p{margin:0;font-size:22px}.tr-wait small{font-size:15px;opacity:.6}
+#trailer:not(.waiting) .tr-wait{opacity:0;pointer-events:none}
+.tr-skip{position:absolute;right:28px;top:20px;z-index:12;font:500 13px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.22);letter-spacing:.1em;opacity:0;transition:opacity .6s}
+#trailer.playing .tr-skip{opacity:1}
 </style>
 </head>
 <body>
@@ -1548,7 +1624,7 @@ const SFX=(()=>{
       else{air({dur:.6,f0:350,f1:2200,f2:2200,g:.035*K,q:.8,wet:.3});tone(330,{t:.12,a:.004,d:.25,g:.03*K,wet:.2});}},
     zoom(){air({dur:.7,f0:700,f1:3200,f2:1300,g:.02,q:1.4,p0:0,p1:0,wet:.2});},
     morph(){air({dur:1.5,f0:300,f1:4200,f2:1800,g:.024,q:2,p0:-.4,p1:.4,wet:.4});[392,493.88,587.33,783.99].forEach((f,i)=>tone(f,{t:.55+i*.11,a:.04,d:1.6,g:.026,wet:.6}));},
-    pad(chord=[110,164.81,220,277.18],{a=2.4,d=5,g=.028}={}){if(!ready()||(window.BGM&&BGM.playing))return;const T=ctx.currentTime,lp=ctx.createBiquadFilter(),G=ctx.createGain();
+    pad(chord=[110,164.81,220,277.18],{a=2.4,d=5,g=.028}={}){if(!ready()||(typeof BGM!=='undefined'&&BGM.playing))return;const T=ctx.currentTime,lp=ctx.createBiquadFilter(),G=ctx.createGain();
       lp.type='lowpass';lp.frequency.value=1000;G.gain.setValueAtTime(.0001,T);G.gain.exponentialRampToValueAtTime(g,T+a);G.gain.exponentialRampToValueAtTime(.0001,T+a+d);lp.connect(G);route(G,.6,0);
       chord.forEach((f,i)=>[-7,0,7].forEach(dt=>{const o=ctx.createOscillator();o.type=i?'sine':'triangle';o.frequency.value=f;o.detune.value=dt;o.connect(lp);o.start(T);o.stop(T+a+d+.1);}));},
     /* micro-interactions */
@@ -1920,6 +1996,128 @@ const Sim={running:false,target:CFG.simTarget,speed:1,_t:0,
         Store.commit(a,rep.id,{pick:k,readiness:wpick([.3,.4,.2,.1]),pic:Store.P(k)?.name||'Koordinator CRM Area',date:fmtDate(d),support:Store.fieldText(k,'support')});}}}
   }
 };
+
+/* ===== Opening trailer: "Sehari bersama Josjis", news-trailer cinematic (DOM + Web Audio, no files) ===== */
+const Trailer=(()=>{
+  let el,stg,ac=null,out,rev,nb,timers=[],raf=0,grainT=0,state='off',t0=0;const R=Math.random;
+  /* ---------------- audio ---------------- */
+  function ainit(c){if(ac&&!c)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC&&!c)return;ac=c||new AC();
+    const comp=ac.createDynamicsCompressor();comp.threshold.value=-12;comp.ratio.value=4;comp.connect(ac.destination);out=ac.createGain();out.gain.value=.85;out.connect(comp);
+    const n=ac.sampleRate*4.5,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<n;i++){lp+=((R()*2-1)-lp)*.3;d[i]=lp*Math.pow(1-i/n,2.2)*3;}}
+    rev=ac.createConvolver();rev.buffer=ir;const rg=ac.createGain();rg.gain.value=.5;rev.connect(rg);rg.connect(out);
+    nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1;}
+  const mf=m=>440*Math.pow(2,(m-69)/12);
+  function to(node,wet=0,pan=0){let n=node;if(pan&&ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan;node.connect(p);n=p;}n.connect(out);if(wet){const g=ac.createGain();g.gain.value=wet;n.connect(g);g.connect(rev);}}
+  function E(g,T,a,pk,d){g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(pk,T+a);g.gain.exponentialRampToValueAtTime(.0001,T+a+d);}
+  const shaper=(()=>{let c;return()=>{if(c)return c;c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;c[i]=Math.tanh(x*3);}return c;};})();
+  function braam(T,len=3.6,root=36,g=.22){const lp=ac.createBiquadFilter(),ws=ac.createWaveShaper(),G=ac.createGain();lp.type='lowpass';lp.Q.value=2;lp.frequency.setValueAtTime(140,T);lp.frequency.exponentialRampToValueAtTime(1300,T+.18);lp.frequency.exponentialRampToValueAtTime(260,T+len);
+    ws.curve=shaper();lp.connect(ws);ws.connect(G);E(G,T,.03,g,len);to(G,.45);
+    [root,root+12,root+19,root+24].forEach((m,i)=>[-9,9].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;const og=ac.createGain();og.gain.value=[1,.7,.35,.25][i];o.connect(og);og.connect(lp);o.start(T);o.stop(T+len+.1);}));
+    const s=ac.createOscillator(),sg=ac.createGain();s.frequency.value=mf(root-12);E(sg,T,.02,.35*g/.22,len*.8);s.connect(sg);to(sg);s.start(T);s.stop(T+len);}
+  function hit(T,g=1){const o=ac.createOscillator(),G=ac.createGain();o.frequency.setValueAtTime(95,T);o.frequency.exponentialRampToValueAtTime(30,T+.6);E(G,T,.004,.55*g,.9);o.connect(G);to(G,.2);o.start(T);o.stop(T+1);
+    const s=ac.createBufferSource(),f=ac.createBiquadFilter(),N=ac.createGain();s.buffer=nb;f.type='lowpass';f.frequency.setValueAtTime(2500,T);f.frequency.exponentialRampToValueAtTime(200,T+.5);E(N,T,.002,.32*g,.7);s.connect(f);f.connect(N);to(N,.6);s.start(T);s.stop(T+.8);}
+  function riser(T,dur,g=.09){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),N=ac.createGain();s.buffer=nb;s.loop=true;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(250,T);f.frequency.exponentialRampToValueAtTime(7000,T+dur);
+    N.gain.setValueAtTime(.0001,T);N.gain.exponentialRampToValueAtTime(g,T+dur);N.gain.setValueAtTime(.0001,T+dur+.01);s.connect(f);f.connect(N);to(N,.3);s.start(T);s.stop(T+dur+.05);
+    const o=ac.createOscillator(),G=ac.createGain(),lp=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(90,T);o.frequency.exponentialRampToValueAtTime(900,T+dur);lp.type='lowpass';lp.frequency.value=2200;G.gain.setValueAtTime(.0001,T);G.gain.exponentialRampToValueAtTime(g*.5,T+dur);G.gain.setValueAtTime(.0001,T+dur+.01);o.connect(lp);lp.connect(G);to(G,.2);o.start(T);o.stop(T+dur+.05);}
+  function tick(T,g=.12){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),N=ac.createGain();s.buffer=nb;f.type='highpass';f.frequency.value=2800;E(N,T,.001,g,.025);s.connect(f);f.connect(N);to(N,.15,.25);s.start(T,R());s.stop(T+.05);
+    const o=ac.createOscillator(),G=ac.createGain();o.frequency.value=2200;E(G,T,.001,g*.4,.02);o.connect(G);to(G);o.start(T);o.stop(T+.04);}
+  function blip(T){[1318.5,1760].forEach((f,i)=>{const o=ac.createOscillator(),G=ac.createGain();o.type='square';o.frequency.value=f;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3000;E(G,T+i*.08,.002,.025,.06);o.connect(lp);lp.connect(G);to(G,.25);o.start(T+i*.08);o.stop(T+i*.08+.1);});}
+  function whoosh(T,dur=1,g=.09){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),N=ac.createGain();s.buffer=nb;s.loop=true;f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(300,T);f.frequency.exponentialRampToValueAtTime(3200,T+dur*.5);f.frequency.exponentialRampToValueAtTime(500,T+dur);
+    N.gain.setValueAtTime(.0001,T);N.gain.exponentialRampToValueAtTime(g,T+dur*.45);N.gain.exponentialRampToValueAtTime(.0001,T+dur);s.connect(f);f.connect(N);let n=N;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.setValueAtTime(-.7,T);p.pan.linearRampToValueAtTime(.7,T+dur);N.connect(p);n=p;}n.connect(out);const w=ac.createGain();w.gain.value=.3;n.connect(w);w.connect(rev);s.start(T);s.stop(T+dur+.05);}
+  function drone(T0,T1,root=24){const lp=ac.createBiquadFilter(),G=ac.createGain();lp.type='lowpass';lp.frequency.value=220;lp.Q.value=3;
+    const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.07;lg.gain.value=120;l.connect(lg);lg.connect(lp.frequency);l.start(T0);l.stop(T1+3);
+    G.gain.setValueAtTime(.0001,T0);G.gain.exponentialRampToValueAtTime(.075,T0+4);G.gain.setValueAtTime(.075,T1-1);G.gain.exponentialRampToValueAtTime(.0001,T1+2.5);lp.connect(G);to(G,.3);
+    [root,root+7,root+12,root+15].forEach((m,i)=>[-6,6].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=mf(m);o.detune.value=dt;const og=ac.createGain();og.gain.value=[1,.6,.5,.3][i];o.connect(og);og.connect(lp);o.start(T0);o.stop(T1+3);}));}
+  function pulse(T0,T1,bpm=60){for(let T=T0;T<T1;T+=60/bpm){[0,.22].forEach((o,i)=>{const s=ac.createOscillator(),G=ac.createGain();s.frequency.setValueAtTime(62,T+o);s.frequency.exponentialRampToValueAtTime(40,T+o+.18);E(G,T+o,.006,i?.12:.2,.22);s.connect(G);to(G);s.start(T+o);s.stop(T+o+.3);});}}
+  function shimmer(T,len=5){[84,91,98,103].forEach((m,i)=>{const o=ac.createOscillator(),G=ac.createGain();o.frequency.value=mf(m);G.gain.setValueAtTime(.0001,T);G.gain.exponentialRampToValueAtTime(.012,T+1.4+i*.2);G.gain.exponentialRampToValueAtTime(.0001,T+len);o.connect(G);to(G,.9,(i-1.5)*.4);o.start(T);o.stop(T+len+.1);});}
+  function tension(T0,T1){for(let T=T0;T<T1;T+=.5){const o=ac.createOscillator(),G=ac.createGain(),lp=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=mf(48+((T-T0)/.5%2?3:0));lp.type='lowpass';lp.frequency.value=700;E(G,T,.005,.03,.3);o.connect(lp);lp.connect(G);to(G,.2);o.start(T);o.stop(T+.35);}}
+  /* ---------------- visuals ---------------- */
+  const $=(s,r=el)=>r.querySelector(s);
+  const fmt=n=>n.toLocaleString('id-ID');
+  function css(){if(document.getElementById('tr-css'))return;}
+  function build(){el=document.createElement('div');el.id='trailer';el.innerHTML=`<div class="tr-stage">
+     <canvas class="tr-grain" width="384" height="216"></canvas><div class="tr-vig"></div>
+     <div class="tr-vis"></div><div class="tr-cap"></div><div class="tr-fact"></div><div class="tr-big"></div><div class="tr-title"></div>
+     <div class="tr-bar top"><div class="tr-ts"><i></i><span class="tm"></span><span class="pl"></span></div><div class="tr-tag">SEHARI BERSAMA KONSUMEN KITA</div></div>
+     <div class="tr-bar bot"><div class="tr-tick"><span>DATA PUBLIK · DataReportal &amp; We Are Social, Digital 2026–2027 · AISI, penjualan sepeda motor 2025 · McKinsey, riset personalisasi · Ilustrasi tokoh: fiktif &nbsp;&nbsp;●&nbsp;&nbsp; DATA PUBLIK · DataReportal &amp; We Are Social, Digital 2026–2027 · AISI, penjualan sepeda motor 2025 · McKinsey, riset personalisasi · Ilustrasi tokoh: fiktif &nbsp;&nbsp;●&nbsp;&nbsp;</span></div></div>
+     <div class="tr-flash"></div>
+     <div class="tr-wait"><div class="pl">▶</div><p>Klik atau tekan → untuk memutar pembuka</p><small>Esc untuk melewati</small></div>
+     <div class="tr-skip">Esc · lewati</div></div>`;
+    document.body.appendChild(el);stg=$('.tr-stage');fit();addEventListener('resize',fit);
+    el.addEventListener('click',e=>{if(state==='wait')play();});}
+  function fit(){if(!el)return;const W=innerWidth,H=innerHeight,s=Math.min(W/1920,H/1080);stg.style.transform=`translate(${(W-1920*s)/2}px,${(H-1080*s)/2}px) scale(${s})`;}
+  function grain(){const c=$('.tr-grain'),x=c.getContext('2d'),im=x.createImageData(384,216),d=im.data;const loop=()=>{if(state==='off')return;for(let i=0;i<d.length;i+=4){const v=R()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}x.putImageData(im,0,0);grainT=setTimeout(()=>{raf=requestAnimationFrame(loop);},70);};loop();}
+  const L=(cls,html)=>{const n=$('.tr-'+cls);n.innerHTML=html;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');return n;};
+  const clr=(...k)=>k.forEach(c=>{const n=$('.tr-'+c);n.classList.remove('in');n.classList.add('out');setTimeout(()=>{n.classList.remove('out');if(!n.classList.contains('in'))n.innerHTML='';},700);});
+  const words=s=>s.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${i*70}ms">${w}</span>`).join(' ');
+  function cap(s,cls=''){L('cap',`<p class="${cls}">${words(s)}</p>`);}
+  function count(node,to,dur,f){const st=performance.now(),run=n=>{const k=Math.min(1,(n-st)/dur),e=1-Math.pow(1-k,4);node.textContent=f(to*e);if(k<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
+  function fact(num,sub,src,cnt){$('.tr-vis').classList.add('dim');const n=L('fact',`<div class="num"><b></b></div><div class="sub">${sub}</div><div class="src">Sumber: ${src}</div>`);const b=$('b',n);if(cnt)count(b,cnt.to,cnt.dur||1300,cnt.f);else b.textContent=num;}
+  function ts(t,place){const n=$('.tr-ts');n.classList.add('on');$('.tm',n).textContent=t;$('.pl',n).textContent=place;n.classList.remove('flip');void n.offsetWidth;n.classList.add('flip');}
+  function flash(k=1){const f=$('.tr-flash');f.style.setProperty('--k',k);f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
+  const VIS={
+    phone:()=>`<div class="ph"><div class="scr"><div class="clk">06.30</div>${['Grup Keluarga · 12 pesan baru','Kantor · Rapat jam 09.00','Promo · Diskon hari ini','Kurir · Paket tiba siang ini'].map((t,i)=>`<div class="nt" style="animation-delay:${.6+i*.45}s">${t}</div>`).join('')}</div></div>`,
+    feed:()=>`<div class="ph feed"><div class="scr"><div class="rail">${Array.from({length:14},(_,i)=>`<div class="pc" style="height:${180+((i*67)%140)}px"></div>`).join('')}</div></div></div>`,
+    road:()=>`<div class="trroad">${Array.from({length:22},(_,i)=>`<span class="sk" style="top:${300+((i*53)%480)}px;animation-delay:${(i*.27)%2.2}s;animation-duration:${.9+((i*31)%9)/10}s;width:${180+((i*91)%420)}px;opacity:${.45+((i*17)%6)/10}"></span>`).join('')}<div class="hl"></div></div>`,
+    cicil:()=>`<div class="cc">${[['12×','Rp•.•••.•••'],['18×','Rp•••.•••'],['24×','Rp•••.•••'],['36×','Rp•••.•••']].map(([a,b],i)=>`<div class="chip" style="animation-delay:${.2+i*.25}s"><b>${a}</b><span>${b} /bulan</span></div>`).join('')}<div class="cur"></div></div>`,
+    chat:()=>`<div class="ch">${Array.from({length:5},(_,i)=>`<div class="bb gen" style="animation-delay:${i*.35}s">PROMO!!! Diskon untuk semua, buruan sekarang</div>`).join('')}<div class="bb me">Halo Josjis, skutik yang kemarin kamu lihat ada simulasi cicilannya. Mau kami kirim?</div></div>`};
+  function vis(k){$('.tr-vis').classList.remove('dim');L('vis',VIS[k]());}
+  function big(s){const n=L('big',`<b>${s}</b>`);}
+  function title(){L('title',`<div class="lg-w">${typeof logo==='function'?logo('yamaha','height:34px'):'YAMAHA'}</div><h1><span>BEYOND THE FUNNEL</span></h1><p>Digital Marketing Communication</p>`);}
+  /* ---------------- timeline ---------------- */
+  const A=[], V=[];
+  function plan(){A.length=V.length=0;const a=(t,f)=>A.push([t,f]),v=(t,f)=>V.push([t,f]);
+    a(0,T=>drone(T,T+60));a(.2,T=>pulse(T+9,T+55,64));
+    v(.3,()=>el.classList.add('bars'));v(1.2,()=>cap('BERDASARKAN DATA NYATA','kick'));a(1.2,T=>blip(T));
+    v(4,()=>cap('Ini kisah seseorang yang mungkin sudah kamu kenal.'));
+    v(7.6,()=>{clr('cap');});a(7.9,T=>hit(T));v(7.9,()=>{flash(.5);big('JOSJIS, 27');});
+    v(10.2,()=>clr('big'));
+    /* 1 · pagi */
+    a(10.6,T=>{whoosh(T,.8);blip(T+.6);});v(10.8,()=>{ts('06.30 WIB','PAGI');vis('phone');});v(11.6,()=>cap('Hal pertama yang ia sentuh pagi ini: HP.'));
+    v(15,()=>clr('cap'));a(15.3,T=>hit(T,.8));v(15.3,()=>{flash(.35);fact('','orang di Indonesia sudah online. Itu 80,2% dari seluruh penduduk.','DataReportal &amp; We Are Social, Okt 2026',{to:231,f:x=>Math.round(x)+' JUTA'});});
+    v(20,()=>clr('fact','vis'));
+    /* 2 · siang */
+    a(20.6,T=>{whoosh(T,.8);blip(T+.6);});v(20.8,()=>{ts('12.10 WIB','SIANG');vis('feed');});v(21.6,()=>cap('Istirahat siang. Scroll. Scroll. Scroll.'));
+    v(25,()=>clr('cap'));a(25.3,T=>hit(T,.8));v(25.3,()=>{flash(.35);fact('','per minggu di media sosial. Kira-kira 3 jam setiap hari.','We Are Social &amp; Meltwater, Digital 2026',{to:21,f:x=>Math.round(x)+' JAM 50 MENIT'});});
+    v(30,()=>clr('fact','vis'));
+    /* 3 · sore */
+    a(30.6,T=>{whoosh(T,1.2,.12);blip(T+.7);});v(30.8,()=>{ts('17.45 WIB','SORE');vis('road');});v(31.6,()=>cap('Di jalan pulang, matanya tertuju pada satu skutik.'));
+    v(35,()=>clr('cap'));a(35.3,T=>hit(T,.8));v(35.3,()=>{flash(.35);fact('','motor terjual di Indonesia sepanjang 2025. 91,7% di antaranya skutik.','AISI, 2025',{to:6.4,f:x=>x.toFixed(1).replace('.',',')+' JUTA'});});
+    v(39.6,()=>{clr('fact');});v(40,()=>cap('Artinya, satu motor terjual setiap 5 detik.','em'));a(40,T=>{for(let i=0;i<5;i++)tick(T+i*.6);});
+    v(43.4,()=>clr('cap','vis'));
+    /* 4 · malam */
+    a(43.9,T=>{whoosh(T,.8);blip(T+.6);});v(44.1,()=>{ts('21.30 WIB','MALAM');vis('cicil');});v(44.9,()=>cap('Malam hari, ia membandingkan cicilan.'));
+    v(48.2,()=>clr('cap'));a(48.5,T=>hit(T,.8));v(48.5,()=>{flash(.35);fact('','pembeli motor di Indonesia memilih kredit.','AISI, 2025',{to:65,f:x=>Math.round(x)+'%'});});
+    v(53,()=>clr('fact','vis'));
+    /* 5 · larut */
+    a(53.5,T=>{whoosh(T,.8);blip(T+.6);});v(53.7,()=>{ts('22.15 WIB','LARUT MALAM');vis('chat');});v(54.5,()=>cap('Ia tidak butuh pesan yang sama untuk semua orang.'));
+    v(58.6,()=>clr('cap'));a(58.9,T=>hit(T,.8));v(58.9,()=>{flash(.35);fact('','konsumen berharap diperlakukan secara personal. 76% kesal kalau tidak.','McKinsey, riset personalisasi',{to:71,f:x=>Math.round(x)+'%'});});
+    v(63.4,()=>{clr('fact','vis');$('.tr-ts').classList.remove('on');});
+    /* montage */
+    a(63.6,T=>{riser(T,3.4);tension(T,T+3.4);});
+    ['231 JUTA','3 JAM','6,4 JUTA','5 DETIK','65%','71%','JOSJIS'].forEach((s,i)=>{v(64+i*.42,()=>{big(s);flash(.18);});a(64+i*.42,T=>tick(T,.2));});
+    v(67,()=>{clr('big');});
+    v(68.2,()=>cap('Josjis ada di jutaan HP hari ini.'));
+    v(71.6,()=>cap('Pertanyaannya: seberapa kenal kita dengannya?','em'));
+    v(75.4,()=>clr('cap'));a(75.7,T=>{braam(T,4.5);hit(T,1.1);shimmer(T+.4,6);});v(75.7,()=>{flash(.9);title();});
+    v(82.5,()=>finish());}
+  /* ---------------- control ---------------- */
+  function mount(){if(el)return;build();state='wait';el.classList.add('show','waiting');grain();}
+  function play(){if(state!=='wait')return;state='play';el.classList.remove('waiting');el.classList.add('playing');try{if(typeof BGM!=='undefined'&&BGM.playing)AE.stop();}catch(e){}
+    ainit();if(ac&&ac.state!=='running')ac.resume();plan();t0=ac?ac.currentTime+.15:0;if(ac)A.forEach(([t,f])=>{try{f(t0+t);}catch(e){}});
+    const st=performance.now()+150;V.forEach(([t,f])=>timers.push(setTimeout(()=>{if(state==='play')try{f();}catch(e){console.warn(e);}},150+t*1000)));}
+  function finish(){if(state==='off')return;state='end';timers.forEach(clearTimeout);timers=[];
+    if(ac){const T=ac.currentTime;out.gain.cancelScheduledValues(T);out.gain.setValueAtTime(out.gain.value,T);out.gain.linearRampToValueAtTime(0,T+1.2);setTimeout(()=>{try{ac.close();}catch(e){}ac=null;},1500);}
+    el.classList.add('leaving');setTimeout(()=>{state='off';cancelAnimationFrame(raf);clearTimeout(grainT);el.remove();el=null;try{SFX.unlock();SFX._u=true;if(typeof BGM!=='undefined')BGM.start();if(typeof App!=='undefined'&&App.cur===0)App.go(0,{instant:true});}catch(e){}},1300);}
+  function key(e){const k=e.key;if(k==='Escape'){e.preventDefault();finish();return;}if(state==='wait'&&['ArrowRight',' ','Enter','PageDown'].includes(k)){e.preventDefault();play();}}
+  function replay(){if(el)return;mount();}
+  async function renderWav(){const sr=44100,off=new OfflineAudioContext(2,sr*86,sr);ainit(off);plan();A.forEach(([t,f])=>{try{f(.15+t);}catch(e){}});const b=await off.startRendering();ac=null;
+    const n=b.length,buf=new DataView(new ArrayBuffer(44+n*4)),w=(o,s)=>{for(let i=0;i<s.length;i++)buf.setUint8(o+i,s.charCodeAt(i));};
+    w(0,'RIFF');buf.setUint32(4,36+n*4,true);w(8,'WAVEfmt ');buf.setUint32(16,16,true);buf.setUint16(20,1,true);buf.setUint16(22,2,true);buf.setUint32(24,sr,true);buf.setUint32(28,sr*4,true);buf.setUint16(32,4,true);buf.setUint16(34,16,true);w(36,'data');buf.setUint32(40,n*4,true);
+    const L0=b.getChannelData(0),L1=b.getChannelData(1);let pk=0;for(let i=0;i<n;i++){const a=Math.max(-1,Math.min(1,L0[i])),c=Math.max(-1,Math.min(1,L1[i]));pk=Math.max(pk,Math.abs(a));buf.setInt16(44+i*4,a*32767,true);buf.setInt16(46+i*4,c*32767,true);}
+    const u=new Uint8Array(buf.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return {b64:btoa(s),peak:pk};}
+  return {renderWav,mount,play,finish,key,replay,get active(){return state==='wait'||state==='play'||state==='end';},get state(){return state;}};
+})();
 
 /* ===== Kolase UI: potongan antarmuka melayang dengan aksen oranye menyala ===== */
 const UC=(()=>{
@@ -2910,7 +3108,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
   toast(m,ms=2200){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(this._tt);this._tt=setTimeout(()=>t.classList.remove('show'),ms);},
   toggle(id,v){const el=$('#'+id);el.classList.toggle('show',v);if(id==='notes')this.renderNotes();if(id==='dock')this.renderDock();if(id==='phone')Phone.render();},
   fs(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>this.toast('Fullscreen tidak diizinkan di viewer ini. Coba tekan F11.'));else document.exitFullscreen();}catch(e){this.toast('Fullscreen tidak tersedia.');}},
-  key(e){if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
+  key(e){if(Trailer.active){Trailer.key(e);return;}if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
     const k=e.key,sc=App.scene();const map={ArrowRight:()=>App.next(),PageDown:()=>App.next(),ArrowLeft:()=>App.prev(),PageUp:()=>App.prev(),' ':()=>App.advance(),
       f:()=>this.fs(),F:()=>this.fs(),r:()=>App.replay(),R:()=>App.replay(),n:()=>this.toggle('notes'),N:()=>this.toggle('notes'),d:()=>this.toggle('dock'),D:()=>this.toggle('dock'),
       m:()=>this.toggle('phone'),M:()=>this.toggle('phone'),o:()=>App.toggleOverview(),O:()=>App.toggleOverview(),'?':()=>this.toggle('help'),
@@ -2949,7 +3147,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     if(sc.id==='showcase'){const L=sc.subs();h+=`<div class="r">${sel('shsel',[[0,'Overview'],...L.map((a,i)=>[i+1,(CFG.areas.find(x=>x.id===Store.P(a)?.area)?.code||'')+' · '+(Store.P(a)?.name||'')+' · '+(S.init[a].fields.name?.v||'')])],sc.step)}</div>`;}
     h+=`<h3>Jawaban &amp; ide terbaru</h3><div class="kv"><span>Langsung tampil. Sembunyikan jika kurang pas.</span></div>${q.length?'':'<div class="kv"><span>Belum ada kiriman.</span></div>'}
      ${q.slice(0,8).map(x=>`<div class="mq" style="${x.status==='rejected'?'opacity:.55':''}"><p>${x.k==='idea'?`<b>${esc(x.opp)}</b><br>${esc(x.act)}`:esc(x.text)}</p><div class="r" style="justify-content:space-between;margin:0"><small>${x.k==='idea'?'Ide':'Jawaban'} · ${esc(CFG.areas.find(a=>a.id===x.area)?.code||'')}${x.edited?' · diedit':''}</small><span>${x.status==='rejected'?b('mod:'+x.k+':'+x.id+':approved','Tampilkan lagi'):b('mod:'+x.k+':'+x.id+':rejected','Sembunyikan')}</span></div></div>`).join('')}
-     <h3>Sound</h3><div class="r">${b('snd',SFX.on?'Sound: aktif':'Sound: mati',SFX.on?'on':'')}<label style="flex:1">Volume<br><input type="range" min="0" max="1" step=".05" value="${SFX.vol}" data-act="svol" style="width:100%"></label></div><div class="r">${b('stest','Tes suara')}</div><div class="r">${b('bgm',BGM.on?'Musik latar: aktif':'Musik latar: mati',BGM.on?'on':'')}<label style="flex:1">Volume musik<br><input type="range" min="0" max="1" step=".05" value="${BGM.vol}" data-act="bvol" style="width:100%"></label></div>
+     <h3>Sound</h3><div class="r">${b('snd',SFX.on?'Sound: aktif':'Sound: mati',SFX.on?'on':'')}<label style="flex:1">Volume<br><input type="range" min="0" max="1" step=".05" value="${SFX.vol}" data-act="svol" style="width:100%"></label></div><div class="r">${b('stest','Tes suara')}${b('trailer','Putar trailer pembuka')}</div><div class="r">${b('bgm',BGM.on?'Musik latar: aktif':'Musik latar: mati',BGM.on?'on':'')}<label style="flex:1">Volume musik<br><input type="range" min="0" max="1" step=".05" value="${BGM.vol}" data-act="bvol" style="width:100%"></label></div>
      <h3>Tampilan</h3><div class="r">${b('cin',App.cinematic?'Sinematik: aktif':'Sinematik: dilewati',App.cinematic?'on':'')}${b('notes','Notes (N)')}${b('fs','Fullscreen (F)')}${b('help','Shortcut (?)')}</div>
      <h3>Export hasil</h3><div class="r">${b('cpjson','Salin JSON')}${b('cpcsv','Salin CSV ide & inisiatif')}</div>
      <p style="color:var(--ink3);line-height:1.45;margin-top:14px">Phase 01 berjalan sepenuhnya lokal. Data simulasi tersimpan di browser ini dan dapat di-reset kapan saja.</p>`;
@@ -2969,7 +3167,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
       hlnext:()=>{const L=S.ideas.filter(x=>x.status==='approved').sort((a,b)=>b.votes.length-a.votes.length);if(!L.length)return;const i=L.findIndex(x=>x.id===S.hl);Store.highlight(L[(i+1)%L.length].id);},
       hlclear:()=>Store.highlight(null),tstart:()=>Store.timer(S.timer.running?'pause':'start'),treset:()=>Store.timer('reset'),tmin:()=>Store.timer('set',+v),
       shsel:()=>App.stepTo(+v),
-      cin:()=>{App.cinematic=!App.cinematic;},snd:()=>SFX.set({on:!SFX.on}),svol:()=>SFX.set({vol:+v}),bgm:()=>BGM.set({on:!BGM.on}),bvol:()=>BGM.set({vol:+v}),stest:()=>{SFX.unlock();setTimeout(()=>SFX.open(),60);},notes:()=>this.toggle('notes'),fs:()=>this.fs(),help:()=>this.toggle('help'),dock:()=>this.toggle('dock'),phone:()=>this.toggle('phone',true),
+      cin:()=>{App.cinematic=!App.cinematic;},snd:()=>SFX.set({on:!SFX.on}),svol:()=>SFX.set({vol:+v}),bgm:()=>BGM.set({on:!BGM.on}),trailer:()=>{this.toggle('dock',false);App.go(0,{instant:true});Trailer.mount();},bvol:()=>BGM.set({vol:+v}),stest:()=>{SFX.unlock();setTimeout(()=>SFX.open(),60);},notes:()=>this.toggle('notes'),fs:()=>this.fs(),help:()=>this.toggle('help'),dock:()=>this.toggle('dock'),phone:()=>this.toggle('phone',true),
       cpjson:()=>this.copy(JSON.stringify(S,null,1),'JSON'),cpcsv:()=>this.copy(this.csv(),'CSV')};
     if(a.startsWith('mod:')){const[,k,id,st]=a.split(':');Store.moderate(k,id,st);this.renderDock();return;}
     const f=A[a];if(f){f();this.renderDock();}},
@@ -3138,7 +3336,7 @@ const Fx={n:0,heart(){if(this.n>36||reduceMotion&&this.n>6)return;const im=docum
     im.style.width=w+'px';im.style.left=rnd(1280,1820)+'px';im.style.top='1090px';$('#fx').appendChild(im);this.n++;
     const a=im.animate([{transform:'translate(0,0) scale(.4) rotate(0deg)',opacity:0},{opacity:1,offset:.12},{transform:`translate(${rnd(-160,60)}px,${-rnd(520,860)}px) scale(1) rotate(${rnd(-35,35)}deg)`,opacity:0}],{duration:rnd(2600,3800),easing:'cubic-bezier(.2,.6,.3,1)'});
     a.onfinish=()=>{im.remove();this.n--;};}};
-const SfxHooks={wasOpen:{},init(){const un=()=>{const first=!SFX._u;SFX._u=true;SFX.unlock();if(first&&!SOLO)BGM.start();if(first&&App.scene().id==='open')setTimeout(()=>SFX.pad(),120);};
+const SfxHooks={wasOpen:{},init(){const un=()=>{const first=!SFX._u;SFX._u=true;SFX.unlock();if(first&&!SOLO&&!Trailer.active)BGM.start();if(first&&App.scene().id==='open'&&!Trailer.active)setTimeout(()=>SFX.pad(),120);};
     document.addEventListener('pointerdown',un,true);document.addEventListener('keydown',un,true);
     $('#phone').addEventListener('click',e=>{if(e.target.closest('button,[data-p]'))SFX.tick();});
     Object.keys(CFG.interactions).forEach(i=>this.wasOpen[i]=Store.ix(i).open);
@@ -3154,8 +3352,8 @@ const SfxHooks={wasOpen:{},init(){const un=()=>{const first=!SFX._u;SFX._u=true;
       if(t==='react'&&sc.part===2){Fx.heart();SFX.resp();}
       if(t==='reset')Object.keys(this.wasOpen).forEach(i=>this.wasOpen[i]=false);});}};
 /* ===== boot ===== */
-window.CRM={Net,App,Store,Sim,UI,Phone,Agg,CFG,SFX,BGM,AE,Warm};
-(function boot(){try{if(SOLO)for(const k in Warm)if(typeof Warm[k]==='function')Warm[k]=()=>{};UI.init();Phone.init();App.init();if(SOLO){UI.toggle('phone',true);Net.init();return;}SfxHooks.init();Net.init();setTimeout(()=>UI.toast('Klik layar, lalu → untuk mulai · D panel demo · M ponsel peserta · ? shortcut',5200),1400);}
+window.CRM={Net,App,Store,Sim,UI,Phone,Agg,CFG,SFX,BGM,AE,Trailer,Warm};
+(function boot(){try{if(SOLO)for(const k in Warm)if(typeof Warm[k]==='function')Warm[k]=()=>{};UI.init();Phone.init();App.init();if(SOLO){UI.toggle('phone',true);Net.init();return;}SfxHooks.init();Net.init();if(App.cur===0&&CFG.trailer!==false)Trailer.mount();setTimeout(()=>UI.toast('Klik layar, lalu → untuk mulai · D panel demo · M ponsel peserta · ? shortcut',5200),1400);}
   catch(e){console.error(e);document.body.insertAdjacentHTML('beforeend',`<div style="position:fixed;inset:auto 16px 16px 16px;background:#fff;padding:14px;border-radius:12px;font:14px system-ui;z-index:99">Terjadi kesalahan saat memuat presentasi: ${esc(e.message)}</div>`);}})();
 
 }

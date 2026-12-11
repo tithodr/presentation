@@ -1157,7 +1157,7 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 .tr-bar.top{top:0}.tr-bar.bot{bottom:0}#trailer.bars .tr-bar{height:118px}
 .tr-ts{display:flex;align-items:center;gap:18px;font:500 26px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;opacity:0;transition:opacity .5s}
 .tr-ts.on{opacity:1}.tr-ts i{width:13px;height:13px;border-radius:50%;background:#ff4b2b;box-shadow:0 0 14px #ff4b2b;animation:trrec 1s steps(2) infinite}
-.tr-ts .pl{font-size:16px;color:rgba(255,255,255,.55);letter-spacing:.3em}.tr-ts.flip .tm{animation:trflip .5s ease}
+.tr-ts .trpl{font-size:16px;color:rgba(255,255,255,.55);letter-spacing:.3em}.tr-ts.flip .tm{animation:trflip .5s ease}
 .tr-tag{margin-left:auto;font:600 14px/1 Inter,sans-serif;letter-spacing:.42em;color:rgba(255,255,255,.45)}
 .tr-tick{white-space:nowrap;font:500 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:rgba(255,255,255,.42);animation:trtick 60s linear infinite}
 @keyframes trtick{to{transform:translateX(-50%)}}@keyframes trrec{50%{opacity:.15}}@keyframes trflip{0%{opacity:0;transform:translateY(-14px)}100%{opacity:1;transform:none}}
@@ -1216,12 +1216,13 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 .tr-flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:10;pointer-events:none}.tr-flash.go{animation:trflash .45s ease-out forwards}
 @keyframes trflash{0%{opacity:var(--k,1)}100%{opacity:0}}
 .tr-wait{position:absolute;inset:0;z-index:11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:rgba(255,255,255,.55);cursor:pointer;transition:opacity .6s}
-.tr-wait .pl{width:96px;height:96px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:30px;padding-left:6px;box-sizing:border-box;animation:trpl 2.4s ease-in-out infinite}
+.tr-wait .trpl{width:96px;height:96px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:30px;padding-left:6px;box-sizing:border-box;animation:trpl 2.4s ease-in-out infinite}
 @keyframes trpl{50%{box-shadow:0 0 0 18px rgba(243,155,87,.08);border-color:rgba(243,155,87,.6)}}
 .tr-wait p{margin:0;font-size:22px}.tr-wait small{font-size:15px;opacity:.6}
 #trailer:not(.waiting) .tr-wait{opacity:0;pointer-events:none}
 .tr-skip{position:absolute;right:28px;top:20px;z-index:12;font:500 13px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.22);letter-spacing:.1em;opacity:0;transition:opacity .6s}
 #trailer.playing .tr-skip{opacity:1}
+.tr-wait .tr-fs{margin-top:26px;border:1px solid rgba(255,255,255,.3);background:none;color:rgba(255,255,255,.75);border-radius:999px;padding:12px 24px;font:500 17px Inter,sans-serif;cursor:pointer}.tr-wait .tr-fs:hover{border-color:#F39B57;color:#fff}
 </style>
 </head>
 <body>
@@ -2038,13 +2039,13 @@ const Trailer=(()=>{
   function build(){el=document.createElement('div');el.id='trailer';el.innerHTML=`<div class="tr-stage">
      <canvas class="tr-grain" width="384" height="216"></canvas><div class="tr-vig"></div>
      <div class="tr-vis"></div><div class="tr-cap"></div><div class="tr-fact"></div><div class="tr-big"></div><div class="tr-title"></div>
-     <div class="tr-bar top"><div class="tr-ts"><i></i><span class="tm"></span><span class="pl"></span></div><div class="tr-tag">SEHARI BERSAMA KONSUMEN KITA</div></div>
+     <div class="tr-bar top"><div class="tr-ts"><i></i><span class="tm"></span><span class="trpl"></span></div><div class="tr-tag">SEHARI BERSAMA KONSUMEN KITA</div></div>
      <div class="tr-bar bot"><div class="tr-tick"><span>DATA PUBLIK · DataReportal &amp; We Are Social, Digital 2026–2027 · AISI, penjualan sepeda motor 2025 · McKinsey, riset personalisasi · Ilustrasi tokoh: fiktif &nbsp;&nbsp;●&nbsp;&nbsp; DATA PUBLIK · DataReportal &amp; We Are Social, Digital 2026–2027 · AISI, penjualan sepeda motor 2025 · McKinsey, riset personalisasi · Ilustrasi tokoh: fiktif &nbsp;&nbsp;●&nbsp;&nbsp;</span></div></div>
      <div class="tr-flash"></div>
-     <div class="tr-wait"><div class="pl">▶</div><p>Klik atau tekan → untuk memutar pembuka</p><small>Esc untuk melewati</small></div>
+     <div class="tr-wait"><div class="trpl">▶</div><p>Klik atau tekan → untuk memutar pembuka</p><small>F layar penuh · Esc lewati</small><button class="tr-fs" type="button">⛶ Layar penuh</button></div>
      <div class="tr-skip">Esc · lewati</div></div>`;
     document.body.appendChild(el);stg=$('.tr-stage');fit();addEventListener('resize',fit);
-    el.addEventListener('click',e=>{if(state==='wait')play();});}
+    el.addEventListener('click',e=>{if(e.target.closest('.tr-fs')){e.stopPropagation();fs();return;}if(state==='wait')play();});}
   function fit(){if(!el)return;const W=innerWidth,H=innerHeight,s=Math.min(W/1920,H/1080);stg.style.transform=`translate(${(W-1920*s)/2}px,${(H-1080*s)/2}px) scale(${s})`;}
   function grain(){const c=$('.tr-grain'),x=c.getContext('2d'),im=x.createImageData(384,216),d=im.data;const loop=()=>{if(state==='off')return;for(let i=0;i<d.length;i+=4){const v=R()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}x.putImageData(im,0,0);grainT=setTimeout(()=>{raf=requestAnimationFrame(loop);},70);};loop();}
   const L=(cls,html)=>{const n=$('.tr-'+cls);n.innerHTML=html;n.classList.remove('in');void n.offsetWidth;n.classList.add('in');return n;};
@@ -2053,7 +2054,7 @@ const Trailer=(()=>{
   function cap(s,cls=''){L('cap',`<p class="${cls}">${words(s)}</p>`);}
   function count(node,to,dur,f){const st=performance.now(),run=n=>{const k=Math.min(1,(n-st)/dur),e=1-Math.pow(1-k,4);node.textContent=f(to*e);if(k<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
   function fact(num,sub,src,cnt){$('.tr-vis').classList.add('dim');const n=L('fact',`<div class="num"><b></b></div><div class="sub">${sub}</div><div class="src">Sumber: ${src}</div>`);const b=$('b',n);if(cnt)count(b,cnt.to,cnt.dur||1300,cnt.f);else b.textContent=num;}
-  function ts(t,place){const n=$('.tr-ts');n.classList.add('on');$('.tm',n).textContent=t;$('.pl',n).textContent=place;n.classList.remove('flip');void n.offsetWidth;n.classList.add('flip');}
+  function ts(t,place){const n=$('.tr-ts');n.classList.add('on');$('.tm',n).textContent=t;$('.trpl',n).textContent=place;n.classList.remove('flip');void n.offsetWidth;n.classList.add('flip');}
   function flash(k=1){const f=$('.tr-flash');f.style.setProperty('--k',k);f.classList.remove('go');void f.offsetWidth;f.classList.add('go');}
   const VIS={
     phone:()=>`<div class="ph"><div class="scr"><div class="clk">06.30</div>${['Grup Keluarga · 12 pesan baru','Kantor · Rapat jam 09.00','Promo · Diskon hari ini','Kurir · Paket tiba siang ini'].map((t,i)=>`<div class="nt" style="animation-delay:${.6+i*.45}s">${t}</div>`).join('')}</div></div>`,
@@ -2109,7 +2110,8 @@ const Trailer=(()=>{
   function finish(){if(state==='off')return;state='end';timers.forEach(clearTimeout);timers=[];
     if(ac){const T=ac.currentTime;out.gain.cancelScheduledValues(T);out.gain.setValueAtTime(out.gain.value,T);out.gain.linearRampToValueAtTime(0,T+1.2);setTimeout(()=>{try{ac.close();}catch(e){}ac=null;},1500);}
     el.classList.add('leaving');setTimeout(()=>{state='off';cancelAnimationFrame(raf);clearTimeout(grainT);el.remove();el=null;try{SFX.unlock();SFX._u=true;if(typeof BGM!=='undefined')BGM.start();if(typeof App!=='undefined'&&App.cur===0)App.go(0,{instant:true});}catch(e){}},1300);}
-  function key(e){const k=e.key;if(k==='Escape'){e.preventDefault();finish();return;}if(state==='wait'&&['ArrowRight',' ','Enter','PageDown'].includes(k)){e.preventDefault();play();}}
+  function fs(){try{if(typeof UI!=='undefined'&&UI.fs)return UI.fs();const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen();}catch(e){}}
+  function key(e){const k=e.key;if(k==='f'||k==='F'){e.preventDefault();fs();return;}if(k==='Escape'&&document.fullscreenElement&&state==='wait')return;if(k==='Escape'){e.preventDefault();finish();return;}if(state==='wait'&&['ArrowRight',' ','Enter','PageDown'].includes(k)){e.preventDefault();play();}}
   function replay(){if(el)return;mount();}
   async function renderWav(){const sr=44100,off=new OfflineAudioContext(2,sr*86,sr);ainit(off);plan();A.forEach(([t,f])=>{try{f(.15+t);}catch(e){}});const b=await off.startRendering();ac=null;
     const n=b.length,buf=new DataView(new ArrayBuffer(44+n*4)),w=(o,s)=>{for(let i=0;i<s.length;i++)buf.setUint8(o+i,s.charCodeAt(i));};

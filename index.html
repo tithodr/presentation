@@ -1223,6 +1223,7 @@ html[data-live=wait] .lv{background:#F2A65A;animation:lvp 1.2s ease-in-out infin
 .tr-skip{position:absolute;right:28px;top:20px;z-index:12;font:500 13px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.22);letter-spacing:.1em;opacity:0;transition:opacity .6s}
 #trailer.playing .tr-skip{opacity:1}
 .tr-wait .tr-fs{margin-top:26px;border:1px solid rgba(255,255,255,.3);background:none;color:rgba(255,255,255,.75);border-radius:999px;padding:12px 24px;font:500 17px Inter,sans-serif;cursor:pointer}.tr-wait .tr-fs:hover{border-color:#F39B57;color:#fff}
+.tr-wait .trvo{font-size:13px;opacity:.45;margin-top:-8px}
 </style>
 </head>
 <body>
@@ -2032,6 +2033,20 @@ const Trailer=(()=>{
   function pulse(T0,T1,bpm=60){for(let T=T0;T<T1;T+=60/bpm){[0,.22].forEach((o,i)=>{const s=ac.createOscillator(),G=ac.createGain();s.frequency.setValueAtTime(62,T+o);s.frequency.exponentialRampToValueAtTime(40,T+o+.18);E(G,T+o,.006,i?.12:.2,.22);s.connect(G);to(G);s.start(T+o);s.stop(T+o+.3);});}}
   function shimmer(T,len=5){[84,91,98,103].forEach((m,i)=>{const o=ac.createOscillator(),G=ac.createGain();o.frequency.value=mf(m);G.gain.setValueAtTime(.0001,T);G.gain.exponentialRampToValueAtTime(.012,T+1.4+i*.2);G.gain.exponentialRampToValueAtTime(.0001,T+len);o.connect(G);to(G,.9,(i-1.5)*.4);o.start(T);o.stop(T+len+.1);});}
   function tension(T0,T1){for(let T=T0;T<T1;T+=.5){const o=ac.createOscillator(),G=ac.createGain(),lp=ac.createBiquadFilter();o.type='sawtooth';o.frequency.value=mf(48+((T-T0)/.5%2?3:0));lp.type='lowpass';lp.frequency.value=700;E(G,T,.005,.03,.3);o.connect(lp);lp.connect(G);to(G,.2);o.start(T);o.stop(T+.35);}}
+  /* ---------------- voice over (browser speech synthesis) ---------------- */
+  const VO=[[3.9,'Ini kisah seseorang... yang mungkin sudah kamu kenal.'],[8.4,'Josjis. Dua puluh tujuh tahun.'],[11.4,'Pukul enam tiga puluh. Hape sudah di tangan.'],
+    [16.2,'Dia tidak sendiri. Dua ratus tiga puluh satu juta orang Indonesia, sudah onlain.'],[21.6,'Siang hari. Skrol. Skrol. Skrol.'],[26.2,'Hampir dua puluh dua jam setiap minggu, habis di media sosial.'],
+    [31.6,'Sore. Di jalan pulang, matanya tertuju pada satu skutik.'],[36.2,'Tahun lalu, enam koma empat juta motor terjual.'],[40.1,'Satu motor. Setiap lima detik.'],
+    [44.9,'Malam hari. Ia membandingkan cicilan.'],[49.3,'Enam puluh lima persen pembeli motor, memilih kredit.'],[54.5,'Larut malam. Pesan promo datang bertubi-tubi. Semuanya sama.'],
+    [59.6,'Padahal, tujuh dari sepuluh konsumen, ingin diperlakukan secara personal.'],[68.3,'Josjis ada di jutaan hape hari ini.'],[71.7,'Pertanyaannya... seberapa kenal kita dengannya?'],[76.6,'Beyond the Funnel.',1]];
+  let vId=null,vEn=null,voOn=true;try{const o=localStorage.getItem('crm-vo');if(o!=null)voOn=o==='1';}catch(e){}
+  const SS=()=>typeof speechSynthesis!=='undefined'?speechSynthesis:null;
+  function pickVoices(){const s=SS();if(!s)return;const vs=s.getVoices()||[],id=vs.filter(v=>/^id/i.test(v.lang)||/indones/i.test(v.name));vId=null;
+    for(const p of [/ardi/i,/andika/i,/google/i,/natural/i]){vId=id.find(v=>p.test(v.name));if(vId)break;}vId=vId||id[0]||null;
+    const en=vs.filter(v=>/^en/i.test(v.lang));vEn=en.find(v=>/guy|davis|andrew|brian|christopher|eric|roger|steffan|tony|uk english male|daniel|\bmale/i.test(v.name))||null;voLabel();}
+  function voLabel(){const n=el&&el.querySelector('.trvo');if(n)n.textContent=!voOn?'Voice over: mati (atur di panel D)':vId?'Voice over: '+vId.name.replace(/^Microsoft /,'').replace(/ Online.*$/,'').replace(/ - .*/,''):'Voice over: suara Indonesia tidak tersedia di browser ini';}
+  function say(text,en){const s=SS();if(!s||!voOn)return;const v=en&&vEn?vEn:vId;if(!v)return;const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=en?.82:.9;u.pitch=.6;u.volume=1;s.speak(u);}
+  if(SS()){pickVoices();try{SS().addEventListener('voiceschanged',pickVoices);}catch(e){SS().onvoiceschanged=pickVoices;}}
   /* ---------------- visuals ---------------- */
   const $=(s,r=el)=>r.querySelector(s);
   const fmt=n=>n.toLocaleString('id-ID');
@@ -2042,7 +2057,7 @@ const Trailer=(()=>{
      <div class="tr-bar top"><div class="tr-ts"><i></i><span class="tm"></span><span class="trpl"></span></div><div class="tr-tag">SEHARI BERSAMA KONSUMEN KITA</div></div>
      <div class="tr-bar bot"><div class="tr-tick"><span>DATA PUBLIK · DataReportal &amp; We Are Social, Digital 2026–2027 · AISI, penjualan sepeda motor 2025 · McKinsey, riset personalisasi · Ilustrasi tokoh: fiktif &nbsp;&nbsp;●&nbsp;&nbsp; DATA PUBLIK · DataReportal &amp; We Are Social, Digital 2026–2027 · AISI, penjualan sepeda motor 2025 · McKinsey, riset personalisasi · Ilustrasi tokoh: fiktif &nbsp;&nbsp;●&nbsp;&nbsp;</span></div></div>
      <div class="tr-flash"></div>
-     <div class="tr-wait"><div class="trpl">▶</div><p>Klik atau tekan → untuk memutar pembuka</p><small>F layar penuh · Esc lewati</small><button class="tr-fs" type="button">⛶ Layar penuh</button></div>
+     <div class="tr-wait"><div class="trpl">▶</div><p>Klik atau tekan → untuk memutar pembuka</p><small>F layar penuh · Esc lewati</small><small class="trvo"></small><button class="tr-fs" type="button">⛶ Layar penuh</button></div>
      <div class="tr-skip">Esc · lewati</div></div>`;
     document.body.appendChild(el);stg=$('.tr-stage');fit();addEventListener('resize',fit);
     el.addEventListener('click',e=>{if(e.target.closest('.tr-fs')){e.stopPropagation();fs();return;}if(state==='wait')play();});}
@@ -2103,11 +2118,12 @@ const Trailer=(()=>{
     v(75.4,()=>clr('cap'));a(75.7,T=>{braam(T,4.5);hit(T,1.1);shimmer(T+.4,6);});v(75.7,()=>{flash(.9);title();});
     v(82.5,()=>finish());}
   /* ---------------- control ---------------- */
-  function mount(){if(el)return;build();state='wait';el.classList.add('show','waiting');grain();}
+  function mount(){if(el)return;build();state='wait';el.classList.add('show','waiting');grain();pickVoices();}
   function play(){if(state!=='wait')return;state='play';el.classList.remove('waiting');el.classList.add('playing');try{if(typeof BGM!=='undefined'&&BGM.playing)AE.stop();}catch(e){}
     ainit();if(ac&&ac.state!=='running')ac.resume();plan();t0=ac?ac.currentTime+.15:0;if(ac)A.forEach(([t,f])=>{try{f(t0+t);}catch(e){}});
-    const st=performance.now()+150;V.forEach(([t,f])=>timers.push(setTimeout(()=>{if(state==='play')try{f();}catch(e){console.warn(e);}},150+t*1000)));}
-  function finish(){if(state==='off')return;state='end';timers.forEach(clearTimeout);timers=[];
+    if(ac&&voOn&&vId)out.gain.value=.55;try{SS()&&SS().cancel();}catch(e){}VO.forEach(([t,s,en])=>timers.push(setTimeout(()=>{if(state==='play')say(s,en);},150+t*1000)));
+    V.forEach(([t,f])=>timers.push(setTimeout(()=>{if(state==='play')try{f();}catch(e){console.warn(e);}},150+t*1000)));}
+  function finish(){if(state==='off')return;state='end';timers.forEach(clearTimeout);timers=[];try{SS()&&SS().cancel();}catch(e){}
     if(ac){const T=ac.currentTime;out.gain.cancelScheduledValues(T);out.gain.setValueAtTime(out.gain.value,T);out.gain.linearRampToValueAtTime(0,T+1.2);setTimeout(()=>{try{ac.close();}catch(e){}ac=null;},1500);}
     el.classList.add('leaving');setTimeout(()=>{state='off';cancelAnimationFrame(raf);clearTimeout(grainT);el.remove();el=null;try{SFX.unlock();SFX._u=true;if(typeof BGM!=='undefined')BGM.start();if(typeof App!=='undefined'&&App.cur===0)App.go(0,{instant:true});}catch(e){}},1300);}
   function fs(){try{if(typeof UI!=='undefined'&&UI.fs)return UI.fs();const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen();}catch(e){}}
@@ -2118,7 +2134,7 @@ const Trailer=(()=>{
     w(0,'RIFF');buf.setUint32(4,36+n*4,true);w(8,'WAVEfmt ');buf.setUint32(16,16,true);buf.setUint16(20,1,true);buf.setUint16(22,2,true);buf.setUint32(24,sr,true);buf.setUint32(28,sr*4,true);buf.setUint16(32,4,true);buf.setUint16(34,16,true);w(36,'data');buf.setUint32(40,n*4,true);
     const L0=b.getChannelData(0),L1=b.getChannelData(1);let pk=0;for(let i=0;i<n;i++){const a=Math.max(-1,Math.min(1,L0[i])),c=Math.max(-1,Math.min(1,L1[i]));pk=Math.max(pk,Math.abs(a));buf.setInt16(44+i*4,a*32767,true);buf.setInt16(46+i*4,c*32767,true);}
     const u=new Uint8Array(buf.buffer);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return {b64:btoa(s),peak:pk};}
-  return {renderWav,mount,play,finish,key,replay,get active(){return state==='wait'||state==='play'||state==='end';},get state(){return state;}};
+  return {get vo(){return voOn;},setVo(v){voOn=!!v;try{localStorage.setItem('crm-vo',voOn?'1':'0');}catch(e){}voLabel();},testVoice(){pickVoices();say('Tes suara. Josjis, dua puluh tujuh tahun.');return vId?vId.name:null;},renderWav,mount,play,finish,key,replay,get active(){return state==='wait'||state==='play'||state==='end';},get state(){return state;}};
 })();
 
 /* ===== Kolase UI: potongan antarmuka melayang dengan aksen oranye menyala ===== */
@@ -3149,7 +3165,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
     if(sc.id==='showcase'){const L=sc.subs();h+=`<div class="r">${sel('shsel',[[0,'Overview'],...L.map((a,i)=>[i+1,(CFG.areas.find(x=>x.id===Store.P(a)?.area)?.code||'')+' · '+(Store.P(a)?.name||'')+' · '+(S.init[a].fields.name?.v||'')])],sc.step)}</div>`;}
     h+=`<h3>Jawaban &amp; ide terbaru</h3><div class="kv"><span>Langsung tampil. Sembunyikan jika kurang pas.</span></div>${q.length?'':'<div class="kv"><span>Belum ada kiriman.</span></div>'}
      ${q.slice(0,8).map(x=>`<div class="mq" style="${x.status==='rejected'?'opacity:.55':''}"><p>${x.k==='idea'?`<b>${esc(x.opp)}</b><br>${esc(x.act)}`:esc(x.text)}</p><div class="r" style="justify-content:space-between;margin:0"><small>${x.k==='idea'?'Ide':'Jawaban'} · ${esc(CFG.areas.find(a=>a.id===x.area)?.code||'')}${x.edited?' · diedit':''}</small><span>${x.status==='rejected'?b('mod:'+x.k+':'+x.id+':approved','Tampilkan lagi'):b('mod:'+x.k+':'+x.id+':rejected','Sembunyikan')}</span></div></div>`).join('')}
-     <h3>Sound</h3><div class="r">${b('snd',SFX.on?'Sound: aktif':'Sound: mati',SFX.on?'on':'')}<label style="flex:1">Volume<br><input type="range" min="0" max="1" step=".05" value="${SFX.vol}" data-act="svol" style="width:100%"></label></div><div class="r">${b('stest','Tes suara')}${b('trailer','Putar trailer pembuka')}</div><div class="r">${b('bgm',BGM.on?'Musik latar: aktif':'Musik latar: mati',BGM.on?'on':'')}<label style="flex:1">Volume musik<br><input type="range" min="0" max="1" step=".05" value="${BGM.vol}" data-act="bvol" style="width:100%"></label></div>
+     <h3>Sound</h3><div class="r">${b('snd',SFX.on?'Sound: aktif':'Sound: mati',SFX.on?'on':'')}<label style="flex:1">Volume<br><input type="range" min="0" max="1" step=".05" value="${SFX.vol}" data-act="svol" style="width:100%"></label></div><div class="r">${b('stest','Tes suara')}${b('trailer','Putar trailer pembuka')}</div><div class="r">${b('vo',Trailer.vo?'Voice over: aktif':'Voice over: mati',Trailer.vo?'on':'')}${b('votest','Tes voice over')}</div><div class="r">${b('bgm',BGM.on?'Musik latar: aktif':'Musik latar: mati',BGM.on?'on':'')}<label style="flex:1">Volume musik<br><input type="range" min="0" max="1" step=".05" value="${BGM.vol}" data-act="bvol" style="width:100%"></label></div>
      <h3>Tampilan</h3><div class="r">${b('cin',App.cinematic?'Sinematik: aktif':'Sinematik: dilewati',App.cinematic?'on':'')}${b('notes','Notes (N)')}${b('fs','Fullscreen (F)')}${b('help','Shortcut (?)')}</div>
      <h3>Export hasil</h3><div class="r">${b('cpjson','Salin JSON')}${b('cpcsv','Salin CSV ide & inisiatif')}</div>
      <p style="color:var(--ink3);line-height:1.45;margin-top:14px">Phase 01 berjalan sepenuhnya lokal. Data simulasi tersimpan di browser ini dan dapat di-reset kapan saja.</p>`;
@@ -3169,7 +3185,7 @@ const UI={weight:'participant',anon:false,board:{area:'',pillar:-1,sort:'votes',
       hlnext:()=>{const L=S.ideas.filter(x=>x.status==='approved').sort((a,b)=>b.votes.length-a.votes.length);if(!L.length)return;const i=L.findIndex(x=>x.id===S.hl);Store.highlight(L[(i+1)%L.length].id);},
       hlclear:()=>Store.highlight(null),tstart:()=>Store.timer(S.timer.running?'pause':'start'),treset:()=>Store.timer('reset'),tmin:()=>Store.timer('set',+v),
       shsel:()=>App.stepTo(+v),
-      cin:()=>{App.cinematic=!App.cinematic;},snd:()=>SFX.set({on:!SFX.on}),svol:()=>SFX.set({vol:+v}),bgm:()=>BGM.set({on:!BGM.on}),trailer:()=>{this.toggle('dock',false);App.go(0,{instant:true});Trailer.mount();},bvol:()=>BGM.set({vol:+v}),stest:()=>{SFX.unlock();setTimeout(()=>SFX.open(),60);},notes:()=>this.toggle('notes'),fs:()=>this.fs(),help:()=>this.toggle('help'),dock:()=>this.toggle('dock'),phone:()=>this.toggle('phone',true),
+      cin:()=>{App.cinematic=!App.cinematic;},snd:()=>SFX.set({on:!SFX.on}),svol:()=>SFX.set({vol:+v}),bgm:()=>BGM.set({on:!BGM.on}),vo:()=>Trailer.setVo(!Trailer.vo),votest:()=>{const n=Trailer.testVoice();this.toast(n?'Voice over: '+n:'Suara Indonesia tidak tersedia di browser ini. Coba Microsoft Edge.');},trailer:()=>{this.toggle('dock',false);App.go(0,{instant:true});Trailer.mount();},bvol:()=>BGM.set({vol:+v}),stest:()=>{SFX.unlock();setTimeout(()=>SFX.open(),60);},notes:()=>this.toggle('notes'),fs:()=>this.fs(),help:()=>this.toggle('help'),dock:()=>this.toggle('dock'),phone:()=>this.toggle('phone',true),
       cpjson:()=>this.copy(JSON.stringify(S,null,1),'JSON'),cpcsv:()=>this.copy(this.csv(),'CSV')};
     if(a.startsWith('mod:')){const[,k,id,st]=a.split(':');Store.moderate(k,id,st);this.renderDock();return;}
     const f=A[a];if(f){f();this.renderDock();}},
